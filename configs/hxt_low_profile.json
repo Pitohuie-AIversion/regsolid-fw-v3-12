@@ -1,0 +1,73 @@
+{
+  "asset_kind": "HXT",
+  "asset_id": "HXT_COMPACT_01",
+  "envelope": {
+    "span_x": 2.65,
+    "span_y": 2.3,
+    "frame_elevation_z": 0.16,
+    "frame_height_z": 2.05,
+    "datum_z": 0.0
+  },
+  "frame": {
+    "enable_frame": true,
+    "beam_width": 0.11,
+    "bays_x": 2,
+    "bays_y": 2,
+    "floor_cross_bearers": false,
+    "panel_thickness": 0.048,
+    "roof_coverage": 0.74,
+    "roof_notch": "center_slot",
+    "side_shields": {
+      "+x": 0.65,
+      "-x": 0.65,
+      "+y": 0.0,
+      "-y": 0.45
+    },
+    "cantilever_panels": [
+      {
+        "face": "+y",
+        "outward_offset_m": 0.12,
+        "width_ratio": 0.48,
+        "height_ratio": 0.52,
+        "shift_along_face": 0.0,
+        "shift_vertical": 0.05,
+        "bracket_count": 2
+      }
+    ]
+  },
+  "core": {
+    "enable_axial_column": true,
+    "wellhead_radius": 0.26,
+    "wellhead_height": 0.2,
+    "guide_cone_radius": 0.46,
+    "guide_cone_height": 0.22,
+    "neck_radius": 0.34,
+    "lower_spool_box_width": 0.0,
+    "lower_spool_box_height": 0.58,
+    "mandrel_radius": 0.24,
+    "mandrel_protrusion_z": 0.32,
+    "core_blockage_ratio": 0.52,
+    "core_step_tiers": 2
+  },
+  "wings": [],
+  "mudmat": {
+    "enable_mudmat": true,
+    "thickness_z": 0.16,
+    "margin_x": 0.12,
+    "margin_y": 0.12
+  },
+  "policy": {
+    "lod": "lod1",
+    "union_overlap_m": 0.003,
+    "plane_snap_tol_m": 0.0005,
+    "min_feature_m": 0.04,
+    "radial_segments": 32,
+    "seabed_patch_size_m": 6.5,
+    "forchheimer_c2_inv_m": [
+      0.9,
+      0.88,
+      1.18
+    ]
+  },
+  "custom_params": {}
+}

@@ -1,0 +1,85 @@
+{
+  "asset_kind": "DVXT",
+  "asset_id": "DVXT_SINGLE_WING_01",
+  "envelope": {
+    "span_x": 1.92,
+    "span_y": 1.76,
+    "frame_elevation_z": 1.84,
+    "frame_height_z": 1.22,
+    "datum_z": 0.0
+  },
+  "frame": {
+    "enable_frame": true,
+    "beam_width": 0.095,
+    "bays_x": 2,
+    "bays_y": 1,
+    "floor_cross_bearers": true,
+    "panel_thickness": 0.048,
+    "roof_coverage": 0.88,
+    "roof_notch": "BL",
+    "side_shields": {
+      "+x": 0.76,
+      "-x": 0.0,
+      "+y": 0.0,
+      "-y": 0.52
+    },
+    "cantilever_panels": [
+      {
+        "face": "-x",
+        "outward_offset_m": 0.14,
+        "width_ratio": 0.44,
+        "height_ratio": 0.62,
+        "shift_along_face": 0.26,
+        "shift_vertical": 0.05,
+        "bracket_count": 2
+      }
+    ]
+  },
+  "core": {
+    "enable_axial_column": true,
+    "wellhead_radius": 0.24,
+    "wellhead_height": 0.565,
+    "guide_cone_radius": 0.48,
+    "guide_cone_height": 0.255,
+    "neck_radius": 0.275,
+    "lower_spool_box_width": 0.66,
+    "lower_spool_box_height": 0.58,
+    "mandrel_radius": 0.195,
+    "mandrel_protrusion_z": 0.427,
+    "core_blockage_ratio": 0.43,
+    "core_step_tiers": 3
+  },
+  "wings": [
+    {
+      "name": "left_choke_wing",
+      "azimuth_deg": 180.0,
+      "anchor_z": 1.1,
+      "lateral_offset_m": 0.14,
+      "reach_m": 1.15,
+      "arm_topology": "single_with_hanger",
+      "payload_kind": "choke_cylinder",
+      "payload_size_m": 0.39,
+      "payload_height_m": 1.1
+    }
+  ],
+  "mudmat": {
+    "enable_mudmat": false,
+    "thickness_z": 0.15,
+    "margin_x": 0.0,
+    "margin_y": 0.0
+  },
+  "policy": {
+    "lod": "lod1",
+    "union_overlap_m": 0.003,
+    "plane_snap_tol_m": 0.0005,
+    "min_feature_m": 0.04,
+    "radial_segments": 32,
+    "seabed_patch_size_m": 6.0,
+    "forchheimer_c2_inv_m": [
+      0.84,
+      0.78,
+      1.12
+    ]
+  },
+  "custom_params": {}
+}

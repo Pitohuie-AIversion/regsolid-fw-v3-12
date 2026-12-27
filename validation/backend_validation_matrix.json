@@ -1,0 +1,26 @@
+{
+  "framework_version": "3.12.0",
+  "record_scope": "Planning record for the development copy. No runtime evidence. Missing tools have not been inferred.",
+  "execution_mode": "STATIC_ONLY",
+  "backend_verification_layers": {
+    "stl_readback_2manifold": "NOT_RUN",
+    "step_script_ast_syntax": "NOT_RUN",
+    "comsol_java_static_class_and_syntax": "NOT_RUN",
+    "step_brep_runtime_generation": "NOT_RUN",
+    "comsol_java_compile": "NOT_RUN",
+    "comsol_mph_batch_run": "NOT_RUN"
+  },
+  "required_for_full_in_addition_to_python_gates": [
+    "step_brep_runtime_generation",
+    "comsol_java_compile",
+    "comsol_mph_batch_run"
+  ],
+  "independent_review": {
+    "stl_exterior_and_terrain": "NOT_RUN",
+    "cad_dimensions_and_position": "NOT_RUN",
+    "reopen_mph_domain_ids_mesh_quality_and_peak_rss": "NOT_RUN",
+    "drawio_gui": "NOT_RUN"
+  },
+  "study_solve": "NOT_RUN",
+  "procedure": "docs/target_environment_validation.md"
+}

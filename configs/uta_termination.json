@@ -1,0 +1,65 @@
+{
+  "asset_kind": "UTA",
+  "asset_id": "UTA_PLET_01",
+  "envelope": {
+    "span_x": 3.8,
+    "span_y": 2.2,
+    "frame_elevation_z": 0.14,
+    "frame_height_z": 1.96,
+    "datum_z": 0.0
+  },
+  "frame": {
+    "enable_frame": true,
+    "beam_width": 0.1,
+    "bays_x": 1,
+    "bays_y": 1,
+    "floor_cross_bearers": false,
+    "panel_thickness": 0.048,
+    "roof_coverage": 0.0,
+    "roof_notch": "none",
+    "side_shields": {
+      "+x": 0.0,
+      "-x": 0.0,
+      "+y": 0.0,
+      "-y": 0.0
+    },
+    "cantilever_panels": []
+  },
+  "core": {
+    "enable_axial_column": false,
+    "wellhead_radius": 0.24,
+    "wellhead_height": 0.565,
+    "guide_cone_radius": 0.48,
+    "guide_cone_height": 0.255,
+    "neck_radius": 0.275,
+    "lower_spool_box_width": 0.66,
+    "lower_spool_box_height": 0.58,
+    "mandrel_radius": 0.195,
+    "mandrel_protrusion_z": 0.427,
+    "core_blockage_ratio": 0.46,
+    "core_step_tiers": 1
+  },
+  "wings": [],
+  "mudmat": {
+    "enable_mudmat": true,
+    "thickness_z": 0.14,
+    "margin_x": 0.0,
+    "margin_y": 0.0
+  },
+  "policy": {
+    "lod": "lod1",
+    "union_overlap_m": 0.003,
+    "plane_snap_tol_m": 0.0005,
+    "min_feature_m": 0.04,
+    "radial_segments": 32,
+    "seabed_patch_size_m": 6.5,
+    "forchheimer_c2_inv_m": [
+      0.68,
+      0.81,
+      1.08
+    ]
+  },
+  "custom_params": {
+    "drum_radius_m": 0.34
+  }
+}

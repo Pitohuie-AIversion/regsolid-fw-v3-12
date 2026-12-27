@@ -1,0 +1,63 @@
+{
+  "scene_id": "NEGATIVE_FAILURE_INJECTION_SCENE",
+  "description": "负向验收与失败阻断示例场景 (预期 strict=True 阻断并写入 _diagnostics_failed/)：包含 RESERVED 预留未连接管线、三维重叠干涉与超限网格内存预算",
+  "length_unit": "m",
+  "domain_box_xy": [
+    -15.0,
+    25.0,
+    -15.0,
+    15.0
+  ],
+  "seabed": {
+    "mode": "flat",
+    "datum_offset_z_m": 0.0
+  },
+  "lod_policy": {
+    "mode": "uniform",
+    "default_lod": "lod1",
+    "bg_elements": 13500000
+  },
+  "validation_policy": {
+    "allow_reserved_disconnected": false,
+    "max_estimated_ram_gb": 62.0
+  },
+  "units": [
+    {
+      "unit_id": "XT-FAIL-A",
+      "preset": "DVXT",
+      "x_m": 0.0,
+      "y_m": 0.0,
+      "yaw_deg": 0.0
+    },
+    {
+      "unit_id": "XT-FAIL-B",
+      "preset": "DVXT",
+      "x_m": 1.15,
+      "y_m": 0.0,
+      "yaw_deg": 0.0
+    },
+    {
+      "unit_id": "PLEM-FAIL-C",
+      "preset": "PLEM",
+      "x_m": 13.0,
+      "y_m": 0.0,
+      "yaw_deg": -90.0
+    }
+  ],
+  "pipelines": [
+    {
+      "link_id": "JMP-RESERVED-UNCONNECTED",
+      "from_unit": "XT-FAIL-A",
+      "from_port": "port_wing_1",
+      "to_unit": "PLEM-FAIL-C",
+      "to_port": "port_tiein_0",
+      "pipeline_kind": "spool_jumper",
+      "connection_mode": "reserved_layout",
+      "pipe_diameter_m": 0.22,
+      "pipe_count": 2,
+      "standoff_m": 0.55,
+      "min_bridge_clearance_m": 2.1,
+      "enable_end_flanges": true
+    }
+  ]
+}

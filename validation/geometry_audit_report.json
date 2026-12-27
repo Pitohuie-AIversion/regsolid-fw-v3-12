@@ -1,0 +1,123 @@
+{
+  "record_scope": "HISTORICAL PACKAGE SELF-REPORT ONLY. Not a measurement of this development copy or host. No current runtime verification.",
+  "framework_version": "3.12.0",
+  "audit_scope": "Static AST, Import Symbol Resolution, v3.10 API Compatibility, JSON Config Syntax, and 4-Page draw.io XML Geometry",
+  "runtime_mesh_generation_status": "NOT_RUN",
+  "python_static_audit": {
+    "python_file_count": 32,
+    "ast_syntax_errors": 0,
+    "static_import_resolution_errors": [],
+    "total_static_test_methods": 90
+  },
+  "v3_10_public_api_compatibility": {
+    "v3_10_exported_count": 39,
+    "v3_12_exported_count": 71,
+    "missing_from_v3_12": [],
+    "added_in_v3_12": [
+      "AuthorizedPortMateZone",
+      "COORDINATE_FRAME",
+      "FlangeSpec",
+      "HorizontalXmasTreeAsset",
+      "PipelineEndManifoldAsset",
+      "PipelineLinkSpec",
+      "RigidSpoolJumperAsset",
+      "SceneLODPolicy",
+      "SceneUnitPlacement",
+      "SceneValidationPolicy",
+      "SeabedCableCorridorAsset",
+      "SeabedFlowlineSpoolAsset",
+      "SemanticPortSpec",
+      "SubseaManifoldAsset",
+      "SubseaSceneSpec",
+      "SubseaTreeSceneGenerator",
+      "SubseaWellheadAsset",
+      "TerminationAssemblyAsset",
+      "UNIT_SYSTEM",
+      "ValveSpec",
+      "VerticalXmasTreeAsset",
+      "audit_cross_backend_geometry_consistency",
+      "audit_pair_3d_collision",
+      "build_rotated_c2_tensor_grid",
+      "ensure_unique_sanitized_stems",
+      "measure_ir_and_mesh_min_feature_m",
+      "min_surface_distance_between_meshes",
+      "render_scene_engineering_preview",
+      "resolve_comsol_java_class_name",
+      "resolve_length_scale",
+      "run_cfd_grid_sensitivity_and_detailed_tree_study",
+      "sanitize_file_stem"
+    ],
+    "passed_100pct_symbol_retention": true
+  },
+  "json_configs_audit": {
+    "json_config_count": 14,
+    "files": [
+      "configs/dvxt_detailed_valves_flanges.json",
+      "configs/dvxt_single_wing_asymmetric.json",
+      "configs/dvxt_standard.json",
+      "configs/flowline_spool_flanged.json",
+      "configs/hxt_low_profile.json",
+      "configs/manifold_4slot.json",
+      "configs/plem_suction_foundation.json",
+      "configs/scenes/flat_seabed_single_tree_comsol_scene.json",
+      "configs/scenes/millimeter_input_unit_scene.json",
+      "configs/scenes/negative_validation_failure_injection_scene.json",
+      "configs/scenes/sloped_seabed_asymmetric_twin_jumper_scene.json",
+      "configs/scenes/xmas_tree_cluster_scene.json",
+      "configs/uta_termination.json",
+      "configs/wellhead_4post_guidebase.json"
+    ]
+  },
+  "drawio_v3_12_xml_audit": {
+    "page_count": 4,
+    "total_mxcells": 218,
+    "global_duplicate_ids": [],
+    "pages": [
+      {
+        "page_name": "01_主开发与交付全流程",
+        "swimlanes": 6,
+        "workflow_nodes": 33,
+        "edges": 30,
+        "duplicate_ids": [],
+        "dangling_edges": [],
+        "bbox_overlaps": [],
+        "out_of_container": [],
+        "orphan_workflow_nodes": []
+      },
+      {
+        "page_name": "02_场景装配_真实端口对接与多门禁回退",
+        "swimlanes": 4,
+        "workflow_nodes": 26,
+        "edges": 28,
+        "duplicate_ids": [],
+        "dangling_edges": [],
+        "bbox_overlaps": [],
+        "out_of_container": [],
+        "orphan_workflow_nodes": []
+      },
+      {
+        "page_name": "03_多后端导出与目标环境三级验收闭环",
+        "swimlanes": 4,
+        "workflow_nodes": 24,
+        "edges": 21,
+        "duplicate_ids": [],
+        "dangling_edges": [],
+        "bbox_overlaps": [],
+        "out_of_container": [],
+        "orphan_workflow_nodes": []
+      },
+      {
+        "page_name": "04_自动化测试与Codex缺陷回归矩阵",
+        "swimlanes": 3,
+        "workflow_nodes": 17,
+        "edges": 14,
+        "duplicate_ids": [],
+        "dangling_edges": [],
+        "bbox_overlaps": [],
+        "out_of_container": [],
+        "orphan_workflow_nodes": []
+      }
+    ],
+    "passed_all_xml_checks": true
+  }
+}

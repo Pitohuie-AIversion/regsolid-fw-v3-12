@@ -1,0 +1,77 @@
+{
+  "asset_kind": "FLOWLINE_SPOOL",
+  "asset_id": "FLOWLINE_SPOOL_01",
+  "envelope": {
+    "span_x": 8.0,
+    "span_y": 0.96,
+    "frame_elevation_z": 0.0,
+    "frame_height_z": 0.68,
+    "datum_z": 0.0,
+    "embed_depth_m": 0.0
+  },
+  "frame": {
+    "enable_frame": false,
+    "beam_width": 0.095,
+    "bays_x": 3,
+    "bays_y": 1,
+    "floor_cross_bearers": true,
+    "panel_thickness": 0.048,
+    "roof_coverage": 0.88,
+    "roof_notch": "BL",
+    "side_shields": {
+      "+x": 0.76,
+      "-x": 0.0,
+      "+y": 0.0,
+      "-y": 0.52
+    },
+    "cantilever_panels": []
+  },
+  "core": {
+    "enable_axial_column": false,
+    "wellhead_radius": 0.24,
+    "wellhead_height": 0.565,
+    "guide_cone_radius": 0.48,
+    "guide_cone_height": 0.255,
+    "neck_radius": 0.275,
+    "lower_spool_box_width": 0.66,
+    "lower_spool_box_height": 0.58,
+    "mandrel_radius": 0.195,
+    "mandrel_protrusion_z": 0.427,
+    "core_blockage_ratio": 0.43,
+    "core_step_tiers": 0,
+    "valves": [],
+    "flanges": []
+  },
+  "wings": [],
+  "mudmat": {
+    "enable_mudmat": false,
+    "thickness_z": 0.15,
+    "margin_x": 0.0,
+    "margin_y": 0.0
+  },
+  "policy": {
+    "lod": "lod1",
+    "union_overlap_m": 0.003,
+    "plane_snap_tol_m": 0.0005,
+    "min_feature_m": 0.04,
+    "radial_segments": 32,
+    "seabed_patch_size_m": 11.0,
+    "auto_calibrate_c2": true,
+    "forchheimer_c2_inv_m": [
+      0.28,
+      0.54,
+      0.52
+    ]
+  },
+  "custom_params": {
+    "spool_length_m": 8.0,
+    "pipe_diameter_m": 0.26,
+    "pipe_count": 2,
+    "bundle_pitch_y_m": 0.54,
+    "centerline_z_m": 0.42,
+    "enable_end_flanges": true,
+    "flange_outer_radius_m": 0.22,
+    "flange_thickness_m": 0.065,
+    "sleeper_count": 3
+  }
+}

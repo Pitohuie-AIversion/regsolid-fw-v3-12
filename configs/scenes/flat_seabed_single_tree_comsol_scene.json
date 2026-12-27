@@ -1,0 +1,51 @@
+{
+  "scene_id": "FLAT_SEABED_TREE_BENCHMARK",
+  "description": "标准 48x24m 平海床 (z=0.0m) 高精立式采油树 + PLEM + 法兰跨接管 COMSOL 瞬态绕流基准场景",
+  "length_unit": "m",
+  "domain_box_xy": [
+    -14.0,
+    34.0,
+    -12.0,
+    12.0
+  ],
+  "seabed": {
+    "mode": "flat",
+    "datum_offset_z_m": 0.0
+  },
+  "lod_policy": {
+    "mode": "uniform",
+    "default_lod": "lod1",
+    "bg_elements": 1800000
+  },
+  "units": [
+    {
+      "unit_id": "XT-01",
+      "preset": "DVXT_DETAILED",
+      "x_m": 0.0,
+      "y_m": 0.0,
+      "yaw_deg": 0.0
+    },
+    {
+      "unit_id": "PLEM-01",
+      "preset": "PLEM",
+      "x_m": 12.5,
+      "y_m": 0.0,
+      "yaw_deg": -90.0
+    }
+  ],
+  "pipelines": [
+    {
+      "link_id": "JMP-01",
+      "from_unit": "XT-01",
+      "from_port": "port_wing_1",
+      "to_unit": "PLEM-01",
+      "to_port": "port_tiein_0",
+      "pipeline_kind": "spool_jumper",
+      "pipe_diameter_m": 0.22,
+      "pipe_count": 2,
+      "standoff_m": 0.5,
+      "min_bridge_clearance_m": 2.2,
+      "enable_end_flanges": true
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "framework_version": "3.12.0",
+  "execution_mode": "STATIC_ONLY",
+  "record_scope": "Development placeholder. No runtime evidence or tool detection. See docs/target_environment_validation.md.",
+  "completed": false,
+  "exit_code": null,
+  "python_7_gates_passed": false,
+  "all_7_gates_passed": false,
+  "all_7_gates_runtime_status": "NOT_RUN",
+  "full_target_engineering_acceptance_status": "NOT_RUN",
+  "gates": {
+    "G1_all_archetypes_single_shell_zero_self_isect": {
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    "G2_32sample_halton_fuzzing": {
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    "G3_cli_reverse_synthetic_dirty_stl_import": {
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    "G4_auto_forchheimer_c2_monotonicity": {
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    "G5_3d_lbm_surrogate_viscous_wake_equivalence": {
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    "G6_undulating_terrain_field_and_physically_mated_scene": {
+      "status": "NOT_RUN",
+      "passed": false
+    },
+    "G7_multi_backend_and_cli_closed_loop": {
+      "status": "NOT_RUN",
+      "passed": false,
+      "backend_verification_layers": {
+        "stl_readback_2manifold": "NOT_RUN",
+        "step_script_ast_syntax": "NOT_RUN",
+        "comsol_java_static_class_and_syntax": "NOT_RUN",
+        "step_brep_runtime_generation": "NOT_RUN",
+        "comsol_java_compile": "NOT_RUN",
+        "comsol_mph_batch_run": "NOT_RUN"
+      }
+    }
+  }
+}

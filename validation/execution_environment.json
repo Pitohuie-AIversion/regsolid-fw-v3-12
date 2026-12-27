@@ -1,0 +1,24 @@
+{
+  "record_scope": "HISTORICAL PACKAGE SELF-REPORT ONLY. Not a measurement of this development copy or host. No current runtime verification.",
+  "framework_version": "3.12.0",
+  "audit_timestamp_iso": "2026-12-27T00:43:00-08:00",
+  "execution_mode": "STATIC_ONLY (user explicitly instructed not to run project code, scripts, tests, or install dependencies)",
+  "os_platform": "Linux-6.12.117+-x86_64-with-glibc2.36",
+  "python_version": "3.11.2",
+  "cpu_logical_cores": 2,
+  "python_packages_detected_statically": {
+    "numpy": "2.1.3",
+    "scipy": "1.15.2",
+    "shapely": "2.1.2",
+    "matplotlib": "3.10.1",
+    "build123d": null,
+    "cadquery_ocp": null
+  },
+  "external_cli_tools_detected": {
+    "java_runtime_present": true,
+    "javac_compiler_present": false,
+    "comsol_present": false,
+    "comsolcompile_present": false,
+    "drawio_cli_present": false
+  }
+}

@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="172.16mm" viewBox="0 0 1000 1076" role="img" aria-labelledby="figtitle figdesc" xml:lang="zh-CN">
+  <title id="figtitle">海底采油树参数化场景生成与校核流程</title>
+  <desc id="figdesc">输入设备几何参数、海床地形参数和布置与连接关系，统一单位与空间坐标，按细节层级建模并装配。检查场景约束并回读暂存网格。任一检查失败均阻断导出，记录问题并修正后重新建模。两项均满足时输出 STL 网格、STEP 生成脚本和 COMSOL Java 源码。本图表示方法流程，不表示已实测。</desc>
+  <rect width="1000" height="1076" fill="white"/>
+  <g font-family='"Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "SimHei", "Arial", sans-serif' stroke-linejoin="round" stroke-linecap="round" text-rendering="geometricPrecision">
+  <g id="equipment" transform="translate(22 16)"><title>设备几何参数</title>
+    <rect x="0" y="0" width="296" height="148" fill="#FFFFFF" stroke="#33576D" stroke-width="2.1"/>
+  <g id="equipment_sketch" transform="translate(0 0)"><title>设备几何参数示意</title>
+    <polyline points="71,94 71,45 86,30 210,30 225,45 225,94" fill="none" stroke="#7999A8" stroke-width="2.2"/>
+    <polyline points="74,92 100,73 125,93" fill="none" stroke="#7999A8" stroke-width="1.5"/>
+    <rect x="69" y="41" width="6" height="53" fill="#E9F1F6" stroke="#254962" stroke-width="1.8"/>
+    <rect x="67" y="39" width="10" height="5" fill="#BEDDDC" stroke="#254962" stroke-width="1.6"/>
+    <rect x="66.5" y="86" width="11" height="7" fill="#BEDDDC" stroke="#254962" stroke-width="1.6"/>
+    <rect x="84" y="99" width="14" height="5" fill="#254962" stroke="#254962" stroke-width="1"/>
+    <polyline points="222,92 196,73 171,93" fill="none" stroke="#7999A8" stroke-width="1.5"/>
+    <rect x="221" y="41" width="6" height="53" fill="#E9F1F6" stroke="#254962" stroke-width="1.8"/>
+    <rect x="219" y="39" width="10" height="5" fill="#BEDDDC" stroke="#254962" stroke-width="1.6"/>
+    <rect x="218.5" y="86" width="11" height="7" fill="#BEDDDC" stroke="#254962" stroke-width="1.6"/>
+    <rect x="198" y="99" width="14" height="5" fill="#254962" stroke="#254962" stroke-width="1"/>
+    <rect x="61" y="94" width="174" height="6" fill="#BEDDDC" stroke="#254962" stroke-width="2.2"/>
+    <rect x="126.5" y="86" width="43" height="7" fill="#E9F1F6" stroke="#254962" stroke-width="1.8"/>
+    <rect x="132" y="79" width="32" height="7" fill="#FFFFFF" stroke="#254962" stroke-width="1.8"/>
+    <rect x="138" y="20" width="20" height="61" fill="#FFFFFF" stroke="#254962" stroke-width="1.8"/>
+    <rect x="135.5" y="13" width="25" height="7" fill="#BEDDDC" stroke="#254962" stroke-width="1.8"/>
+    <rect x="132" y="24" width="32" height="5" fill="#E7F5F3" stroke="#254962" stroke-width="1.8"/>
+    <rect x="133" y="34" width="30" height="14" fill="#E7F5F3" stroke="#006D70" stroke-width="1.9"/>
+    <rect x="129" y="48" width="38" height="5" fill="#FFFFFF" stroke="#254962" stroke-width="1.8"/>
+    <rect x="80" y="55" width="136" height="9" fill="#FFFFFF" stroke="#254962" stroke-width="2"/>
+    <rect x="82.5" y="50" width="5" height="19" fill="#E7F5F3" stroke="#254962" stroke-width="1.7"/>
+    <rect x="89" y="51" width="4" height="17" fill="#FFFFFF" stroke="#254962" stroke-width="1.6"/>
+    <rect x="106.5" y="44" width="7" height="9" fill="#FFFFFF" stroke="#254962" stroke-width="1.8"/>
+    <rect x="101.5" y="37" width="17" height="7" fill="#BEDDDC" stroke="#006D70" stroke-width="1.8"/>
+    <rect x="99.5" y="50" width="21" height="19" fill="#E7F5F3" stroke="#006D70" stroke-width="2"/>
+    <circle cx="110" cy="59.5" r="5.3" fill="#FFFFFF" stroke="#006D70" stroke-width="1.8"/>
+    <polyline points="107,59.5 113,59.5" fill="none" stroke="#006D70" stroke-width="1.8"/>
+    <rect x="208.5" y="50" width="5" height="19" fill="#E7F5F3" stroke="#254962" stroke-width="1.7"/>
+    <rect x="203" y="51" width="4" height="17" fill="#FFFFFF" stroke="#254962" stroke-width="1.6"/>
+    <rect x="182.5" y="44" width="7" height="9" fill="#FFFFFF" stroke="#254962" stroke-width="1.8"/>
+    <rect x="177.5" y="37" width="17" height="7" fill="#BEDDDC" stroke="#006D70" stroke-width="1.8"/>
+    <rect x="175.5" y="50" width="21" height="19" fill="#E7F5F3" stroke="#006D70" stroke-width="2"/>
+    <circle cx="186" cy="59.5" r="5.3" fill="#FFFFFF" stroke="#006D70" stroke-width="1.8"/>
+    <polyline points="183,59.5 189,59.5" fill="none" stroke="#006D70" stroke-width="1.8"/>
+    <rect x="130.5" y="53" width="35" height="16" fill="#E7F5F3" stroke="#254962" stroke-width="2"/>
+    <rect x="135" y="69" width="26" height="10" fill="#FFFFFF" stroke="#254962" stroke-width="1.8"/>
+    <rect x="127" y="78" width="42" height="5" fill="#BEDDDC" stroke="#254962" stroke-width="1.8"/>
+    <circle cx="148" cy="60" r="10.3" fill="#FFFFFF" stroke="#254962" stroke-width="2"/>
+    <circle cx="148" cy="60" r="5.4" fill="#BEDDDC" stroke="#006D70" stroke-width="1.9"/>
+    <polyline points="140,41 156,41" fill="none" stroke="#006D70" stroke-width="1.7"/>
+  </g>
+    <text x="148" y="132.63" text-anchor="middle" font-size="25" font-weight="600" fill="#172E41">设备几何参数</text>
+  </g>
+  <g id="bathymetry" transform="translate(352 16)"><title>海床地形参数</title>
+    <rect x="0" y="0" width="296" height="148" fill="#FFFFFF" stroke="#33576D" stroke-width="2.1"/>
+  <g id="bathymetry_sketch" transform="translate(0 0)"><title>海床地形参数示意</title>
+    <polyline points="53.95,69.9 53.95,76.9 179.35,102.58 242.05,69.72 242.05,62.72" fill="none" stroke="#254962" stroke-width="1.75"/>
+    <polyline points="179.35,95.58 179.35,102.58" fill="none" stroke="#254962" stroke-width="1.75"/>
+    <polyline points="116.65,25.99 127.1,19.55 137.55,13.86 148,13.95 158.45,22.16 168.9,35.71 179.35,47.31 189.8,51.05 200.25,49.76 210.7,49.93 221.15,53.55 231.6,58.53 242.05,62.72" fill="none" stroke="#254962" stroke-width="2.2"/>
+    <polyline points="108.81,35.51 119.26,31.66 129.71,25.81 140.16,21.78 150.61,23.9 161.06,33.22 171.51,45.97 181.96,54.82 192.41,55.84 202.86,53.78 213.31,54.77 223.76,59.51 234.21,65.09" fill="none" stroke="#006D70" stroke-width="1.65"/>
+    <polyline points="100.98,42.6 111.43,41.42 121.88,37.58 132.32,32.59 142.78,30.31 153.23,34.15 163.68,44.03 174.13,55.41 184.58,61.31 195.03,60.05 205.48,57.83 215.93,59.99 226.38,65.86" fill="none" stroke="#006D70" stroke-width="1.65"/>
+    <polyline points="93.14,48.1 103.59,48.79 114.04,47.44 124.49,43.83 134.94,39.94 145.39,39.35 155.84,44.53 166.29,54.43 176.74,63.92 187.19,66.84 197.64,63.86 208.09,62.05 218.54,65.66" fill="none" stroke="#006D70" stroke-width="1.65"/>
+    <polyline points="85.3,52.8 95.75,54.49 106.2,55.02 116.65,53.62 127.1,50.49 137.55,47.83 148,48.78 158.45,54.87 168.9,64.26 179.35,71.44 189.8,71.54 200.25,67.44 210.7,66.6" fill="none" stroke="#006D70" stroke-width="1.65"/>
+    <polyline points="77.46,57.18 87.91,59.28 98.36,60.89 108.81,61.33 119.26,60.05 129.71,57.61 140.16,56.23 150.61,58.47 161.06,65.02 171.51,73.38 181.96,77.97 192.41,75.54 202.86,70.98" fill="none" stroke="#006D70" stroke-width="1.65"/>
+    <polyline points="69.63,61.44 80.08,63.69 90.53,65.77 100.98,67.31 111.43,67.76 121.88,66.79 132.32,65.21 142.78,65.07 153.23,68.27 163.68,74.81 174.13,81.69 184.58,83.52 195.03,79.01" fill="none" stroke="#006D70" stroke-width="1.65"/>
+    <polyline points="61.79,65.68 72.24,67.96 82.69,70.21 93.14,72.26 103.59,73.8 114.04,74.38 124.49,73.9 134.94,73.28 145.39,74.24 155.84,78.02 166.29,84.12 176.74,89.1 187.19,88.17" fill="none" stroke="#006D70" stroke-width="1.65"/>
+    <polyline points="53.95,69.9 64.4,72.2 74.85,74.49 85.3,76.73 95.75,78.79 106.2,80.4 116.65,81.25 127.1,81.43 137.55,81.8 148,83.61 158.45,87.58 168.9,92.81 179.35,95.58" fill="none" stroke="#254962" stroke-width="2.2"/>
+    <polyline points="53.95,69.9 61.79,65.68 69.63,61.44 77.46,57.18 85.3,52.8 93.14,48.1 100.98,42.6 108.81,35.51 116.65,25.99" fill="none" stroke="#254962" stroke-width="2.2"/>
+    <polyline points="64.4,72.2 72.24,67.96 80.08,63.69 87.91,59.28 95.75,54.49 103.59,48.79 111.43,41.42 119.26,31.66 127.1,19.55" fill="none" stroke="#006D70" stroke-width="1.45"/>
+    <polyline points="74.85,74.49 82.69,70.21 90.53,65.77 98.36,60.89 106.2,55.02 114.04,47.44 121.88,37.58 129.71,25.81 137.55,13.86" fill="none" stroke="#006D70" stroke-width="1.45"/>
+    <polyline points="85.3,76.73 93.14,72.26 100.98,67.31 108.81,61.33 116.65,53.62 124.49,43.83 132.32,32.59 140.16,21.78 148,13.95" fill="none" stroke="#006D70" stroke-width="1.45"/>
+    <polyline points="95.75,78.79 103.59,73.8 111.43,67.76 119.26,60.05 127.1,50.49 134.94,39.94 142.78,30.31 150.61,23.9 158.45,22.16" fill="none" stroke="#006D70" stroke-width="1.45"/>
+    <polyline points="106.2,80.4 114.04,74.38 121.88,66.79 129.71,57.61 137.55,47.83 145.39,39.35 153.23,34.15 161.06,33.22 168.9,35.71" fill="none" stroke="#006D70" stroke-width="1.45"/>
+    <polyline points="116.65,81.25 124.49,73.9 132.32,65.21 140.16,56.23 148,48.78 155.84,44.53 163.68,44.03 171.51,45.97 179.35,47.31" fill="none" stroke="#006D70" stroke-width="1.45"/>
+    <polyline points="127.1,81.43 134.94,73.28 142.78,65.07 150.61,58.47 158.45,54.87 166.29,54.43 174.13,55.41 181.96,54.82 189.8,51.05" fill="none" stroke="#006D70" stroke-width="1.45"/>
+    <polyline points="137.55,81.8 145.39,74.24 153.23,68.27 161.06,65.02 168.9,64.26 176.74,63.92 184.58,61.31 192.41,55.84 200.25,49.76" fill="none" stroke="#006D70" stroke-width="1.45"/>
+    <polyline points="148,83.61 155.84,78.02 163.68,74.81 171.51,73.38 179.35,71.44 187.19,66.84 195.03,60.05 202.86,53.78 210.7,49.93" fill="none" stroke="#006D70" stroke-width="1.45"/>
+    <polyline points="158.45,87.58 166.29,84.12 174.13,81.69 181.96,77.97 189.8,71.54 197.64,63.86 205.48,57.83 213.31,54.77 221.15,53.55" fill="none" stroke="#006D70" stroke-width="1.45"/>
+    <polyline points="168.9,92.81 176.74,89.1 184.58,83.52 192.41,75.54 200.25,67.44 208.09,62.05 215.93,59.99 223.76,59.51 231.6,58.53" fill="none" stroke="#006D70" stroke-width="1.45"/>
+    <polyline points="179.35,95.58 187.19,88.17 195.03,79.01 202.86,70.98 210.7,66.6 218.54,65.66 226.38,65.86 234.21,65.09 242.05,62.72" fill="none" stroke="#254962" stroke-width="2.2"/>
+  </g>
+    <text x="148" y="132.63" text-anchor="middle" font-size="25" font-weight="600" fill="#172E41">海床地形参数</text>
+  </g>
+  <g id="plan" transform="translate(682 16)"><title>布置与连接关系</title>
+    <rect x="0" y="0" width="296" height="148" fill="#FFFFFF" stroke="#33576D" stroke-width="2.1"/>
+  <g id="plan_sketch" transform="translate(0 0)"><title>布置与连接关系示意</title>
+    <polyline points="80,31 106,31 118,43 132,43" fill="none" stroke="#006D70" stroke-width="3.8"/>
+    <polyline points="80,87 106,87 118,75 132,75" fill="none" stroke="#006D70" stroke-width="3.8"/>
+    <polyline points="162,59 185,59 185,38 209,38" fill="none" stroke="#006D70" stroke-width="3.8"/>
+    <polyline points="162,59 185,59 185,80 209,80" fill="none" stroke="#006D70" stroke-width="3.8"/>
+    <rect x="53" y="16" width="34" height="30" fill="#E9F1F6" stroke="#254962" stroke-width="1.85"/>
+    <circle cx="57" cy="20" r="1.75" fill="#254962" stroke="none" stroke-width="0"/>
+    <circle cx="57" cy="42" r="1.75" fill="#254962" stroke="none" stroke-width="0"/>
+    <circle cx="83" cy="20" r="1.75" fill="#254962" stroke="none" stroke-width="0"/>
+    <circle cx="83" cy="42" r="1.75" fill="#254962" stroke="none" stroke-width="0"/>
+    <circle cx="70" cy="31" r="9.2" fill="#FFFFFF" stroke="#006D70" stroke-width="2"/>
+    <circle cx="70" cy="31" r="4.1" fill="#BEDDDC" stroke="#006D70" stroke-width="1.6"/>
+    <rect x="53" y="72" width="34" height="30" fill="#E9F1F6" stroke="#254962" stroke-width="1.85"/>
+    <circle cx="57" cy="76" r="1.75" fill="#254962" stroke="none" stroke-width="0"/>
+    <circle cx="57" cy="98" r="1.75" fill="#254962" stroke="none" stroke-width="0"/>
+    <circle cx="83" cy="76" r="1.75" fill="#254962" stroke="none" stroke-width="0"/>
+    <circle cx="83" cy="98" r="1.75" fill="#254962" stroke="none" stroke-width="0"/>
+    <circle cx="70" cy="87" r="9.2" fill="#FFFFFF" stroke="#006D70" stroke-width="2"/>
+    <circle cx="70" cy="87" r="4.1" fill="#BEDDDC" stroke="#006D70" stroke-width="1.6"/>
+    <rect x="130" y="27" width="34" height="64" fill="#FFFFFF" stroke="#254962" stroke-width="2"/>
+    <rect x="136" y="33" width="22" height="52" fill="#E9F1F6" stroke="#254962" stroke-width="1.5"/>
+    <polyline points="147,35 147,83" fill="none" stroke="#006D70" stroke-width="3"/>
+    <polyline points="134,43 160,43" fill="none" stroke="#006D70" stroke-width="2"/>
+    <circle cx="147" cy="43" r="4.5" fill="#FFFFFF" stroke="#006D70" stroke-width="2"/>
+    <polyline points="134,59 160,59" fill="none" stroke="#006D70" stroke-width="2"/>
+    <circle cx="147" cy="59" r="4.5" fill="#FFFFFF" stroke="#006D70" stroke-width="2"/>
+    <polyline points="134,75 160,75" fill="none" stroke="#006D70" stroke-width="2"/>
+    <circle cx="147" cy="75" r="4.5" fill="#FFFFFF" stroke="#006D70" stroke-width="2"/>
+    <polyline points="125,38 125,48" fill="none" stroke="#254962" stroke-width="2.1"/>
+    <polyline points="125,70 125,80" fill="none" stroke="#254962" stroke-width="2.1"/>
+    <polyline points="169,54 169,64" fill="none" stroke="#254962" stroke-width="2.1"/>
+    <rect x="207" y="28" width="33" height="20" fill="#E7F5F3" stroke="#254962" stroke-width="1.9"/>
+    <polyline points="212,38 235,38" fill="none" stroke="#006D70" stroke-width="2"/>
+    <polyline points="215,32 215,44" fill="none" stroke="#254962" stroke-width="1.8"/>
+    <polyline points="232,32 232,44" fill="none" stroke="#254962" stroke-width="1.8"/>
+    <circle cx="223.5" cy="38" r="3.9" fill="#FFFFFF" stroke="#006D70" stroke-width="1.7"/>
+    <rect x="207" y="70" width="33" height="20" fill="#E7F5F3" stroke="#254962" stroke-width="1.9"/>
+    <polyline points="212,80 235,80" fill="none" stroke="#006D70" stroke-width="2"/>
+    <polyline points="215,74 215,86" fill="none" stroke="#254962" stroke-width="1.8"/>
+    <polyline points="232,74 232,86" fill="none" stroke="#254962" stroke-width="1.8"/>
+    <circle cx="223.5" cy="80" r="3.9" fill="#FFFFFF" stroke="#006D70" stroke-width="1.7"/>
+  </g>
+    <text x="148" y="132.63" text-anchor="middle" font-size="25" font-weight="600" fill="#172E41">布置与连接关系</text>
+  </g>
+  <g id="normalize" transform="translate(195 226)"><title>参数预处理</title>
+    <rect x="0" y="0" width="610" height="64" fill="#FFFFFF" stroke="#33576D" stroke-width="2.2"/>
+    <rect x="1.1" y="1.1" width="171" height="61.8" fill="#E9F1F6" stroke="none" stroke-width="0"/>
+    <polyline points="172,0 172,64" fill="none" stroke="#33576D" stroke-width="1.75"/>
+    <text x="86" y="40.63" text-anchor="middle" font-size="25" font-weight="650" fill="#254962">参数预处理</text>
+    <text x="391" y="40.28" text-anchor="middle" font-size="24" font-weight="400" fill="#172E41">统一长度单位与空间坐标系</text>
+  </g>
+  <g id="lod" transform="translate(195 326)"><title>设备建模</title>
+    <rect x="0" y="0" width="610" height="64" fill="#FFFFFF" stroke="#33576D" stroke-width="2.2"/>
+    <rect x="1.1" y="1.1" width="171" height="61.8" fill="#E9F1F6" stroke="none" stroke-width="0"/>
+    <polyline points="172,0 172,64" fill="none" stroke="#33576D" stroke-width="1.75"/>
+    <text x="86" y="40.63" text-anchor="middle" font-size="25" font-weight="650" fill="#254962">设备建模</text>
+    <text x="391" y="40.28" text-anchor="middle" font-size="24" font-weight="400" fill="#172E41">按细节层级（LOD）生成设备几何</text>
+  </g>
+  <g id="assemble" transform="translate(195 426)"><title>场景装配</title>
+    <rect x="0" y="0" width="610" height="64" fill="#FFFFFF" stroke="#33576D" stroke-width="2.2"/>
+    <rect x="1.1" y="1.1" width="171" height="61.8" fill="#E9F1F6" stroke="none" stroke-width="0"/>
+    <polyline points="172,0 172,64" fill="none" stroke="#33576D" stroke-width="1.75"/>
+    <text x="86" y="40.63" text-anchor="middle" font-size="25" font-weight="650" fill="#254962">场景装配</text>
+    <text x="391" y="40.28" text-anchor="middle" font-size="24" font-weight="400" fill="#172E41">设备就位、端口定位与管线连接</text>
+  </g>
+  <g id="scene_ok"><polygon points="318,586 500,524 682,586 500,648" fill="#E7F5F3" stroke="#006D70" stroke-width="2.4"/><text text-anchor="middle" x="500" y="594.3" fill="#006D70" font-size="24" font-weight="650">满足场景约束？</text></g>
+  <g id="mesh_ok"><polygon points="318,852 500,790 682,852 500,914" fill="#E7F5F3" stroke="#006D70" stroke-width="2.4"/><text text-anchor="middle" x="500" y="860.3" fill="#006D70" font-size="24" font-weight="650">拓扑检查合格？</text></g>
+  <g id="readback" transform="translate(325 690)"><title>STL 回读</title>
+    <rect x="0" y="0" width="350" height="64" fill="#FFFFFF" stroke="#33576D" stroke-width="2.2"/>
+    <text x="175" y="40.28" text-anchor="middle" font-size="24" font-weight="550" fill="#172E41">暂存并回读 STL 网格</text>
+  </g>
+  <g id="checks" transform="translate(18 534)"><title>端口接合与三维碰撞，地形支承与管线净空，网格规模与内存预算</title>
+    <polyline points="228,1 243,1 243,103 228,103" fill="none" stroke="#39576C" stroke-width="1.9"/>
+    <text x="110" y="25.24" text-anchor="middle" font-size="21" font-weight="400" fill="#39576C">端口接合与三维碰撞</text>
+    <text x="110" y="59.25" text-anchor="middle" font-size="21" font-weight="400" fill="#39576C">地形支承与管线净空</text>
+    <text x="110" y="93.25" text-anchor="middle" font-size="21" font-weight="400" fill="#39576C">网格规模与内存预算</text>
+  </g>
+  <g id="topology" transform="translate(18 817)"><title>封闭性与流形性，壳体数与三角面数</title>
+    <polyline points="228,1 243,1 243,69 228,69" fill="none" stroke="#39576C" stroke-width="1.9"/>
+    <text x="110" y="25.24" text-anchor="middle" font-size="21" font-weight="400" fill="#39576C">封闭性与流形性</text>
+    <text x="110" y="59.25" text-anchor="middle" font-size="21" font-weight="400" fill="#39576C">壳体数与三角面数</text>
+  </g>
+  <g id="revise" transform="translate(736 671)"><title>阻断导出，记录问题并修正</title>
+    <rect x="0" y="0" width="210" height="102" fill="#FDF3ED" stroke="#98482E" stroke-width="2.1"/>
+    <text x="105" y="40.28" text-anchor="middle" font-size="24" font-weight="650" fill="#98482E">阻断导出</text>
+    <text x="105" y="77.25" text-anchor="middle" font-size="21" font-weight="400" fill="#98482E">记录问题并修正</text>
+  </g>
+  <g id="stl" transform="translate(22 990)"><title>STL 表面网格</title>
+    <rect x="0" y="0" width="296" height="68" fill="#E7F5F3" stroke="#006D70" stroke-width="2.3"/>
+    <text x="148" y="42.28" text-anchor="middle" font-size="24" font-weight="650" fill="#006D70">STL 表面网格</text>
+  </g>
+  <g id="step" transform="translate(352 990)"><title>STEP 生成脚本</title>
+    <rect x="0" y="0" width="296" height="68" fill="#E7F5F3" stroke="#006D70" stroke-width="2.3"/>
+    <text x="148" y="42.28" text-anchor="middle" font-size="24" font-weight="650" fill="#006D70">STEP 生成脚本</text>
+  </g>
+  <g id="java" transform="translate(682 990)"><title>COMSOL Java 源码</title>
+    <rect x="0" y="0" width="296" height="68" fill="#E7F5F3" stroke="#006D70" stroke-width="2.3"/>
+    <text x="148" y="42.28" text-anchor="middle" font-size="24" font-weight="650" fill="#006D70">COMSOL Java 源码</text>
+  </g>
+    <circle cx="500" cy="195" r="3" fill="#254962" stroke="none" stroke-width="0"/>
+    <circle cx="500" cy="958" r="3" fill="#254962" stroke="none" stroke-width="0"/>
+  <g id="geometry_in"><polyline fill="none" stroke="#254962" stroke-width="2.35" points="170,164 170,195 497,195"/>
+  </g>
+  <g id="terrain_in"><polyline fill="none" stroke="#254962" stroke-width="2.35" points="500,164 500,192"/>
+  </g>
+  <g id="plan_in"><polyline fill="none" stroke="#254962" stroke-width="2.35" points="830,164 830,195 503,195"/>
+  </g>
+  <g id="start"><polyline fill="none" stroke="#254962" stroke-width="2.35" points="500,198 500,216"/>
+    <polygon points="500,226 494.4,213 505.6,213" fill="#254962" stroke="none"/>
+  </g>
+  <g id="build"><polyline fill="none" stroke="#254962" stroke-width="2.35" points="500,290 500,316"/>
+    <polygon points="500,326 494.4,313 505.6,313" fill="#254962" stroke="none"/>
+  </g>
+  <g id="place"><polyline fill="none" stroke="#254962" stroke-width="2.35" points="500,390 500,416"/>
+    <polygon points="500,426 494.4,413 505.6,413" fill="#254962" stroke="none"/>
+  </g>
+  <g id="inspect"><polyline fill="none" stroke="#254962" stroke-width="2.35" points="500,490 500,514"/>
+    <polygon points="500,524 494.4,511 505.6,511" fill="#254962" stroke="none"/>
+  </g>
+  <g id="conditions"><polyline fill="none" stroke="#39576C" stroke-width="1.7" points="262,586 318,586" stroke-dasharray="8 6"/>
+  </g>
+  <g id="mesh_checks"><polyline fill="none" stroke="#39576C" stroke-width="1.7" points="262,852 318,852" stroke-dasharray="8 6"/>
+  </g>
+  <g id="accept_scene"><polyline fill="none" stroke="#006D70" stroke-width="2.35" points="500,648 500,680"/>
+    <polygon points="500,690 494.4,677 505.6,677" fill="#006D70" stroke="none"/>
+  </g>
+  <g id="verify_file"><polyline fill="none" stroke="#254962" stroke-width="2.35" points="500,754 500,780"/>
+    <polygon points="500,790 494.4,777 505.6,777" fill="#254962" stroke="none"/>
+  </g>
+  <g id="reject_scene"><polyline fill="none" stroke="#98482E" stroke-width="2.35" points="682,586 841,586 841,661" stroke-dasharray="8 6"/>
+    <polygon points="841,671 835.4,658 846.6,658" fill="#98482E" stroke="none"/>
+  </g>
+  <g id="reject_topology"><polyline fill="none" stroke="#98482E" stroke-width="2.35" points="682,852 841,852 841,783" stroke-dasharray="8 6"/>
+    <polygon points="841,773 846.6,786 835.4,786" fill="#98482E" stroke="none"/>
+  </g>
+  <g id="rebuild"><polyline fill="none" stroke="#98482E" stroke-width="2.35" points="946,722 976,722 976,258 815,258" stroke-dasharray="8 6"/>
+    <polygon points="805,258 818,252.4 818,263.6" fill="#98482E" stroke="none"/>
+  </g>
+  <g id="accept_file"><polyline fill="none" stroke="#254962" stroke-width="2.35" points="500,914 500,955"/>
+  </g>
+  <g id="deliver_stl"><polyline fill="none" stroke="#254962" stroke-width="2.35" points="497,958 170,958 170,980"/>
+    <polygon points="170,990 164.4,977 175.6,977" fill="#254962" stroke="none"/>
+  </g>
+  <g id="deliver_step"><polyline fill="none" stroke="#254962" stroke-width="2.35" points="500,961 500,980"/>
+    <polygon points="500,990 494.4,977 505.6,977" fill="#254962" stroke="none"/>
+  </g>
+  <g id="deliver_java"><polyline fill="none" stroke="#254962" stroke-width="2.35" points="503,958 830,958 830,980"/>
+    <polygon points="830,990 824.4,977 835.6,977" fill="#254962" stroke="none"/>
+  </g>
+    <text x="525" y="674.25" text-anchor="middle" font-size="21" font-weight="600" fill="#006D70">是</text>
+    <text x="525" y="941.25" text-anchor="middle" font-size="21" font-weight="600" fill="#006D70">是</text>
+    <text x="723" y="571.25" text-anchor="middle" font-size="21" font-weight="600" fill="#98482E">否</text>
+    <text x="723" y="837.25" text-anchor="middle" font-size="21" font-weight="600" fill="#98482E">否</text>
+  </g>
+</svg>

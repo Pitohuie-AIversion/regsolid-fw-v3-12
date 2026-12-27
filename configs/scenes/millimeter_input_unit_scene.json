@@ -1,0 +1,71 @@
+{
+  "scene_id": "MM_UNIT_NORMALIZATION_SCENE_V312",
+  "description": "毫米 (mm) 工程图纸单位输入示例：含手动 C2 (1/mm -> 1/m)、缺省起伏海床参数保护及真实端口对接跨接管",
+  "length_unit": "mm",
+  "domain_box_xy": [
+    -12000.0,
+    24000.0,
+    -10000.0,
+    10000.0
+  ],
+  "seabed": {
+    "mode": "sloped",
+    "slope_x": 0.005,
+    "slope_y": 0.0,
+    "datum_offset_z_m": 0.0
+  },
+  "lod_policy": {
+    "mode": "per_unit",
+    "default_lod": "lod1",
+    "bg_elements": 1200000
+  },
+  "units": [
+    {
+      "unit_id": "XT-MM-01",
+      "preset": "DVXT_DETAILED",
+      "x_m": 0.0,
+      "y_m": 0.0,
+      "yaw_deg": 0.0,
+      "lod_override": "lod1",
+      "overrides": {
+        "envelope": {
+          "span_x": 2240.0,
+          "span_y": 1820.0
+        },
+        "policy": {
+          "auto_calibrate_c2": false,
+          "forchheimer_c2_inv_m": [
+            0.00084,
+            0.00078,
+            0.00112
+          ]
+        }
+      }
+    },
+    {
+      "unit_id": "PLEM-MM-02",
+      "preset": "PLEM",
+      "x_m": 12500.0,
+      "y_m": 0.0,
+      "yaw_deg": -90.0,
+      "lod_override": "lod2"
+    }
+  ],
+  "pipelines": [
+    {
+      "link_id": "JMP-MM-01",
+      "from_unit": "XT-MM-01",
+      "from_port": "port_wing_1",
+      "to_unit": "PLEM-MM-02",
+      "to_port": "port_tiein_0",
+      "pipeline_kind": "spool_jumper",
+      "connection_mode": "physical_mate",
+      "pipe_diameter_m": 220.0,
+      "pipe_count": 2,
+      "bundle_pitch_y_m": 520.0,
+      "standoff_m": 520.0,
+      "min_bridge_clearance_m": 2200.0,
+      "enable_end_flanges": true
+    }
+  ]
+}

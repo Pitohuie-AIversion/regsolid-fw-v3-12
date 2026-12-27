@@ -1,0 +1,83 @@
+{
+  "scene_id": "SLOPED_ASYMMETRIC_MULTIBUNDLE_SCENE",
+  "description": "倾斜海床不等高端口与多管束连接示例，三管跨接管及双管鹅颈过渡汇流管线",
+  "length_unit": "m",
+  "domain_box_xy": [
+    -14.0,
+    40.0,
+    -14.0,
+    14.0
+  ],
+  "seabed": {
+    "mode": "sloped",
+    "slope_x": 0.015,
+    "slope_y": -0.008,
+    "datum_offset_z_m": 0.0
+  },
+  "lod_policy": {
+    "mode": "roi_graded",
+    "default_lod": "lod1",
+    "roi_xy": [
+      0.0,
+      0.0
+    ],
+    "flow_dir_deg": 10.0,
+    "r_near_m": 13.0,
+    "r_mid_m": 29.0,
+    "bg_elements": 2000000
+  },
+  "units": [
+    {
+      "unit_id": "XT-SLOPE-01",
+      "preset": "DVXT_DETAILED",
+      "x_m": 0.0,
+      "y_m": 0.0,
+      "yaw_deg": 0.0
+    },
+    {
+      "unit_id": "MAN-SLOPE-01",
+      "preset": "MANIFOLD",
+      "x_m": 13.5,
+      "y_m": 0.0,
+      "yaw_deg": -45.0
+    },
+    {
+      "unit_id": "PLEM-SLOPE-01",
+      "preset": "PLEM",
+      "x_m": 28.5,
+      "y_m": 2.6,
+      "yaw_deg": 0.0
+    }
+  ],
+  "pipelines": [
+    {
+      "link_id": "JMP-SLOPE-2P",
+      "from_unit": "XT-SLOPE-01",
+      "from_port": "port_wing_1",
+      "to_unit": "MAN-SLOPE-01",
+      "to_port": "port_tiein_1",
+      "pipeline_kind": "spool_jumper",
+      "connection_mode": "physical_mate",
+      "pipe_diameter_m": 0.22,
+      "pipe_count": 3,
+      "bundle_pitch_y_m": 0.48,
+      "standoff_m": 0.56,
+      "min_bridge_clearance_m": 2.25,
+      "enable_end_flanges": true
+    },
+    {
+      "link_id": "FL-SLOPE-2P",
+      "from_unit": "MAN-SLOPE-01",
+      "from_port": "port_header_east",
+      "to_unit": "PLEM-SLOPE-01",
+      "to_port": "port_export_west",
+      "pipeline_kind": "flowline_spool",
+      "connection_mode": "physical_mate",
+      "pipe_diameter_m": 0.26,
+      "pipe_count": 2,
+      "bundle_pitch_y_m": 0.56,
+      "standoff_m": 0.68,
+      "enable_end_flanges": true
+    }
+  ]
+}

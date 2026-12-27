@@ -1,0 +1,203 @@
+{
+  "asset_kind": "DVXT",
+  "asset_id": "DVXT_DETAILED_01",
+  "envelope": {
+    "span_x": 2.12,
+    "span_y": 1.76,
+    "frame_elevation_z": 1.84,
+    "frame_height_z": 1.22,
+    "datum_z": 0.0,
+    "embed_depth_m": 0.0
+  },
+  "frame": {
+    "enable_frame": true,
+    "beam_width": 0.095,
+    "bays_x": 3,
+    "bays_y": 1,
+    "floor_cross_bearers": true,
+    "panel_thickness": 0.048,
+    "roof_coverage": 0.88,
+    "roof_notch": "BL",
+    "side_shields": {
+      "+x": 0.76,
+      "-x": 0.0,
+      "+y": 0.0,
+      "-y": 0.52
+    },
+    "cantilever_panels": [
+      {
+        "face": "-x",
+        "outward_offset_m": 0.14,
+        "width_ratio": 0.44,
+        "height_ratio": 0.62,
+        "shift_along_face": 0.26,
+        "shift_vertical": 0.05,
+        "bracket_count": 2
+      }
+    ]
+  },
+  "core": {
+    "enable_axial_column": true,
+    "wellhead_radius": 0.24,
+    "wellhead_height": 0.565,
+    "guide_cone_radius": 0.48,
+    "guide_cone_height": 0.255,
+    "neck_radius": 0.275,
+    "lower_spool_box_width": 0.66,
+    "lower_spool_box_height": 0.58,
+    "mandrel_radius": 0.195,
+    "mandrel_protrusion_z": 0.427,
+    "core_blockage_ratio": 0.24,
+    "core_step_tiers": 1,
+    "suppress_legacy_bluff_when_valves_present": true,
+    "valves": [
+      {
+        "name": "lower_master_valve",
+        "valve_kind": "gate",
+        "cx_m": 0.0,
+        "cy_m": 0.0,
+        "cz_m": 1.18,
+        "body_width_m": 0.48,
+        "body_height_m": 0.34,
+        "actuator_dir": "+y",
+        "actuator_length_m": 0.42,
+        "actuator_radius_m": 0.135,
+        "flange_outer_radius_m": 0.28,
+        "flange_thickness_m": 0.055
+      },
+      {
+        "name": "upper_master_valve",
+        "valve_kind": "gate",
+        "cx_m": 0.0,
+        "cy_m": 0.0,
+        "cz_m": 1.62,
+        "body_width_m": 0.46,
+        "body_height_m": 0.32,
+        "actuator_dir": "-y",
+        "actuator_length_m": 0.4,
+        "actuator_radius_m": 0.13,
+        "flange_outer_radius_m": 0.27,
+        "flange_thickness_m": 0.052
+      },
+      {
+        "name": "swab_valve",
+        "valve_kind": "gate",
+        "cx_m": 0.0,
+        "cy_m": 0.0,
+        "cz_m": 2.62,
+        "body_width_m": 0.4,
+        "body_height_m": 0.3,
+        "actuator_dir": "+y",
+        "actuator_length_m": 0.36,
+        "actuator_radius_m": 0.115,
+        "flange_outer_radius_m": 0.24,
+        "flange_thickness_m": 0.05
+      },
+      {
+        "name": "production_wing_valve",
+        "valve_kind": "ball",
+        "cx_m": 0.56,
+        "cy_m": -0.06,
+        "cz_m": 2.22,
+        "body_width_m": 0.38,
+        "body_height_m": 0.34,
+        "actuator_dir": "+z",
+        "actuator_length_m": 0.4,
+        "actuator_radius_m": 0.115,
+        "flange_outer_radius_m": 0.22,
+        "flange_thickness_m": 0.048
+      },
+      {
+        "name": "annulus_wing_valve",
+        "valve_kind": "choke",
+        "cx_m": -0.54,
+        "cy_m": 0.12,
+        "cz_m": 2.22,
+        "body_width_m": 0.36,
+        "body_height_m": 0.32,
+        "actuator_dir": "+z",
+        "actuator_length_m": 0.36,
+        "actuator_radius_m": 0.105,
+        "flange_outer_radius_m": 0.21,
+        "flange_thickness_m": 0.048
+      }
+    ],
+    "flanges": [
+      {
+        "name": "wellhead_lockdown_flange",
+        "orientation": "vertical",
+        "cx_m": 0.0,
+        "cy_m": 0.0,
+        "cz_m": 0.44,
+        "yaw_deg": 0.0,
+        "outer_radius_m": 0.36,
+        "neck_radius_m": 0.24,
+        "ring_thickness_m": 0.085,
+        "hub_length_m": 0.09
+      },
+      {
+        "name": "tree_cap_hub_flange",
+        "orientation": "vertical",
+        "cx_m": 0.0,
+        "cy_m": 0.0,
+        "cz_m": 3.32,
+        "yaw_deg": 0.0,
+        "outer_radius_m": 0.29,
+        "neck_radius_m": 0.195,
+        "ring_thickness_m": 0.075,
+        "hub_length_m": 0.07
+      }
+    ]
+  },
+  "wings": [
+    {
+      "name": "left_choke_wing",
+      "azimuth_deg": 180.0,
+      "anchor_z": 1.1,
+      "lateral_offset_m": 0.14,
+      "reach_m": 1.15,
+      "arm_topology": "single_with_hanger",
+      "payload_kind": "choke_cylinder",
+      "payload_size_m": 0.39,
+      "payload_height_m": 1.1,
+      "include_end_flange": true,
+      "flange_radius_m": 0.22,
+      "flange_thickness_m": 0.06
+    },
+    {
+      "name": "right_connector_wing",
+      "azimuth_deg": 0.0,
+      "anchor_z": 1.06,
+      "lateral_offset_m": -0.06,
+      "reach_m": 1.104,
+      "arm_topology": "dual_truss",
+      "payload_kind": "connector_box",
+      "payload_size_m": 0.38,
+      "payload_height_m": 0.68,
+      "include_end_flange": true,
+      "flange_radius_m": 0.22,
+      "flange_thickness_m": 0.06
+    }
+  ],
+  "mudmat": {
+    "enable_mudmat": false,
+    "thickness_z": 0.15,
+    "margin_x": 0.0,
+    "margin_y": 0.0
+  },
+  "policy": {
+    "lod": "lod1",
+    "union_overlap_m": 0.003,
+    "plane_snap_tol_m": 0.0005,
+    "min_feature_m": 0.04,
+    "radial_segments": 32,
+    "seabed_patch_size_m": 6.0,
+    "auto_calibrate_c2": true,
+    "forchheimer_c2_inv_m": [
+      0.84,
+      0.78,
+      1.12
+    ]
+  },
+  "custom_params": {}
+}

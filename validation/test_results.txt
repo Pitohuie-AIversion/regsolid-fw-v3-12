@@ -1,0 +1,114 @@
+HISTORICAL PACKAGE SELF-REPORT ONLY. Counts and claims below do not apply to this development copy.
+Current runtime tests, gate checks and target validation are NOT_RUN. See docs/target_environment_validation.md.
+
+==============================================================================
+regsolid_fw v3.12.0 Automated Test Suite Execution Ledger
+==============================================================================
+Execution Policy : STATIC_ONLY / NOT_RUN (per explicit user directive:
+                   '本轮只实现与静态检查，不运行项目代码、脚本或测试；将测试和目标环境验证列为待执行')
+AST Syntax Audit : PASS (32 Python files, 0 syntax errors, 0 unresolved imports)
+Discovered Tests : 90 test methods across 3 test suites (static AST inventory)
+Executed Count   : 0
+Passed Count     : 0  (unexecuted tests are NEVER counted as passed per Principle 9)
+NOT_RUN Count    : 90
+
+Command to run on target workstation:
+    PYTHONPATH=src python3 -m unittest discover -s tests -v
+
+Static Test Case Inventory (Status = NOT_RUN):
+
+[test_regsolid_framework.py] (55 test methods)
+  - [NOT_RUN] TestRegSolidFramework.test_01_registry_contains_all_six_archetypes_and_version
+  - [NOT_RUN] TestRegSolidFramework.test_02_guardrail_rejects_sub_threshold_sliver_and_undersized_seabed_patch
+  - [NOT_RUN] TestRegSolidFramework.test_03_all_six_presets_compile_strict_2manifold_across_all_lods
+  - [NOT_RUN] TestRegSolidFramework.test_04_control_parameters_monotonically_drive_geometry
+  - [NOT_RUN] TestRegSolidFramework.test_05_halton_parameter_sweep_supports_all_six_registered_presets
+  - [NOT_RUN] TestRegSolidFramework.test_06_backends_emit_valid_stl_step_and_comsol_java
+  - [NOT_RUN] TestRegSolidFramework.test_07_datum_z_vertical_shift_rigidity_across_all_six_presets
+  - [NOT_RUN] TestRegSolidFramework.test_08_compile_ir_lod3_auto_calibrates_and_invalidates_cache_on_mutation
+  - [NOT_RUN] TestRegSolidFramework.test_09_comsol_java_auto_propagates_ir_datum_z_without_manual_arg
+  - [NOT_RUN] TestRegSolidFramework.test_10_ascii_stl_bom_and_shifted_vendor_origin_import
+  - [NOT_RUN] TestRegSolidFramework.test_11_single_wing_dirty_stl_import_does_not_hallucinate_second_wing
+  - [NOT_RUN] TestRegSolidFramework.test_12_step_build123d_rotates_oblique_wing_boxes
+  - [NOT_RUN] TestRegSolidFramework.test_13_spool_jumper_lod3_preserves_open_seabed_corridor_under_bridge
+  - [NOT_RUN] TestRegSolidFramework.test_14_seabed_cable_corridor_lod3_retains_cutout_and_embedment
+  - [NOT_RUN] TestRegSolidFramework.test_15_oblique_and_single_wing_dvxt_lod3_follow_wing_azimuths
+  - [NOT_RUN] TestRegSolidFramework.test_16_mudmat_top_anchor_invariant_under_embed_depth
+  - [NOT_RUN] TestRegSolidFramework.test_17_whole_field_seabed_valid_and_comsol_geom_run_precedes_volume_force
+  - [NOT_RUN] TestRegSolidFramework.test_18_custom_booster_skid_example_plugin_datum_z_invariance
+  - [NOT_RUN] TestRegSolidFramework.test_19_strict_single_shell_across_all_presets_configs_and_lods
+  - [NOT_RUN] TestRegSolidFramework.test_20_forchheimer_c2_invariant_under_datum_z_and_underground_embed_depth
+  - [NOT_RUN] TestRegSolidFramework.test_21_hxt_seabed_cutout_consistency_and_nested_cutout_pruning
+  - [NOT_RUN] TestRegSolidFramework.test_22_whole_field_comsol_java_builds_bathymetry_subtracts_solids_and_retains_lod3
+  - [NOT_RUN] TestRegSolidFramework.test_23_overlapping_frustum_frustum_boolean_union_is_strict_2manifold
+  - [NOT_RUN] TestRegSolidFramework.test_24_forchheimer_c2_no_packed_bed_singularity_on_solid_cable_berm
+  - [NOT_RUN] TestRegSolidFramework.test_25_multi_archetype_dirty_stl_auto_import_and_inverted_normals
+  - [NOT_RUN] TestRegSolidFramework.test_26_whole_field_comsol_java_deletes_subsoil_trims_lod3_and_omits_floating_workplanes
+  - [NOT_RUN] TestRegSolidFramework.test_27_comsol_java_uses_exact_64_api_property_names_and_domain_init
+  - [NOT_RUN] TestRegSolidFramework.test_28_schema_guardrails_reject_negative_radii_bad_lod_and_json_key_typos
+  - [NOT_RUN] TestRegSolidFramework.test_29_disabled_frame_omits_ghost_upper_cage_in_lod3
+  - [NOT_RUN] TestRegSolidFramework.test_30_cli_build_field_exports_world_stls_and_supports_custom_field_json
+  - [NOT_RUN] TestRegSolidFramework.test_31_comsol_bathymetry_surface_strictly_wider_than_subsoil_and_ocean_blocks
+  - [NOT_RUN] TestRegSolidFramework.test_32_all_four_field_jumpers_connect_closely_to_wellheads_and_manifolds
+  - [NOT_RUN] TestRegSolidFramework.test_33_exported_bathymetry_seabed_terrain_stl_is_watertight_closed_2manifold
+  - [NOT_RUN] TestRegSolidFramework.test_34_sub_group_json_field_typo_raises_value_error_and_whole_field_step_compiles
+  - [NOT_RUN] TestRegSolidFramework.test_35_zero_inter_unit_3d_mesh_intersections_across_entire_18unit_field
+  - [NOT_RUN] TestRegSolidFramework.test_36_steep_custom_bathymetry_preserves_strict_2manifold_on_porous_stl
+  - [NOT_RUN] TestRegSolidFramework.test_37_whole_field_step_separates_solid_obstacles_from_porous_lod3_zones
+  - [NOT_RUN] TestRegSolidFramework.test_38_comsol_rotate_explicitly_disables_keep_duplicate
+  - [NOT_RUN] TestRegSolidFramework.test_39_comsol_java_datum_z_override_shifts_primitives_and_sets_cartesian_axistype
+  - [NOT_RUN] TestRegSolidFramework.test_40_whole_field_comsol_difference_uses_keepadd_and_keepsubtracted_never_keep
+  - [NOT_RUN] TestRegSolidFramework.test_41_extended_mudmat_on_steep_slope_has_zero_actual_vertex_under_skirt_gap
+  - [NOT_RUN] TestRegSolidFramework.test_42_winged_low_profile_hxt_lod3_and_no_core_elevated_frame_single_shell
+  - [NOT_RUN] TestRegSolidFramework.test_43_schema_validates_side_shields_cantilever_shifts_jumper_params_and_null_json
+  - [NOT_RUN] TestRegSolidFramework.test_44_importer_handles_millimeter_cad_units_and_90deg_rotated_vendor_stl
+  - [NOT_RUN] TestRegSolidFramework.test_45_zslab_csg_heals_1d_horizontal_pinch_edges_and_0d_corner_pinches
+  - [NOT_RUN] TestRegSolidFramework.test_46_zslab_csg_subdivides_tall_cone_overlapping_extrude_box_order_independently
+  - [NOT_RUN] TestRegSolidFramework.test_47_audit_manifold_rejects_0d_bowtie_pinch_vertex_and_inverted_subshell
+  - [NOT_RUN] TestRegSolidFramework.test_48_importer_recovers_all_four_quadrant_rotations_0_90_180_270_deg
+  - [NOT_RUN] TestRegSolidFramework.test_49_comsol_dynamic_ztop_headspace_and_cli_custom_terrain_flags
+  - [NOT_RUN] TestRegSolidFramework.test_50_cfd_benchmark_is_invariant_to_nonzero_datum_z
+  - [NOT_RUN] TestRegSolidFramework.test_51_count_self_intersections_detects_coplanar_aligned_overlaps_and_nested_solids
+  - [NOT_RUN] TestRegSolidFramework.test_52_mudmat_and_cable_berm_sit_flush_at_z0_with_zero_3mm_sub_datum_lip_or_cutout_sliver
+  - [NOT_RUN] TestRegSolidFramework.test_53_importer_auto_classifies_and_fits_all_six_archetypes_including_jumper_and_cable_berm
+  - [NOT_RUN] TestRegSolidFramework.test_54_single_wing_choke_dvxt_recovers_all_four_quadrant_rotations_0_90_180_270
+  - [NOT_RUN] TestRegSolidFramework.test_55_special_character_asset_id_sanitizes_cleanly_across_stl_step_and_java_backends
+
+[test_subsea_scene_generator.py] (13 test methods)
+  - [NOT_RUN] TestSubseaXmasTreeSceneGenerator.test_56_unit_normalization_meters_centimeters_millimeters_and_invalid_unit_rejection
+  - [NOT_RUN] TestSubseaXmasTreeSceneGenerator.test_57_explicit_valves_and_flanges_compile_strict_single_shell_and_drive_forchheimer_c2
+  - [NOT_RUN] TestSubseaXmasTreeSceneGenerator.test_58_new_wellhead_plem_and_flowline_spool_presets_pass_all_gates_and_flush_seabed
+  - [NOT_RUN] TestSubseaXmasTreeSceneGenerator.test_59_asymmetric_port_height_spool_jumper_with_end_flanges
+  - [NOT_RUN] TestSubseaXmasTreeSceneGenerator.test_60_semantic_connection_ports_are_lod_invariant_across_all_nine_presets
+  - [NOT_RUN] TestSubseaXmasTreeSceneGenerator.test_61_configurable_seabed_flat_sloped_and_undulating_modes
+  - [NOT_RUN] TestSubseaXmasTreeSceneGenerator.test_62_default_9unit_xmas_tree_cluster_scene_routes_pipelines_with_zero_collisions
+  - [NOT_RUN] TestSubseaXmasTreeSceneGenerator.test_63_configurable_scene_lod_modes_uniform_per_unit_and_roi_graded
+  - [NOT_RUN] TestSubseaXmasTreeSceneGenerator.test_64_collision_and_overlap_detector_catches_2d_3d_coplanar_nested_and_out_of_domain_errors
+  - [NOT_RUN] TestSubseaXmasTreeSceneGenerator.test_65_parameter_validation_guardrails_reject_invalid_valve_flange_pipeline_and_scene_specs
+  - [NOT_RUN] TestSubseaXmasTreeSceneGenerator.test_66_scene_export_bundle_writes_watertight_stls_step_and_cross_version_comsol_java
+  - [NOT_RUN] TestSubseaXmasTreeSceneGenerator.test_67_json_scene_configs_flat_cluster_and_millimeter_all_pass_strict_export
+  - [NOT_RUN] TestSubseaXmasTreeSceneGenerator.test_68_cli_build_scene_and_new_presets_end_to_end
+
+[test_v3_12_codex_remediation.py] (22 test methods)
+  - [NOT_RUN] TestMatrixAUnitsAndSchema.test_a01_bathymetry_explicit_keys_only_and_mm_cm_m_equivalence
+  - [NOT_RUN] TestMatrixAUnitsAndSchema.test_a02_inverse_length_forchheimer_c2_and_placement_overrides_scaling
+  - [NOT_RUN] TestMatrixAUnitsAndSchema.test_a03_nan_and_inf_rejected_across_specs_and_scenes
+  - [NOT_RUN] TestMatrixBSingleAssetValvesFlangesAndGatekeeper.test_b01_explicit_valves_suppress_legacy_bluff_and_differentiate_gate_ball_choke
+  - [NOT_RUN] TestMatrixBSingleAssetValvesFlangesAndGatekeeper.test_b02_flowline_spool_supports_multipipe_bundles_end_flanges_and_unequal_z
+  - [NOT_RUN] TestMatrixBSingleAssetValvesFlangesAndGatekeeper.test_b03_frustum_z_planes_protected_and_cross_backend_consistency_passes
+  - [NOT_RUN] TestMatrixBSingleAssetValvesFlangesAndGatekeeper.test_b04_min_feature_measured_and_export_stl_bundle_blocks_invalid_mesh
+  - [NOT_RUN] TestMatrixCPortMatingAndRouting.test_c01_manifold_and_plem_ports_flush_with_physical_flange_faces
+  - [NOT_RUN] TestMatrixCPortMatingAndRouting.test_c02_unequal_height_orthogonal_yaw_rotated_and_multipipe_connections
+  - [NOT_RUN] TestMatrixCPortMatingAndRouting.test_c03_deliberate_disconnections_wrong_bore_wrong_facing_too_close_and_obstacles_caught
+  - [NOT_RUN] TestMatrixDTerrainConformalityAndClearance.test_d01_berm_umb_undulating_seabed_conformality_under_1mm_unrounded
+  - [NOT_RUN] TestMatrixDTerrainConformalityAndClearance.test_d02_jumper_clearance_uses_actual_mesh_triangles_over_seabed_and_crossed_equipment
+  - [NOT_RUN] TestMatrixEDiagonalInvariantCollisionKernel.test_e01_codex_diagonal_parallel_shifted_cubes_counterexample_caught
+  - [NOT_RUN] TestMatrixEDiagonalInvariantCollisionKernel.test_e02_flush_touch_and_authorized_port_mate_distinguished_from_illegal_collision
+  - [NOT_RUN] TestMatrixFUnifiedSceneGatesAndHygiene.test_f01_negative_injection_scene_fails_unified_gates_and_blocks_formal_export
+  - [NOT_RUN] TestMatrixFUnifiedSceneGatesAndHygiene.test_f02_field_presets_16_and_18_empty_units_error_unique_stems_and_relative_json_paths
+  - [NOT_RUN] TestMatrixGBackendsAndImporter.test_g01_build123d_scales_by_si_meter_M_and_whole_field_lofts_3d_bathymetry_cutter
+  - [NOT_RUN] TestMatrixGBackendsAndImporter.test_g02_comsol_java_class_filename_and_dynamic_spftag_rho
+  - [NOT_RUN] TestMatrixGBackendsAndImporter.test_g03_importer_classifies_50m_flowline_in_meters_and_recovers_all_nine_archetypes
+  - [NOT_RUN] TestMatrixHRealAcceptanceGate7AndMatrixICfdAndDrawio.test_h01_verify_acceptance_v3_12_has_zero_hardcoded_gate7_pass
+  - [NOT_RUN] TestMatrixHRealAcceptanceGate7AndMatrixICfdAndDrawio.test_i01_cfd_harness_z0_bounce_back_conserves_mass_and_rotates_anisotropic_c2
+  - [NOT_RUN] TestMatrixHRealAcceptanceGate7AndMatrixICfdAndDrawio.test_i02_native_drawio_4page_xml_unique_ids_and_valid_edge_endpoints

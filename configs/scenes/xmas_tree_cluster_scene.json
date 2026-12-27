@@ -1,0 +1,127 @@
+{
+  "scene_id": "XMAS_TREE_CLUSTER_V312",
+  "description": "起伏海床海底采油树簇产区场景 (v3.12)：含外露显式五阀门与API法兰立式采油树、卧式采油树、四柱导向井口、生产管汇、PLEM、UTA、海缆护坡及物理法兰对接跨接管与汇流管线",
+  "length_unit": "m",
+  "domain_box_xy": [
+    -26.0,
+    34.0,
+    -22.0,
+    22.0
+  ],
+  "seabed": {
+    "mode": "undulating",
+    "slope_x": 0.006,
+    "slope_y": -0.004,
+    "ridge_amp_m": 0.45,
+    "wave_amp_m": 0.12,
+    "datum_offset_z_m": 0.0
+  },
+  "lod_policy": {
+    "mode": "roi_graded",
+    "default_lod": "lod1",
+    "roi_xy": [
+      0.0,
+      9.0
+    ],
+    "flow_dir_deg": 20.0,
+    "r_near_m": 11.0,
+    "r_mid_m": 26.0,
+    "bg_elements": 2400000
+  },
+  "validation_policy": {
+    "max_under_skirt_gap_m": 0.001,
+    "max_illegal_porous_burial_m": 0.001,
+    "min_jumper_seabed_clearance_m": 1.5,
+    "max_port_pos_residual_m": 0.001,
+    "max_port_angle_residual_deg": 2.0,
+    "max_estimated_ram_gb": 62.0
+  },
+  "units": [
+    {
+      "unit_id": "XT-MAIN",
+      "preset": "DVXT_DETAILED",
+      "x_m": 0.0,
+      "y_m": 9.0,
+      "yaw_deg": 0.0
+    },
+    {
+      "unit_id": "WH-SPARE",
+      "preset": "WELLHEAD",
+      "x_m": -9.5,
+      "y_m": 9.0,
+      "yaw_deg": 0.0
+    },
+    {
+      "unit_id": "XT-HORIZ",
+      "preset": "HXT",
+      "x_m": 16.5,
+      "y_m": 9.5,
+      "yaw_deg": 180.0
+    },
+    {
+      "unit_id": "MAN-PROD",
+      "preset": "MANIFOLD",
+      "x_m": 8.0,
+      "y_m": -3.5,
+      "yaw_deg": 180.0
+    },
+    {
+      "unit_id": "PLEM-EXP",
+      "preset": "PLEM",
+      "x_m": 22.5,
+      "y_m": -3.5,
+      "yaw_deg": 0.0
+    },
+    {
+      "unit_id": "UTA-CTRL",
+      "preset": "UTA",
+      "x_m": -14.5,
+      "y_m": -2.5,
+      "yaw_deg": 90.0
+    },
+    {
+      "unit_id": "BERM-UMB",
+      "preset": "SEABED_CABLE_CORRIDOR",
+      "x_m": -14.5,
+      "y_m": -13.5,
+      "yaw_deg": 0.0,
+      "overrides": {
+        "envelope": {
+          "span_x": 12.0
+        },
+        "policy": {
+          "seabed_patch_size_m": 14.0
+        }
+      }
+    }
+  ],
+  "pipelines": [
+    {
+      "link_id": "JMP-XT-MAN",
+      "from_unit": "XT-MAIN",
+      "from_port": "port_wing_1",
+      "to_unit": "MAN-PROD",
+      "to_port": "port_tiein_1",
+      "pipeline_kind": "spool_jumper",
+      "connection_mode": "physical_mate",
+      "pipe_diameter_m": 0.22,
+      "pipe_count": 2,
+      "standoff_m": 0.52,
+      "min_bridge_clearance_m": 2.35,
+      "enable_end_flanges": true
+    },
+    {
+      "link_id": "FL-MAN-PLEM",
+      "from_unit": "MAN-PROD",
+      "from_port": "port_header_west",
+      "to_unit": "PLEM-EXP",
+      "to_port": "port_export_west",
+      "pipeline_kind": "flowline_spool",
+      "connection_mode": "physical_mate",
+      "pipe_diameter_m": 0.26,
+      "pipe_count": 1,
+      "standoff_m": 0.68,
+      "enable_end_flanges": true
+    }
+  ]
+}
