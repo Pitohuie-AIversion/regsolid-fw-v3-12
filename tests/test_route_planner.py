@@ -2,6 +2,7 @@
 
 import math
 import unittest
+from unittest.mock import patch
 
 from shapely.geometry import LineString, box
 
@@ -28,6 +29,21 @@ class RoutePlanner(unittest.TestCase):
             self.assertNotEqual(horizontal, last_horizontal)
             last_horizontal = horizontal
         return points
+
+    def test_shortest_routes_do_not_build_a_visibility_grid(self):
+        with patch("regsolid_fw.cluster_routing._lanes", side_effect=AssertionError):
+            self.assertEqual(self.check_route((6, 0), (0, 0)), [(6, 0), (0, 0)])
+            self.assertEqual(self.check_route((0, 4), (0, -3)), [(0, 4), (0, -3)])
+            # Preserve the original tie-break, even when the first leg is longer.
+            self.assertEqual(self.check_route((6, 0), (0, 2))[1], (0, 0))
+            # The second leg of the preferred route just touches the expanded box.
+            path = self.check_route((0, 0), (6, 4), [(6.5, 1, 7, 2)], clearance=0.5)
+            self.assertEqual(path, [(0, 0), (0, 4), (6, 4)])
+
+    def test_both_elbows_blocked_or_too_short(self):
+        boxes = [(2, -1, 3, 1), (-1, 2, 1, 3)]
+        self.assertGreater(len(self.check_route((0, 0), (5, 5), boxes)), 3)
+        self.assertGreater(len(self.check_route((0, 0), (5, 1), minimum=1)), 3)
 
     def test_detours_around_obstacle(self):
         path = self.check_route((0, 0), (10, 0), [(4, -1, 6, 1)], 0.2)

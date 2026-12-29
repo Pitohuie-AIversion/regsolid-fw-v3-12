@@ -54,6 +54,16 @@ def _intersects_previous(path, end, axis):
     return False
 
 
+def _clear_segment(a, b, boxes):
+    """Check an axis-aligned segment against closed, already expanded boxes."""
+    left, right = sorted((a[0], b[0]))
+    bottom, top = sorted((a[1], b[1]))
+    return not any(
+        x0 <= right and x1 >= left and y0 <= top and y1 >= bottom
+        for x0, y0, x1, y1 in boxes
+    )
+
+
 def choose_axis_route(start, end, obstacles=(), clearance=0.0, min_segment=0.0, *, bounds=None):
     """Find a simple XY polyline, preferring short paths and then few turns.
 
@@ -84,6 +94,18 @@ def choose_axis_route(start, end, obstacles=(), clearance=0.0, min_segment=0.0, 
         boxes.append((x0, y0, x1, y1))
     if start == goal:
         return [start]
+
+    # Straight and single-elbow paths attain the Manhattan lower bound
+    # with the fewest possible turns. A* breaks ties at the goal by next
+    # axis (X before Y), so try the path ending in a Y segment first.
+    dx, dy = abs(goal[0] - start[0]), abs(goal[1] - start[1])
+    if not dx or not dy:
+        if max(dx, dy) > minimum and _clear_segment(start, goal, boxes):
+            return [start, goal]
+    elif min(dx, dy) > minimum:
+        for elbow in ((goal[0], start[1]), (start[0], goal[1])):
+            if _clear_segment(start, elbow, boxes) and _clear_segment(elbow, goal, boxes):
+                return [start, elbow, goal]
 
     grid = [
         _lanes(start[i], goal[i], [(r[i], r[i + 2]) for r in boxes], limits[i], limits[i + 2], minimum)
