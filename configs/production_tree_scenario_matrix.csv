@@ -1,0 +1,25 @@
+﻿scenario_id,environment,architecture,operation,fluid_or_medium,comsol_model_family,primary_sweep,boundary_template,key_outputs,main_risks,priority
+SCN-001,陆地或平台干树,single_well,正常自喷生产,油气水,M0+M1,m_dot_in;p_out;T_in,production_in mass flow; production_out pressure,dp_tree;Q;U_max,压降;冲蚀;含水变化,P0
+SCN-002,陆地或平台干树,single_well,节流阀开度扫描,油气水,M1,alpha_valve;D_choke,inlet pressure; outlet pressure,dp_choke;Q;wall_shear,高速射流;空化风险,P0
+SCN-003,陆地或平台干树,single_well,启动和返排,油气水返排液,M0+M4,ramp_time;backpressure,time-dependent inlet ramp; outlet pressure,p_peak;Q(t);mass_balance,压力冲击;砂冲蚀,P0
+SCN-004,陆地或平台干树,single_well,紧急关断,油气水,M0+M4,t_close;ESD_trigger,valve ramp to closed state,p_peak_shutdown;ESD_response_time,阀前升压;管线超压,P0
+SCN-005,陆地井组,wellpad,测试管线切换,油气水,M0,test_valve_state;separator_p,network boundary switching,well_test_rate;switch_transient,流量扰动;计量偏差,P1
+SCN-006,陆地丛式井,cluster,多井流量不均,油气水,M0,q_i;pipe_ID;valve_states,one inlet per well; common header outlet,flow_split;node_pressure,井间干扰;支路偏流,P0
+SCN-007,注采井组,injection_cluster,注水,水,M0+M6,p_injection;q_injection;check_valve,injection header inlet; reservoir sink,injection_split;bottomhole_pressure,反流;结垢;窜层,P0
+SCN-008,海上或陆地,gas_lift,气举,气液两相,M0+M6,gas_lift_rate;p_annulus;GOR,annulus gas inlet; production outlet,lift_head;Q;gas_fraction,段塞;气锁,P1
+SCN-009,陆地或海上,single_well,含砂生产,油气水和砂,M1+M3,C_sand;d_sand;rho_sand,particle inlet distribution,erosion_rate;impact_speed,节流件和弯头冲蚀,P0
+SCN-010,陆地或海上,single_well,高含水和结垢,油水,M2,water_cut;c_inhibitor;T_in,species inlet; heat inlet,T;deposition_proxy;c_out,结垢;乳化;腐蚀,P1
+SCN-011,深水或低温海域,subsea_cluster,水合物和蜡风险,油气水,M2,T_seawater;insulation_t;c_meg,outer convection; chemical inlet,T_min;hydrate_margin;wax_index,水合物;蜡堵;停输再启动,P0
+SCN-012,酸性井,hpht_sour,H2S酸性气,油气水和H2S,M1+M5,H2S_partial_pressure;material_class,pressure and thermal load,stress;seal_margin;material_limit,硫化物应力开裂;泄漏,P0
+SCN-013,深井或高温井,hpht,高温高压,油气水,M1+M2+M5,p_in;T_in;thermal_cycle,pressure inlet; temperature inlet,pressure_drop;thermal_stress;displacement,密封失效;热应力,P0
+SCN-014,深水水下,subsea_satellite,水下卫星井回接,油气水,M0+M2,tieback_length;depth_water;T_seawater,tree outlet to host inlet,dp;T_out;hydrate_margin,长距离压降;低温;水合物,P0
+SCN-015,水下井簇,subsea_cluster,多树接入生产管汇,油气水,M0,N_wells;manifold_ID;jumper_length,N well inlets; one manifold outlet,flow_split;manifold_pressure,分配不均;管汇容量,P0
+SCN-016,水下注入集群,subsea_injection,注水或注气回注,水或气,M0+M6,injection_rate;branch_Cv;reservoir_p,header inlet; well sinks,injection_split;backflow_margin,反流;窜流;超压,P0
+SCN-017,非常规井,frac_flowback,压裂和返排,压裂液和支撑剂,M0+M1+M4,frac_pressure;C_sand;t_close,high-pressure frac inlet; flowback outlet,p_peak;erosion;Q(t),超压;砂堵;振动,P0
+SCN-018,修井作业,intervention,钢丝、电缆和连续油管,作业液和井流,M1+M5,barrier_state;access_diameter,top access with lubricator abstraction,seal_margin;access_pressure,屏障缺失;工具卡阻,P1
+SCN-019,压井作业,kill_operation,压井和泄压,压井液,M0+M4,kill_density;pump_rate;vent_rate,kill inlet; controlled outlet,bottomhole_pressure;p_peak,井涌;地层破裂;放空风险,P0
+SCN-020,流动保障,flow_assurance,停输和再启动,油气水和MEG或甲醇,M2+M4,shutdown_time;c_meg;T_amb,transient thermal and species,restart_pressure;T_min;hydrate_margin,水合物;凝液;段塞,P0
+SCN-021,井组输送,gathering,长距离多相集输,油气水,M0+M4,length;roughness;slug_frequency,periodic or disturbed inlet,slug_proxy;pressure_wave;Q,段塞流;停产升压,P1
+SCN-022,平台或岸站,processing,分离、加热、增压和脱水,油气水,M0+M2,separator_p;heater_duty;compressor_curve,host inlet and process outlets,oil_rate;gas_rate;water_rate;T,分离不稳;设备超压,P1
+SCN-023,停井或弃井,suspension_abandonment,屏障验证和永久封井,井流和压井液,M4+M5,barrier_state;test_pressure,closed valves and test pressure,barrier_count;leak_margin,屏障退化;残余压力,P0
+SCN-024,海上平台或水下,external_load,波流、支撑和防拖网,海水和结构载荷,M5,wave_load;current;support_stiffness,external traction and pressure,stress;displacement;contact,碰撞;自由跨距;疲劳,P1

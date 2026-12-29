@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水下采油树场景图谱</title><style>:root { --ink:#123348; --sea:#08786f; --line:#cbdde1; --wash:#edf6f6; --dim:#446375 }
+* { box-sizing:border-box }
+body { margin:0; background:#e6eef0; font:16px/1.65 "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; color:var(--ink) }
+section { max-width:1060px; margin:22px auto; padding:4%; background:white; scroll-margin-top:90px }
+main { padding:0 15px }
+h1,h2,h3 { line-height:1.4; margin:0 0 1rem }
+h1 { font-size:2.4em }
+h2 { font-size:1.65em; border-bottom:2px solid var(--sea); padding-bottom:.45em }
+h3 { margin-top:1.25em; font-size:1.15em; color:var(--sea) }
+p,ul { margin:.85em 0 }
+li { margin:.45em 0 }
+ul { padding-left:1.3em }
+img { width:100%; display:block }
+figure { margin:1rem 0; background:#f5f9f9; display:flex; align-items:center; gap:2% }
+figure svg { display:block; width:67% }
+figcaption { color:var(--dim); padding:1em 1em 1em 0; flex:1; font-size:.92em }
+figcaption b { color:var(--sea); font-size:1.08em }
+table { width:100%; border-collapse:collapse; font-size:.91em; margin:1.2em 0 }
+td,th { text-align:left; padding:.8em; border-bottom:1px solid var(--line); overflow-wrap:anywhere }
+th { background:var(--ink); color:white; font-weight:500 }
+tr:nth-child(even) { background:#f4f8f9 }
+td:first-child { color:var(--ink); font-weight:600; width:18% }
+section:has(.searchable) td:last-child { width:21% }
+section:has(.sources) td:first-child { width:10%; color:var(--sea) }
+section:has(.sources) td:nth-child(2) { width:46% }
+#p2 td:first-child { width:17% }
+#p2 td:nth-child(2) { width:38% }
+#p1 { background:linear-gradient(160deg,#122d43,#125565); color:#fff }
+#p1 strong { font-size:1.18em; font-weight:500; color:#f9d181 }
+#p1 a,#p1 footer { color:#cdf5ec }
+#p1 p:first-of-type { color:#bde5e7; margin-bottom:2em }
+#p1 img { margin:1.6em 0 }
+a { color:#006878; text-underline-offset:3px; text-decoration-thickness:1px; overflow-wrap:anywhere }
+a:hover { color:#ce5518 }
+blockquote,pre { padding:.9em 1.2em; background:var(--wash); border-left:4px solid var(--sea); margin:1.3em 0 }
+blockquote p { margin:0 }
+pre { font: .84em/1.7 Consolas,monospace; overflow-wrap:anywhere; white-space:pre-wrap }
+footer { border-top:1px solid var(--line); padding-top:8px; margin-top:30px; display:flex; justify-content:space-between; font-size:.8em; color:var(--dim); letter-spacing:.06em }
+nav { background:#103348; position:sticky; z-index:1; top:0; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px; padding:12px; color:white }
+nav a { color:#b8efea; white-space:nowrap }
+nav output { font-size:.85em }
+select,input { font:inherit; padding:.35em; border:1px solid var(--line); border-radius:5px; color:var(--ink); min-width:0; max-width:100% }
+#network { padding:18px; border:1px solid var(--line); background:#f7fbfb; scroll-margin-top:85px }
+#network header { display:flex; align-items:center; gap:16px; flex-wrap:wrap }
+#network svg { width:100%; max-height:510px; display:block; margin:.75em auto }
+#network output { display:block; margin:.5em 0; max-height:12em; overflow:auto; padding:.65em; background:var(--ink); color:white }
+#network output span { display:inline-block; margin:.25em .15em; font-size:.88em; padding:0 .4em; background:#245364; border-radius:4px }
+#network small { color:var(--dim) }
+#network g { cursor:pointer }
+#network g:hover circle,#network g:focus circle,#network g[aria-pressed=true] circle { stroke:#ffa643; stroke-width:4 }
+@media screen and (max-width:720px) {
+  body { font-size:14px }
+  main { padding:0 6px }
+  section { margin:12px auto; padding:16px; scroll-margin-top:150px }
+  table { display:block; overflow:auto }
+  td,th { min-width:100px }
+  td:nth-child(3) { min-width:145px }
+  figure { display:block }
+  figure svg { width:100% }
+  figcaption { padding:1em }
+  #network { padding:8px; scroll-margin-top:150px }
+  nav { gap:6px }
+  nav select { max-width:65% }
+}
+@page { size:A4; margin:14mm 14mm }
+@media print {
+  html,body,main { background:white; padding:0; margin:0; font-size:10.5pt; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  .screen { display:none !important }
+  section { min-height:268mm; display:flex; flex-direction:column; padding:0; margin:0; break-after:page }
+  section:last-child { break-after:auto }
+  #p1 { padding:18mm 11mm 10mm }
+  #p1 p:last-of-type { display:none }
+  h2 { margin:0 0 4mm }
+  h3 { margin:4mm 0 1mm }
+  p,ul { margin:2mm 0 }
+  table { font-size:9pt; line-height:1.5; margin:4mm 0; display:table }
+  td,th { min-width:0!important; padding:2.4mm 1.9mm }
+  th { white-space:nowrap }
+  figure { margin:3mm 0 }
+  section:has(.searchable) td { padding:2.4mm 1.8mm }
+  section:has(.sources) td { padding:2mm }
+  a { text-decoration:none }
+  footer { margin-top:auto; padding-top:3mm }
+  img { margin:2mm 0 }
+  pre { font-size:8pt }
+}
+</style></head>
+<body><nav class="screen"><select aria-label="跳到章节"><option value="#p1">01　水下采油树场景图谱</option><option value="#p2">02　从井口到处理设施</option><option value="#p3">03　从独立井到多簇回接</option><option value="#p4">04　真实项目与模型的尺度</option><option value="#p5">05　模块目录　MOD-001 至 MOD-007</option><option value="#p6">06　模块目录　MOD-008 至 MOD-014</option><option value="#p7">07　模块目录　MOD-015 至 MOD-021</option><option value="#p8">08　模块目录　MOD-022 至 MOD-025</option><option value="#p9">09　工况规划　SCN-001 至 SCN-008</option><option value="#p10">10　工况规划　SCN-009 至 SCN-016</option><option value="#p11">11　工况规划　SCN-017 至 SCN-024</option><option value="#p12">12　独立井簇的几何记录</option><option value="#p13">13　十一井起伏海床</option><option value="#p14">14　三十一井自动布置</option><option value="#p15">15　配置与复现入口</option><option value="#p16">16　管路、海床与验证边界</option><option value="#p17">17　来源与图示　S1 至 S13</option><option value="#p18">18　来源与图示　S14 至 S26</option></select>
+<a href="#network">井位与连接</a><input type="search" placeholder="检索模块与工况，如 管汇" aria-label="检索模块与工况">
+<output aria-live="polite"></output></nav>
+<main><section id="p1"><h1>水下采油树场景图谱</h1>
+<p>知识库 v1.0.0  ·  资料核对日期 2026-12-29  ·  regsolid_fw</p>
+<p><img src="images/cluster-relief.png" alt="十一井起伏海床" /></p>
+<p><strong>25 个功能模块　/　24 个规划工况　/　8 组几何快照</strong></p>
+<p>海底采油树外流场简化几何、井簇连接、设施与工况规划。工程案例用于理解布局，规划工况未作求解验收。</p>
+<p>从一口井出发，沿跨接管找到生产管汇，再追踪流体输往哪里、控制信号从哪里来。阅读时请区分井、管汇和备用井口。封面采用本仓库的十一井模型。</p>
+<p><a href="knowledge/README.md">维护与字段说明</a> · <a href="knowledge/atlas.json">机器可读索引</a> · <a href="knowledge/cluster_snapshots.json">几何快照</a> · <a href="subsea_scene_atlas_zh.html">交互图册</a> · <a href="subsea_scene_atlas_zh.pdf">PDF</a></p>
+<footer>SUBSEA　 /　REGSOLID　 ·　 v1.0.0<b>01 / 18</b></footer></section><section id="p2"><h2>从井口到处理设施</h2>
+<p>生产、注入和控制有不同的连接关系。下表的箭头表示典型功能路径。配置中的端点排列只描述几何连接。</p>
+<table>
+<thead>
+<tr>
+<th>系统</th>
+<th>典型路径</th>
+<th>读图要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生产与计量</td>
+<td>井筒 → 采油树 → 跨接管 → 生产管汇 → 集输流线 → 平台或岸站</td>
+<td>单井计量可放在树、跨接管或管汇支路。汇合后的总流量不能直接给出各井产量。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch02.html">S3</a> <a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch04.html">S4</a> <a href="https://www.engineering.org.cn/sscae/CN/1160071418161455365">S16</a></td>
+</tr>
+<tr>
+<td>注入与气举</td>
+<td>注入源 → 分配管汇 → 注入井。气举气可经生产井环空送至井下。</td>
+<td>海床取水与处理是另一种注水来源。气举面向举升，注水面向储层。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch04.html">S4</a> <a href="https://www.referencebook.iasp.tgscloud.net/10_Field_Architectures/content/ch06.html">S6</a> <a href="https://www.referencebook.iasp.tgscloud.net/11_Subsea_Processing/content/ch04_Ref161021982.html">S21</a></td>
+</tr>
+<tr>
+<td>控制与供能</td>
+<td>主控站 → 脐带缆 → 水下终端 UTA → 分配单元 SDU → 飞线 → 控制模块 SCM</td>
+<td>分开表达液压、信号、电力与化学剂。传感数据可以反向回传。具体项目可集成终端及分配功能。<a href="https://sut-us.org/pages_data/files/SUT-SAC-2-Subsea-system-engineering_637302418318532308.pdf#page=4">S1</a> <a href="https://www.referencebook.iasp.tgscloud.net/05_Subsea_Control_Systems/content/ch15_Ref178991756.html">S7</a> <a href="https://www.referencebook.iasp.tgscloud.net/05_Subsea_Control_Systems/content/ch13.html">S19</a></td>
+</tr>
+<tr>
+<td>施工与运维</td>
+<td>基础与设备 → 铺管铺缆 → 短接与测试 → 运行监测 → 干预或退役</td>
+<td>分阶段保留吊装空间、ROV 接近方向、工具及回收包络。跨阶段的设备不必同时出现在运行场景。<a href="https://www.onesubsea.slb.com/products-and-services/subsea-life-of-field-services/subsea-intervention-and-workover">S15</a> <a href="https://www.bsee.gov/decommissioning">S17</a> <a href="https://www.referencebook.iasp.tgscloud.net/06_Inst_Methods/content/ch02_Ref_CHAP_Deepwater_Inst_Tasks.html">S20</a></td>
+</tr>
+</tbody>
+</table>
+<h3>如何辨认单棵树</h3>
+<p>先看井口与油管挂，再看主阀、翼阀和跨接接口。双孔立式树的生产孔和环空孔纵向穿过树体。单孔立式方案的环空接口处理有别。典型卧式树将油管挂设在树内，阀组布置在侧向通道上。树帽位于上方，井口连接器位于下方。树型不能单靠模型高宽判断。<a href="https://sut-us.org/pages_data/files/SUT-SAC-7-Subsea-trees_637302422909001106.pdf#page=8">S2</a> <a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch04.html">S4</a></p>
+<h3>怎样读懂简化模型</h3>
+<p>用树体外廓、框架开口、法兰朝向和设备间隙分析外部绕流。一条实心外轮廓通过端面接触检查，只能说明几何相接。内孔连通、压力屏障、设备控制和水动力等效性需另行验证。</p>
+<footer>SUBSEA　 /　REGSOLID　 ·　 v1.0.0<b>02 / 18</b></footer></section><section id="p3"><h2>从独立井到多簇回接</h2>
+<p>首先判断有无共用结构基盘，再判断各井接入管汇或沿线分支，最后确定接收设施。下列布局可以组合。</p>
+<table>
+<thead>
+<tr>
+<th>布局</th>
+<th>如何辨认</th>
+<th>参数化时关注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>卫星井</td>
+<td>一口独立井可直接回接依托设施，也可单独接入远处管汇。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch02.html">S3</a> <a href="https://www.referencebook.iasp.tgscloud.net/10_Field_Architectures/content/ch04.html">S26</a></td>
+<td>看井与接入点的距离、海床高差和控制缆长度。</td>
+</tr>
+<tr>
+<td>井对</td>
+<td>两口井邻近布置，能分别接入同一汇流点。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch02.html">S3</a></td>
+<td>两井各有坐标和朝向。动态示例可用两组 wells_xy 表达井位。</td>
+</tr>
+<tr>
+<td>独立井簇</td>
+<td>多口独立井经跨接管连接一座或多座管汇。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch02.html">S3</a> <a href="https://www.referencebook.iasp.tgscloud.net/10_Field_Architectures/content/ch04.html">S26</a></td>
+<td>检查各井归属、接头朝向、管汇容量和交叉高度。</td>
+</tr>
+<tr>
+<td>共用模板</td>
+<td>结构基盘约束导管或井槽的位置，可集成管汇。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch02.html">S3</a> <a href="https://www.referencebook.iasp.tgscloud.net/10_Field_Architectures/content/ch04.html">S26</a></td>
+<td>需要共同基盘、井槽间距、导向及保护框。井位聚集本身不足以判断有模板。</td>
+</tr>
+<tr>
+<td>沿线串接</td>
+<td>沿线各井通过分支接入一条公共流线。<a href="https://www.carbonlab.eu/wp-content/uploads/2021/09/06_Subsea_systems.pdf#page=8">S8</a></td>
+<td>要表示沿线三通和分段干线，井间没有逐棵串流的假设。</td>
+</tr>
+<tr>
+<td>双线与清管回路</td>
+<td>双线可分配测试或不同压力的流体。往返清管还需连通的回程。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch02.html">S3</a> <a href="https://www.carbonlab.eu/wp-content/uploads/2021/09/06_Subsea_systems.pdf#page=8">S8</a></td>
+<td>显式标出回接点与收发路径。并排两根管不能证明能清管。</td>
+</tr>
+<tr>
+<td>多簇回接</td>
+<td>多个生产中心可共用处理设施，也可分区连接不同设施。<a href="https://www.carbonlab.eu/wp-content/uploads/2021/09/06_Subsea_systems.pdf#page=8">S8</a> <a href="https://totalenergies.com/company/projects/oil/kaombo-offshore-angola">S22</a></td>
+<td>为井簇、支线和接收设施分配不同编号，单独描述注入及控制网络。</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>井对可以用两组井位描述。井数由 well_count 或 wells_xy 指定。equipment 列表放置管汇、管端、控制终端与井口。当前多井配置只演示独立井簇，没有共用模板和可清管内孔的验收记录。</p>
+</blockquote>
+<footer>SUBSEA　 /　REGSOLID　 ·　 v1.0.0<b>03 / 18</b></footer></section><section id="p4"><h2>真实项目与模型的尺度</h2>
+<p>下表保留来源中的阶段和数量口径。最右栏是建模建议，示例代码未复建这些油气田。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>公开信息</th>
+<th>场景拆分建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kaombo · 安哥拉</td>
+<td>运营商介绍的开发规模为 6 个油田、59 口井、约 300 km 海底管线，分区连接 Kaombo Norte 和 Kaombo Sul 两艘 FPSO。<a href="https://totalenergies.com/company/projects/oil/kaombo-offshore-angola">S22</a></td>
+<td>给每个井组指定接收设施，分开统计组内短接与跨区输送。</td>
+</tr>
+<tr>
+<td>Ormen Lange · 挪威</td>
+<td>2003 年初期合同列出 2 座带管汇的模板和 8 棵树。方案以两条各 120 km 的流线送往 Nyhamna 陆上处理。<a href="https://www.equinor.com/news/archive/2003/11/25/OrmenLangeNOK1BillionSubseaContractAwarded">S23</a></td>
+<td>保留两条独立长回接线，区分初期合同与全寿命规模。</td>
+</tr>
+<tr>
+<td>深海一号二期 · 中国</td>
+<td>中国海油 2024 年 9 月投产公告列出一座新建固定平台、3 个集中式水下井口和计划投产的 12 口开发井。建设期报道介绍了百余公里海管回接。<a href="https://ltd.cnooc.com.cn/xwzx/gsxw/2024/202410/t20241023_98573.html">S24</a> <a href="https://www.cnooc.com.cn/gszt/lxlzn/202405/t20240524_25810.html">S25</a></td>
+<td>分开记录开发井、井口设施和处理平台，按项目阶段标注数量。</td>
+</tr>
+<tr>
+<td>Na Kika · 墨西哥湾</td>
+<td>大学课件的开发图展示多个分散卫星区块通过海底线路接入同一中心平台。<a href="https://www.carbonlab.eu/wp-content/uploads/2021/09/06_Subsea_systems.pdf#page=8">S8</a></td>
+<td>先画出各区块及其共享终点，再补各区块内部的管汇和井。</td>
+</tr>
+</tbody>
+</table>
+<h3>井数相同也可能是不同场景</h3>
+<p>例如 12 口开发井、3 个集中式井口设施和 1 座平台分别描述井、设施和接收端。直接设置 well_count 只会改变采油树数量。要表示不同生产中心，还要明确设备编号、井组归属与区间线路。<a href="https://ltd.cnooc.com.cn/xwzx/gsxw/2024/202410/t20241023_98573.html">S24</a></p>
+<footer>SUBSEA　 /　REGSOLID　 ·　 v1.0.0<b>04 / 18</b></footer></section><section id="p5"><h2>模块目录　MOD-001 至 MOD-007</h2>
+<p>功能分类沿用<a href="../configs/production_tree_module_catalog.csv">模块目录</a>。几何示例表示已有相应外形，局部简化表示仅覆盖部分结构，概念参考用于规划。来源支撑工程背景，仓库映射由本项目整理。</p>
+<table>
+<thead>
+<tr>
+<th>编号与模块</th>
+<th>功能范围</th>
+<th>结构、接口及边界</th>
+<th>仓库映射</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MOD-001</strong><br>储层<br>Reservoir</td>
+<td>储层与驱动能量</td>
+<td>储层给井筒提供流入条件。海床外部几何无法反推出地层渗透率。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch02.html">S3</a></td>
+<td>概念参考</td>
+</tr>
+<tr>
+<td><strong>MOD-002</strong><br>井筒与完井<br>Completion</td>
+<td>套管、油管、封隔器、射孔</td>
+<td>套管、油管和封隔器位于井内。导管与裸露井口的外径要单独定义。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch04.html">S4</a> <a href="https://www.engineering.org.cn/sscae/CN/1160071418161455365">S16</a></td>
+<td>概念参考</td>
+</tr>
+<tr>
+<td><strong>MOD-003</strong><br>井下安全阀<br>Downhole safety valve</td>
+<td>井下安全阀与控制管线</td>
+<td>井下安全阀与树上的主阀位置不同。树上的液压接口只是控制链的一端。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch04.html">S4</a></td>
+<td>概念参考</td>
+</tr>
+<tr>
+<td><strong>MOD-004</strong><br>人工举升<br>Artificial lift</td>
+<td>ESP、杆泵、PCP、气举和液压泵</td>
+<td>气举有独立供气路径，电潜泵需要供电。二者的输入不能互换。<a href="https://www.referencebook.iasp.tgscloud.net/10_Field_Architectures/content/ch06.html">S6</a></td>
+<td>概念参考</td>
+</tr>
+<tr>
+<td><strong>MOD-005</strong><br>水下井口<br>Wellhead</td>
+<td>套管头、油管头、悬挂器和密封</td>
+<td>井口悬挂套管并支承树体。油管挂负责悬挂油管，导向架用于设备定位。示例只表现外部结构。<a href="https://sut-us.org/pages_data/files/SUT-SAC-7-Subsea-trees_637302422909001106.pdf#page=8">S2</a> <a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch04.html">S4</a></td>
+<td>几何示例<br><a href="../configs/wellhead_4post_guidebase.json">wellhead_4post_guidebase</a></td>
+</tr>
+<tr>
+<td><strong>MOD-006</strong><br>树体与油管挂<br>Tree body</td>
+<td>采油树本体、三通和四通</td>
+<td>双孔立式树 DVXT 有生产与环空两条垂向通道。典型卧式树 HXT 的油管挂位于树内，主阀位于侧向支路。<a href="https://sut-us.org/pages_data/files/SUT-SAC-7-Subsea-trees_637302422909001106.pdf#page=8">S2</a> <a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch04.html">S4</a></td>
+<td>几何示例<br><a href="../configs/dvxt_standard.json">dvxt_standard</a> · <a href="../configs/dvxt_single_wing_asymmetric.json">dvxt_single_wing_asymmetric</a> · <a href="../configs/hxt_low_profile.json">hxt_low_profile</a> · <a href="../configs/regularized/dvxtReg1_mm.json">dvxtReg1_mm</a> · <a href="../configs/regularized/dvxtReg1_step_mm.json">dvxtReg1_step_mm</a></td>
+</tr>
+<tr>
+<td><strong>MOD-007</strong><br>主阀<br>Master valves</td>
+<td>上下主阀和阀座</td>
+<td>PMV 和 AMV 分别对应生产及环空主阀。外露壳体与执行器可用于绕流研究，无法证明内部隔离功能。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch04.html">S4</a></td>
+<td>局部简化<br><a href="../configs/dvxt_detailed_valves_flanges.json">dvxt_detailed_valves_flanges</a></td>
+</tr>
+</tbody>
+</table>
+<div class="searchable"></div><footer>SUBSEA　 /　REGSOLID　 ·　 v1.0.0<b>05 / 18</b></footer></section><section id="p6"><h2>模块目录　MOD-008 至 MOD-014</h2>
+<p>功能分类沿用<a href="../configs/production_tree_module_catalog.csv">模块目录</a>。几何示例表示已有相应外形，局部简化表示仅覆盖部分结构，概念参考用于规划。来源支撑工程背景，仓库映射由本项目整理。</p>
+<table>
+<thead>
+<tr>
+<th>编号与模块</th>
+<th>功能范围</th>
+<th>结构、接口及边界</th>
+<th>仓库映射</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MOD-008</strong><br>翼阀<br>Wing valves</td>
+<td>生产翼阀、环空翼阀和压井翼阀</td>
+<td>PWV 和 AWV 对应两条侧支路。保留侧向接口及法兰方向。集群模型的顶面接触点只表示几何连接。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch04.html">S4</a></td>
+<td>局部简化<br><a href="../configs/dvxt_single_wing_asymmetric.json">dvxt_single_wing_asymmetric</a></td>
+</tr>
+<tr>
+<td><strong>MOD-009</strong><br>树帽与顶部通道<br>Swab and tree cap</td>
+<td>清蜡阀、试井阀、树帽和顶部入口</td>
+<td>树帽封闭顶部，立式树上的清蜡阀用于垂向进入。树体下端的井口连接器另有承载及密封功能。<a href="https://sut-us.org/pages_data/files/SUT-SAC-7-Subsea-trees_637302422909001106.pdf#page=8">S2</a> <a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch04.html">S4</a></td>
+<td>概念参考</td>
+</tr>
+<tr>
+<td><strong>MOD-010</strong><br>节流阀<br>Choke</td>
+<td>固定、可调和自动节流阀</td>
+<td>节流组件调节流量。评估局部压降需要内部通道、开度和流体条件。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch04.html">S4</a></td>
+<td>概念参考</td>
+</tr>
+<tr>
+<td><strong>MOD-011</strong><br>测量与仪表<br>Instrumentation</td>
+<td>压力、温度、流量、砂和冲蚀传感器</td>
+<td>压力、温度及多相计量点应标出所属支路和汇流前后的位置。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch02.html">S3</a> <a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch04.html">S4</a></td>
+<td>概念参考</td>
+</tr>
+<tr>
+<td><strong>MOD-012</strong><br>化学剂接口<br>Chemical injection</td>
+<td>甲醇、MEG、缓蚀剂和阻垢剂接口</td>
+<td>注入点可设在树上或井下。先区分独立管束与脐带缆子通道，再标出注入位置。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch07.html">S5</a> <a href="https://www.referencebook.iasp.tgscloud.net/05_Subsea_Control_Systems/content/ch15_Ref178991756.html">S7</a></td>
+<td>概念参考</td>
+</tr>
+<tr>
+<td><strong>MOD-013</strong><br>单井流线<br>Single-well flowline</td>
+<td>单井生产、测试和注入流线</td>
+<td>按起点、终点和介质识别生产、测试及注入支路。现有短管只提供输送段的局部轮廓。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch02.html">S3</a> <a href="https://www.referencebook.iasp.tgscloud.net/06_Inst_Methods/content/ch02_Ref_CHAP_Deepwater_Inst_Tasks.html">S20</a></td>
+<td>局部简化<br><a href="../configs/flowline_spool_flanged.json">flowline_spool_flanged</a></td>
+</tr>
+<tr>
+<td><strong>MOD-014</strong><br>跨接管与预制短管<br>Jumper and spool</td>
+<td>水下跨接管和刚性spool</td>
+<td>Jumper 跨接设备。Spool 通常按接口间的空间关系预制。需保留弯头、接头及法向。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch05.html">S18</a> <a href="https://www.referencebook.iasp.tgscloud.net/06_Inst_Methods/content/ch02_Ref_CHAP_Deepwater_Inst_Tasks.html">S20</a></td>
+<td>几何示例<br><a href="../configs/flowline_spool_flanged.json">flowline_spool_flanged</a> · <a href="../configs/scenes/flat_seabed_single_tree_comsol_scene.json">flat_seabed_single_tree_comsol_scene</a></td>
+</tr>
+</tbody>
+</table>
+<div class="searchable"></div><footer>SUBSEA　 /　REGSOLID　 ·　 v1.0.0<b>06 / 18</b></footer></section><section id="p7"><h2>模块目录　MOD-015 至 MOD-021</h2>
+<p>功能分类沿用<a href="../configs/production_tree_module_catalog.csv">模块目录</a>。几何示例表示已有相应外形，局部简化表示仅覆盖部分结构，概念参考用于规划。来源支撑工程背景，仓库映射由本项目整理。</p>
+<table>
+<thead>
+<tr>
+<th>编号与模块</th>
+<th>功能范围</th>
+<th>结构、接口及边界</th>
+<th>仓库映射</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MOD-015</strong><br>生产管汇<br>Production manifold</td>
+<td>生产管汇和混输节点</td>
+<td>多井汇入总管，可分别设置高压及低压通道。外框上的接线梁容量只表示可布置位置。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch02.html">S3</a> <a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch05.html">S18</a></td>
+<td>几何示例<br><a href="../configs/manifold_4slot.json">manifold_4slot</a></td>
+</tr>
+<tr>
+<td><strong>MOD-016</strong><br>测试管汇<br>Test manifold</td>
+<td>测试切换和单井计量支路</td>
+<td>专用测试支路可把单井流体送往计量位置，需明确流体在哪个节点与其他井汇合。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch02.html">S3</a></td>
+<td>概念参考</td>
+</tr>
+<tr>
+<td><strong>MOD-017</strong><br>注入管汇<br>Injection manifold</td>
+<td>注水、注气和回注分配管汇</td>
+<td>沿总管向各注入井分配水或气，流向和端口语义须单独定义。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch02.html">S3</a> <a href="https://www.referencebook.iasp.tgscloud.net/11_Subsea_Processing/content/ch04_Ref161021982.html">S21</a></td>
+<td>概念参考</td>
+</tr>
+<tr>
+<td><strong>MOD-018</strong><br>管端 PLET 与 PLEM<br>PLET and PLEM</td>
+<td>管端接头、分配和隔离</td>
+<td>PLET 侧重管线端接。PLEM 还承担管端汇集或分配。仓库有独立 PLEM 预设，未单列 PLET。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch05.html">S18</a> <a href="https://www.carbonlab.eu/wp-content/uploads/2021/09/06_Subsea_systems.pdf#page=8">S8</a></td>
+<td>局部简化<br><a href="../configs/plem_suction_foundation.json">plem_suction_foundation</a></td>
+</tr>
+<tr>
+<td><strong>MOD-019</strong><br>流线、立管与外输干线<br>Flowline and riser</td>
+<td>海底流线、出口管线和立管</td>
+<td>Flowline 接入处理设施。Riser 跨越海床至海面设施的高差。处理后的外输干线按输送目的另列。当前示例仅覆盖局部连接。<a href="https://sut-us.org/pages_data/files/SUT-SAC-2-Subsea-system-engineering_637302418318532308.pdf#page=4">S1</a> <a href="https://www.engineering.org.cn/sscae/CN/1160071418161455365">S16</a> <a href="https://www.referencebook.iasp.tgscloud.net/06_Inst_Methods/content/ch02_Ref_CHAP_Deepwater_Inst_Tasks.html">S20</a> <a href="https://www.equinor.com/news/archive/2003/11/25/OrmenLangeNOK1BillionSubseaContractAwarded">S23</a></td>
+<td>局部简化<br><a href="../configs/flowline_spool_flanged.json">flowline_spool_flanged</a></td>
+</tr>
+<tr>
+<td><strong>MOD-020</strong><br>处理与接收设施<br>Host processing</td>
+<td>分离、计量、加热、增压、脱水和压缩</td>
+<td>平台、浮式生产储卸油装置 FPSO 或岸站接收井流。分离、增压和压缩也可布置在海床，需预留电力和维护接口。<a href="https://www.referencebook.iasp.tgscloud.net/10_Field_Architectures/content/ch06.html">S6</a> <a href="https://www.onesubsea.slb.com/products-and-services/subsea-field-development/subsea-processing-systems">S14</a> <a href="https://www.engineering.org.cn/sscae/CN/1160071418161455365">S16</a> <a href="https://totalenergies.com/company/projects/oil/kaombo-offshore-angola">S22</a> <a href="https://www.equinor.com/news/archive/2003/11/25/OrmenLangeNOK1BillionSubseaContractAwarded">S23</a></td>
+<td>概念参考</td>
+</tr>
+<tr>
+<td><strong>MOD-021</strong><br>分配与控制<br>Control system</td>
+<td>DCS、MCS、ESD、HPU、SCM和SDU</td>
+<td>UTA 或 SUTU 终接主缆，SDU 分配供应，SCM 与设备侧控制接口相连。现有 UTA 简模不包含控制逻辑。<a href="https://www.referencebook.iasp.tgscloud.net/05_Subsea_Control_Systems/content/ch15_Ref178991756.html">S7</a> <a href="https://www.referencebook.iasp.tgscloud.net/05_Subsea_Control_Systems/content/ch13.html">S19</a></td>
+<td>局部简化<br><a href="../configs/uta_termination.json">uta_termination</a></td>
+</tr>
+</tbody>
+</table>
+<div class="searchable"></div><footer>SUBSEA　 /　REGSOLID　 ·　 v1.0.0<b>07 / 18</b></footer></section><section id="p8"><h2>模块目录　MOD-022 至 MOD-025</h2>
+<p>功能分类沿用<a href="../configs/production_tree_module_catalog.csv">模块目录</a>。几何示例表示已有相应外形，局部简化表示仅覆盖部分结构，概念参考用于规划。来源支撑工程背景，仓库映射由本项目整理。</p>
+<table>
+<thead>
+<tr>
+<th>编号与模块</th>
+<th>功能范围</th>
+<th>结构、接口及边界</th>
+<th>仓库映射</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MOD-022</strong><br>脐带缆与飞线<br>Umbilical</td>
+<td>液压、电力、光纤和化学剂综合脐带缆</td>
+<td>长距离主缆可以组合多种服务。飞线连接分配单元和设备。control 只表示外部路线，海缆保护走廊单独建模。<a href="https://www.referencebook.iasp.tgscloud.net/05_Subsea_Control_Systems/content/ch15_Ref178991756.html">S7</a> <a href="https://www.referencebook.iasp.tgscloud.net/05_Subsea_Control_Systems/content/ch13.html">S19</a> <a href="https://www.referencebook.iasp.tgscloud.net/06_Inst_Methods/content/ch02_Ref_CHAP_Deepwater_Inst_Tasks.html">S20</a></td>
+<td>局部简化<br><a href="../configs/scenes/xmas_tree_cluster_scene.json">xmas_tree_cluster_scene</a></td>
+</tr>
+<tr>
+<td><strong>MOD-023</strong><br>屏障系统<br>Barrier system</td>
+<td>井下、井口、树阀、SSV和ESDV屏障</td>
+<td>井下、井口和树体的隔离功能需要独立的状态与测试记录。实体没有交叠不能证明屏障有效。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch04.html">S4</a> <a href="https://www.onesubsea.slb.com/products-and-services/subsea-life-of-field-services/subsea-intervention-and-workover">S15</a></td>
+<td>概念参考</td>
+</tr>
+<tr>
+<td><strong>MOD-024</strong><br>水下干预与退役<br>Intervention</td>
+<td>压井、修井、钢丝、电缆、连续油管和压裂</td>
+<td>保留遥控潜水器 ROV 和作业工具 ROT 的接近空间、顶部进入和模块回收路径。退役范围以项目适用法规为准。<a href="https://sut-us.org/pages_data/files/SUT-SAC-2-Subsea-system-engineering_637302418318532308.pdf#page=4">S1</a> <a href="https://www.onesubsea.slb.com/products-and-services/subsea-life-of-field-services/subsea-intervention-and-workover">S15</a> <a href="https://www.engineering.org.cn/sscae/CN/1160071418161455365">S16</a> <a href="https://www.bsee.gov/decommissioning">S17</a></td>
+<td>概念参考</td>
+</tr>
+<tr>
+<td><strong>MOD-025</strong><br>流动保障<br>Flow assurance</td>
+<td>蜡、水合物、结垢、腐蚀、乳化和低温</td>
+<td>低温停输需关注水合物、蜡、黏度及重启条件。保温、注剂与清管路径各自占用空间。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch02.html">S3</a> <a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch07.html">S5</a></td>
+<td>概念参考</td>
+</tr>
+</tbody>
+</table>
+<div class="searchable"></div><footer>SUBSEA　 /　REGSOLID　 ·　 v1.0.0<b>08 / 18</b></footer></section><section id="p9"><h2>工况规划　SCN-001 至 SCN-008</h2>
+<p><a href="../configs/production_tree_scenario_matrix.csv">工况矩阵</a>也收录陆地与平台场景。模型族及优先级均为研究计划。关联模块按 MOD 后的数字标识，不代表设备清单或求解结果。</p>
+<table>
+<thead>
+<tr>
+<th>工况与研究问题</th>
+<th>环境及介质</th>
+<th>模型族 / 模块号</th>
+<th>拟关注的风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SCN-001</strong><br>正常自喷生产</td>
+<td>陆地或平台干树<br>油气水</td>
+<td>M0+M1<br>001、002、006、007、008、013</td>
+<td>压降、冲蚀、含水变化</td>
+</tr>
+<tr>
+<td><strong>SCN-002</strong><br>节流阀开度扫描</td>
+<td>陆地或平台干树<br>油气水</td>
+<td>M1<br>006、010、011</td>
+<td>高速射流、空化风险</td>
+</tr>
+<tr>
+<td><strong>SCN-003</strong><br>启动和返排</td>
+<td>陆地或平台干树<br>油气水返排液</td>
+<td>M0+M4<br>006、008、013</td>
+<td>压力冲击、砂冲蚀</td>
+</tr>
+<tr>
+<td><strong>SCN-004</strong><br>紧急关断</td>
+<td>陆地或平台干树<br>油气水</td>
+<td>M0+M4<br>003、007、021、023</td>
+<td>阀前升压、管线超压</td>
+</tr>
+<tr>
+<td><strong>SCN-005</strong><br>测试管线切换</td>
+<td>陆地井组<br>油气水</td>
+<td>M0<br>011、013、016</td>
+<td>流量扰动、计量偏差</td>
+</tr>
+<tr>
+<td><strong>SCN-006</strong><br>多井流量不均</td>
+<td>陆地丛式井<br>油气水</td>
+<td>M0<br>013、015</td>
+<td>井间干扰、支路偏流</td>
+</tr>
+<tr>
+<td><strong>SCN-007</strong><br>注水</td>
+<td>注采井组<br>水</td>
+<td>M0+M6<br>001、002、017</td>
+<td>反流、结垢、窜层</td>
+</tr>
+<tr>
+<td><strong>SCN-008</strong><br>气举</td>
+<td>海上或陆地<br>气液两相</td>
+<td>M0+M6<br>002、004、008</td>
+<td>段塞、气锁</td>
+</tr>
+</tbody>
+</table>
+<h3>模型族</h3>
+<p>M0 管网与流量分配　 · 　M1 局部内流与节流　 · 　M2 传热与流动保障　 · 　M3 颗粒与冲蚀　 · 　M4 启停及关断瞬态　 · 　M5 结构与接触　 · 　M6 储层与井筒耦合</p>
+<blockquote>
+<p>可用 SCN 编号检索矩阵中的候选输入和输出。M 后面的编号在本表表示模型族，在七井配置中 M1 与 M2 是管汇名称。</p>
+</blockquote>
+<div class="searchable"></div><footer>SUBSEA　 /　REGSOLID　 ·　 v1.0.0<b>09 / 18</b></footer></section><section id="p10"><h2>工况规划　SCN-009 至 SCN-016</h2>
+<p><a href="../configs/production_tree_scenario_matrix.csv">工况矩阵</a>也收录陆地与平台场景。模型族及优先级均为研究计划。关联模块按 MOD 后的数字标识，不代表设备清单或求解结果。</p>
+<table>
+<thead>
+<tr>
+<th>工况与研究问题</th>
+<th>环境及介质</th>
+<th>模型族 / 模块号</th>
+<th>拟关注的风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SCN-009</strong><br>含砂生产</td>
+<td>陆地或海上<br>油气水和砂</td>
+<td>M1+M3<br>006、010、011、014</td>
+<td>节流件和弯头冲蚀</td>
+</tr>
+<tr>
+<td><strong>SCN-010</strong><br>高含水和结垢</td>
+<td>陆地或海上<br>油水</td>
+<td>M2<br>012、025</td>
+<td>结垢、乳化、腐蚀</td>
+</tr>
+<tr>
+<td><strong>SCN-011</strong><br>水合物和蜡风险</td>
+<td>深水或低温海域<br>油气水</td>
+<td>M2<br>012、019、025</td>
+<td>水合物、蜡堵、停输再启动</td>
+</tr>
+<tr>
+<td><strong>SCN-012</strong><br>H2S酸性气</td>
+<td>酸性井<br>油气水和H2S</td>
+<td>M1+M5<br>005、006、023</td>
+<td>硫化物应力开裂、泄漏</td>
+</tr>
+<tr>
+<td><strong>SCN-013</strong><br>高温高压</td>
+<td>深井或高温井<br>油气水</td>
+<td>M1+M2+M5<br>005、006、007</td>
+<td>密封失效、热应力</td>
+</tr>
+<tr>
+<td><strong>SCN-014</strong><br>水下卫星井回接</td>
+<td>深水水下<br>油气水</td>
+<td>M0+M2<br>006、013、019、022、025</td>
+<td>长距离压降、低温、水合物</td>
+</tr>
+<tr>
+<td><strong>SCN-015</strong><br>多树接入生产管汇</td>
+<td>水下井簇<br>油气水</td>
+<td>M0<br>005、006、014、015、018、019、021、022</td>
+<td>分配不均、管汇容量</td>
+</tr>
+<tr>
+<td><strong>SCN-016</strong><br>注水或注气回注</td>
+<td>水下注入集群<br>水或气</td>
+<td>M0+M6<br>001、002、014、017</td>
+<td>反流、窜流、超压</td>
+</tr>
+</tbody>
+</table>
+<h3>模型族</h3>
+<p>M0 管网与流量分配　 · 　M1 局部内流与节流　 · 　M2 传热与流动保障　 · 　M3 颗粒与冲蚀　 · 　M4 启停及关断瞬态　 · 　M5 结构与接触　 · 　M6 储层与井筒耦合</p>
+<blockquote>
+<p>可用 SCN 编号检索矩阵中的候选输入和输出。M 后面的编号在本表表示模型族，在七井配置中 M1 与 M2 是管汇名称。</p>
+</blockquote>
+<div class="searchable"></div><footer>SUBSEA　 /　REGSOLID　 ·　 v1.0.0<b>10 / 18</b></footer></section><section id="p11"><h2>工况规划　SCN-017 至 SCN-024</h2>
+<p><a href="../configs/production_tree_scenario_matrix.csv">工况矩阵</a>也收录陆地与平台场景。模型族及优先级均为研究计划。关联模块按 MOD 后的数字标识，不代表设备清单或求解结果。</p>
+<table>
+<thead>
+<tr>
+<th>工况与研究问题</th>
+<th>环境及介质</th>
+<th>模型族 / 模块号</th>
+<th>拟关注的风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SCN-017</strong><br>压裂和返排</td>
+<td>非常规井<br>压裂液和支撑剂</td>
+<td>M0+M1+M4<br>011、024</td>
+<td>超压、砂堵、振动</td>
+</tr>
+<tr>
+<td><strong>SCN-018</strong><br>钢丝、电缆和连续油管</td>
+<td>修井作业<br>作业液和井流</td>
+<td>M1+M5<br>009、023、024</td>
+<td>屏障缺失、工具卡阻</td>
+</tr>
+<tr>
+<td><strong>SCN-019</strong><br>压井和泄压</td>
+<td>压井作业<br>压井液</td>
+<td>M0+M4<br>008、023、024</td>
+<td>井涌、地层破裂、放空风险</td>
+</tr>
+<tr>
+<td><strong>SCN-020</strong><br>停输和再启动</td>
+<td>流动保障<br>油气水和MEG或甲醇</td>
+<td>M2+M4<br>012、019、025</td>
+<td>水合物、凝液、段塞</td>
+</tr>
+<tr>
+<td><strong>SCN-021</strong><br>长距离多相集输</td>
+<td>井组输送<br>油气水</td>
+<td>M0+M4<br>015、019、025</td>
+<td>段塞流、停产升压</td>
+</tr>
+<tr>
+<td><strong>SCN-022</strong><br>分离、加热、增压和脱水</td>
+<td>平台或岸站<br>油气水</td>
+<td>M0+M2<br>019、020</td>
+<td>分离不稳、设备超压</td>
+</tr>
+<tr>
+<td><strong>SCN-023</strong><br>屏障验证和永久封井</td>
+<td>停井或弃井<br>井流和压井液</td>
+<td>M4+M5<br>003、023、024</td>
+<td>屏障退化、残余压力</td>
+</tr>
+<tr>
+<td><strong>SCN-024</strong><br>波流、支撑和防拖网</td>
+<td>海上平台或水下<br>海水和结构载荷</td>
+<td>M5<br>005、014、018、019、022</td>
+<td>碰撞、自由跨距、疲劳</td>
+</tr>
+</tbody>
+</table>
+<h3>模型族</h3>
+<p>M0 管网与流量分配　 · 　M1 局部内流与节流　 · 　M2 传热与流动保障　 · 　M3 颗粒与冲蚀　 · 　M4 启停及关断瞬态　 · 　M5 结构与接触　 · 　M6 储层与井筒耦合</p>
+<blockquote>
+<p>可用 SCN 编号检索矩阵中的候选输入和输出。M 后面的编号在本表表示模型族，在七井配置中 M1 与 M2 是管汇名称。</p>
+</blockquote>
+<div class="searchable"></div><footer>SUBSEA　 /　REGSOLID　 ·　 v1.0.0<b>11 / 18</b></footer></section><section id="p12"><h2>独立井簇的几何记录</h2>
+<p>场景均关联 SCN-015。线路按跨接管 / 流线 / 控制线计数，端口只统计接在设备上的端点。实体数含海床。净空为路线间设定下限，单位 mm。0 表示没有额外的正净空要求。各组均未记录管线间接触。</p>
+<table>
+<thead>
+<tr>
+<th>配置</th>
+<th>三类线路</th>
+<th>端口</th>
+<th>实体</th>
+<th>线路对</th>
+<th>设定净空</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../configs/regularized/cluster.json">四井镜像平床</a></td>
+<td>4 / 2 / 8</td>
+<td>26</td>
+<td>24</td>
+<td>91</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="../configs/regularized/cluster_undulating.json">四井起伏海床</a></td>
+<td>4 / 2 / 8</td>
+<td>26</td>
+<td>24</td>
+<td>91</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="../configs/regularized/cluster_6well.json">六井指定井位</a></td>
+<td>6 / 0 / 0</td>
+<td>12</td>
+<td>18</td>
+<td>15</td>
+<td>60</td>
+</tr>
+<tr>
+<td><a href="../configs/regularized/cluster_auto.json">七井双管汇</a></td>
+<td>7 / 2 / 1</td>
+<td>20</td>
+<td>22</td>
+<td>45</td>
+<td>60</td>
+</tr>
+<tr>
+<td><a href="../configs/regularized/cluster_8well_dynamic.json">八井双列</a></td>
+<td>8 / 0 / 0</td>
+<td>16</td>
+<td>22</td>
+<td>28</td>
+<td>60</td>
+</tr>
+<tr>
+<td><a href="../configs/regularized/cluster_10well.json">十井指定井位</a></td>
+<td>10 / 0 / 0</td>
+<td>20</td>
+<td>26</td>
+<td>45</td>
+<td>60</td>
+</tr>
+<tr>
+<td><a href="../configs/regularized/cluster_relief.json">十一井起伏海床</a></td>
+<td>11 / 1 / 3</td>
+<td>30</td>
+<td>32</td>
+<td>105</td>
+<td>65</td>
+</tr>
+<tr>
+<td><a href="../configs/regularized/cluster_dense.json">三十一井自动布置</a></td>
+<td>31 / 1 / 1</td>
+<td>66</td>
+<td>70</td>
+<td>528</td>
+<td>60</td>
+</tr>
+</tbody>
+</table>
+<h3>读图提示</h3>
+<ul>
+<li><strong>四井镜像平床</strong>　两根控制线在场界截断，只有设备侧计入端口。</li>
+<li><strong>四井起伏海床</strong>　四井连接方式不变。对比坡度、场地波形与设备落座高度。</li>
+<li><strong>六井指定井位</strong>　仅树与管汇相连。场内摆放的服务设备未必有管线。</li>
+<li><strong>七井双管汇</strong>　M1 和 M2 是设备编号。TRUNK 连接两座管汇，控制及管端分接两侧。</li>
+<li><strong>八井双列</strong>　检查两列井位与中央管汇的跨接关系。</li>
+<li><strong>十井指定井位</strong>　观察东侧井位与终端间的距离。</li>
+<li><strong>十一井起伏海床</strong>　逐井设置转角，线路绕开两处禁入区。C-N 和 C-S 接入附加井口。</li>
+<li><strong>三十一井自动布置</strong>　按井数生成布局。跨接管汇集在一个管汇上方，平面投影交叉时须检查高度。</li>
+</ul>
+<p>快照来自已有构建的几何审计。井数只计 DVXT。每组 n 条线路有 n(n−1)/2 对。场地高度以模型坐标系为准。</p>
+<div id="network" class="screen"></div><footer>SUBSEA　 /　REGSOLID　 ·　 v1.0.0<b>12 / 18</b></footer></section><section id="p13"><h2>十一井起伏海床</h2>
+<p>场地 34 × 22 m　/　15 条线路　/　30 个检查端口　/　32 个 STEP 实体</p>
+<p><img src="images/cluster-relief.png" alt="十一井起伏海床" /></p>
+<p>橙色为跨接管，银色为流线，蓝色为控制线。几何来自库内模型，Blender 负责材质、照明、相机和展示导出。</p>
+<p>逐井设置转角，线路绕开两处禁入区。C-N 和 C-S 接入附加井口。　<a href="../configs/regularized/cluster_relief.json">查看配置</a></p>
+<figure data-scene="6"><svg viewBox="0 0 800 500" aria-label="十一井起伏海床管线投影"></svg><figcaption><b>井位与管线俯视图</b><p>橙色为跨接管，绿色为流线，蓝色虚线为控制线。数字标识井号，空心点标识管线端点。</p>按建模折点投影，省略圆角和高差。设备圆点仅表示位置。</figcaption></figure><footer>SUBSEA　 /　REGSOLID　 ·　 v1.0.0<b>13 / 18</b></footer></section><section id="p14"><h2>三十一井自动布置</h2>
+<p>场地 40 × 30 m　/　33 条线路　/　66 个检查端口　/　70 个 STEP 实体</p>
+<p><img src="images/cluster-dense.png" alt="三十一井自动布置" /></p>
+<p>橙色为跨接管，银色为流线，蓝色为控制线。几何来自库内模型，Blender 负责材质、照明、相机和展示导出。</p>
+<p>按井数生成布局。跨接管汇集在一个管汇上方，平面投影交叉时须检查高度。　<a href="../configs/regularized/cluster_dense.json">查看配置</a></p>
+<figure data-scene="7"><svg viewBox="0 0 800 500" aria-label="三十一井自动布置管线投影"></svg><figcaption><b>井位与管线俯视图</b><p>橙色为跨接管，绿色为流线，蓝色虚线为控制线。数字标识井号，空心点标识管线端点。</p>按建模折点投影，省略圆角和高差。设备圆点仅表示位置。</figcaption></figure><footer>SUBSEA　 /　REGSOLID　 ·　 v1.0.0<b>14 / 18</b></footer></section><section id="p15"><h2>配置与复现入口</h2>
+<p>以下是 build-scene 的输入样例。连接数按管束记录计，与 build-cluster 的独立路线数分开统计。此处只核对输入结构，不推断其运行结果。</p>
+<table>
+<thead>
+<tr>
+<th>配置</th>
+<th>设备</th>
+<th>连接</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../configs/scenes/flat_seabed_single_tree_comsol_scene.json">单井与 PLEM</a></td>
+<td>2</td>
+<td>1</td>
+<td>一个 spool_jumper 连接包含两根管。</td>
+</tr>
+<tr>
+<td><a href="../configs/scenes/millimeter_input_unit_scene.json">毫米输入</a></td>
+<td>2</td>
+<td>1</td>
+<td>核对长度换算和端面匹配。</td>
+</tr>
+<tr>
+<td><a href="../configs/scenes/sloped_seabed_asymmetric_twin_jumper_scene.json">坡床单井经管汇接管端</a></td>
+<td>3</td>
+<td>2</td>
+<td>两组连接分别指定 3 根跨接管、2 根流线短管。</td>
+</tr>
+<tr>
+<td><a href="../configs/scenes/xmas_tree_cluster_scene.json">混合设备场景</a></td>
+<td>7</td>
+<td>2</td>
+<td>立式树、卧式树、备用井口、管汇、PLEM、UTA 及海缆保护走廊。未定义共用模板基盘。</td>
+</tr>
+<tr>
+<td><a href="../configs/scenes/negative_validation_failure_injection_scene.json">故障注入</a></td>
+<td>3</td>
+<td>1</td>
+<td><strong>预期阻断</strong>　预留连接等失败条件用于检验拒绝路径。</td>
+</tr>
+</tbody>
+</table>
+<h3>从树配方到整场</h3>
+<p>原始 dvxtReg1_mm 含 98 行。对照 STEP 的 dvxtReg1_step_mm 增补 5 个块体，集群使用后者的 103 行毫米配方。其余几何长度按米输入。先旋转再平移，正角绕 +Z 逆时针。平床、斜坡和起伏海床影响落座标高。</p>
+<h3>构建与展示</h3>
+<p>在仓库根目录执行。每次构建选尚不存在的目录。渲染另需 Blender 加入 PATH。</p>
+<pre><code class="language-bash">python -m pip install -e &quot;.[occ]&quot;
+python -m regsolid_fw.cli build-cluster --config configs/regularized/cluster_relief.json --out dist/cluster_relief
+python scripts/render_cluster.py dist/cluster_relief
+python -m regsolid_fw.cli build-cluster --config configs/regularized/cluster_dense.json --out dist/cluster_dense
+python scripts/render_cluster.py dist/cluster_dense
+</code></pre>
+<p>构建输出 STEP、逐件 STL、cluster_ir.json 和 audit.json。展示脚本检查导入三角面并回读 GLB。配置与端口假设见<a href="../configs/regularized/README.md">参数说明</a>。</p>
+<footer>SUBSEA　 /　REGSOLID　 ·　 v1.0.0<b>15 / 18</b></footer></section><section id="p16"><h2>管路、海床与验证边界</h2>
+<h3>线路和落座</h3>
+<p>静态布置保留外径、中心线、弯曲半径、端部方向、支撑与海床间隙。显式建模禁入区、跨越和悬空段。两条线路在俯视图相交时，需要三维实体距离才能判断净空。高度层间距是布线搜索参数。</p>
+<h3>内部流动与供能</h3>
+<p>规划时把生产、测试、注入、气举和化学剂通道分开。水下增压泵、压缩机和分离模块要另列进出口、旁通、供电及检修空间。流动保障还需要压力、温度、产量、流体组成和保温数据。<a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch07.html">S5</a> <a href="https://www.referencebook.iasp.tgscloud.net/10_Field_Architectures/content/ch06.html">S6</a> <a href="https://www.onesubsea.slb.com/products-and-services/subsea-field-development/subsea-processing-systems">S14</a></p>
+<h3>水动力和结构</h3>
+<table>
+<thead>
+<tr>
+<th>研究对象</th>
+<th>还需补充的证据</th>
+<th>公开范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>环境载荷</td>
+<td>场地波浪、海流剖面与方向</td>
+<td><a href="https://www.dnv.com/energy/standards-guidelines/dnv-rp-c205-environmental-conditions-and-environmental-loads/">S11</a></td>
+</tr>
+<tr>
+<td>在位稳定</td>
+<td>海床土质、管重、支承和水动力</td>
+<td><a href="https://www.dnv.com/energy/standards-guidelines/dnv-rp-f109-on-bottom-stability-design-of-submarine-pipelines/">S9</a></td>
+</tr>
+<tr>
+<td>自由跨距</td>
+<td>跨度、端部约束、波流及涡激振动响应</td>
+<td><a href="https://www.dnv.com/energy/standards-guidelines/dnv-rp-f105-free-spanning-pipelines/">S10</a></td>
+</tr>
+<tr>
+<td>拖网干涉</td>
+<td>作业区域、接触和跨越工况</td>
+<td><a href="https://www.dnv.com/energy/standards-guidelines/dnv-rp-f111-interference-between-trawl-gear-and-pipelines/">S12</a></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>这里引用 DNV 公开范围说明，不采用未知的项目判据。快照不证明流体域网格、CFD 收敛、结构安全或制造合规。控制缆、立管、模板基盘、清管和流体内孔等细节须按研究目标另行核实。</p>
+</blockquote>
+<footer>SUBSEA　 /　REGSOLID　 ·　 v1.0.0<b>16 / 18</b></footer></section><section id="p17"><h2>来源与图示　S1 至 S13</h2>
+<p>点击标题查看原文。资料用于解释系统和设备。各场景的具体坐标、数量和净空来自仓库配置及构建记录。</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>公开资料</th>
+<th>查阅位置或主题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td><a href="https://sut-us.org/pages_data/files/SUT-SAC-2-Subsea-system-engineering_637302418318532308.pdf#page=4">SUT · Subsea Systems Engineering</a></td>
+<td>第 4 页系统总图，第 5 页标准分工</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><a href="https://sut-us.org/pages_data/files/SUT-SAC-7-Subsea-trees_637302422909001106.pdf#page=8">SUT · Subsea Trees</a></td>
+<td>树型对比和装配剖视图</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch02.html">Deepwater Reference Book · Field Architecture</a></td>
+<td>图 2.3 至 2.6、混输、计量及清管</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch04.html">Deepwater Reference Book · Subsea Christmas Trees</a></td>
+<td>第 4.2 节树型，表 4.1 阀门缩写</td>
+</tr>
+<tr>
+<td>S5</td>
+<td><a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch07.html">Deepwater Reference Book · General SPS Design Considerations</a></td>
+<td>第 7.3 节低温、沉积与化学剂</td>
+</tr>
+<tr>
+<td>S6</td>
+<td><a href="https://www.referencebook.iasp.tgscloud.net/10_Field_Architectures/content/ch06.html">Deepwater Reference Book · Subsea Processing and Active Lifting</a></td>
+<td>气举、增压和水下处理</td>
+</tr>
+<tr>
+<td>S7</td>
+<td><a href="https://www.referencebook.iasp.tgscloud.net/05_Subsea_Control_Systems/content/ch15_Ref178991756.html">Deepwater Reference Book · Subsea Distribution Unit</a></td>
+<td>SDU 分配的液压、电力、信号与化学剂</td>
+</tr>
+<tr>
+<td>S8</td>
+<td><a href="https://www.carbonlab.eu/wp-content/uploads/2021/09/06_Subsea_systems.pdf#page=8">University of Nicosia / CarbonLab, Subsea Oil &amp; Gas Developments</a></td>
+<td>第 5 页 Na Kika，8 至 13 页布局</td>
+</tr>
+<tr>
+<td>S9</td>
+<td><a href="https://www.dnv.com/energy/standards-guidelines/dnv-rp-f109-on-bottom-stability-design-of-submarine-pipelines/">DNV-RP-F109</a></td>
+<td>海床管道的水平与竖向稳定</td>
+</tr>
+<tr>
+<td>S10</td>
+<td><a href="https://www.dnv.com/energy/standards-guidelines/dnv-rp-f105-free-spanning-pipelines/">DNV-RP-F105</a></td>
+<td>自由跨距、波浪与涡激振动</td>
+</tr>
+<tr>
+<td>S11</td>
+<td><a href="https://www.dnv.com/energy/standards-guidelines/dnv-rp-c205-environmental-conditions-and-environmental-loads/">DNV-RP-C205</a></td>
+<td>海洋环境条件与载荷</td>
+</tr>
+<tr>
+<td>S12</td>
+<td><a href="https://www.dnv.com/energy/standards-guidelines/dnv-rp-f111-interference-between-trawl-gear-and-pipelines/">DNV-RP-F111</a></td>
+<td>拖网装备与管道干涉</td>
+</tr>
+<tr>
+<td>S13</td>
+<td><a href="https://www.onesubsea.slb.com/products-and-services/subsea-field-development/subsea-production-systems">OneSubsea, Subsea production systems</a></td>
+<td>厂商产品分类与连接系统</td>
+</tr>
+</tbody>
+</table>
+<div class="sources"></div><footer>SUBSEA　 /　REGSOLID　 ·　 v1.0.0<b>17 / 18</b></footer></section><section id="p18"><h2>来源与图示　S14 至 S26</h2>
+<p>点击标题查看原文。资料用于解释系统和设备。各场景的具体坐标、数量和净空来自仓库配置及构建记录。</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>公开资料</th>
+<th>查阅位置或主题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S14</td>
+<td><a href="https://www.onesubsea.slb.com/products-and-services/subsea-field-development/subsea-processing-systems">OneSubsea, Subsea processing systems</a></td>
+<td>分离、增压及压缩设备</td>
+</tr>
+<tr>
+<td>S15</td>
+<td><a href="https://www.onesubsea.slb.com/products-and-services/subsea-life-of-field-services/subsea-intervention-and-workover">OneSubsea, Subsea intervention and workover</a></td>
+<td>完井、干预和修井系统</td>
+</tr>
+<tr>
+<td>S16</td>
+<td><a href="https://www.engineering.org.cn/sscae/CN/1160071418161455365">中国工程科学 · 深水水下生产技术发展现状与展望</a></td>
+<td>水下系统构成、回接与中国项目背景</td>
+</tr>
+<tr>
+<td>S17</td>
+<td><a href="https://www.bsee.gov/decommissioning">BSEE Decommissioning</a></td>
+<td>美国海上设施退役范围</td>
+</tr>
+<tr>
+<td>S18</td>
+<td><a href="https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch05.html">Deepwater Reference Book · Manifolds and Connection Systems</a></td>
+<td>管汇、管端与跨接连接</td>
+</tr>
+<tr>
+<td>S19</td>
+<td><a href="https://www.referencebook.iasp.tgscloud.net/05_Subsea_Control_Systems/content/ch13.html">Deepwater Reference Book · Subsea Umbilical Termination Unit</a></td>
+<td>水下脐带缆终端及其与 SDU 的关系</td>
+</tr>
+<tr>
+<td>S20</td>
+<td><a href="https://www.referencebook.iasp.tgscloud.net/06_Inst_Methods/content/ch02_Ref_CHAP_Deepwater_Inst_Tasks.html">Deepwater Reference Book · Deepwater Installation Tasks</a></td>
+<td>铺设、接入、预调试和退役</td>
+</tr>
+<tr>
+<td>S21</td>
+<td><a href="https://www.referencebook.iasp.tgscloud.net/11_Subsea_Processing/content/ch04_Ref161021982.html">Deepwater Reference Book · Seabed Water Treatment and Injection</a></td>
+<td>海床取水、处理与注水</td>
+</tr>
+<tr>
+<td>S22</td>
+<td><a href="https://totalenergies.com/company/projects/oil/kaombo-offshore-angola">TotalEnergies · Kaombo</a></td>
+<td>开发范围、管线与两艘 FPSO</td>
+</tr>
+<tr>
+<td>S23</td>
+<td><a href="https://www.equinor.com/news/archive/2003/11/25/OrmenLangeNOK1BillionSubseaContractAwarded">Equinor · Ormen Lange subsea contract</a></td>
+<td>2003 年初期合同与岸上处理方案</td>
+</tr>
+<tr>
+<td>S24</td>
+<td><a href="https://ltd.cnooc.com.cn/xwzx/gsxw/2024/202410/t20241023_98573.html">中国海油 · 深海一号二期项目投产</a></td>
+<td>2024 年 9 月公告，设施数量与开发井计划</td>
+</tr>
+<tr>
+<td>S25</td>
+<td><a href="https://www.cnooc.com.cn/gszt/lxlzn/202405/t20240524_25810.html">中国海油 · 连线两周年</a></td>
+<td>2024 年 5 月建设期回接路线和既有设施</td>
+</tr>
+<tr>
+<td>S26</td>
+<td><a href="https://www.referencebook.iasp.tgscloud.net/10_Field_Architectures/content/ch04.html">Deepwater Reference Book · Well Architecture</a></td>
+<td>独立井簇与模板基盘对照</td>
+</tr>
+</tbody>
+</table>
+<div class="sources"></div><footer>SUBSEA　 /　REGSOLID　 ·　 v1.0.0<b>18 / 18</b></footer></section></main>
+<script type="application/json" id="snapshots">[{"name": "四井镜像平床", "size": [27, 15.6], "units": {"MAN": ["MANIFOLD", 0.0, 0.0, 0.0, 0.0], "PLEM": ["PLEM", 9.35, 0.0, 0.0, 0.0], "UTA": ["UTA", -9.6, 0.0, 0.0, 0.0], "WH-1": ["WELLHEAD", -3.0, 5.67, 0.0, 0.0], "WH-2": ["WELLHEAD", 3.0, -5.67, 0.0, 0.0], "XT-EN": ["DVXT", 7.5, 4.55, 0.0, 180.0], "XT-ES": ["DVXT", 7.5, -4.55, 0.0, 180.0], "XT-WN": ["DVXT", -7.5, 4.55, 0.0, 0.0], "XT-WS": ["DVXT", -7.5, -4.55, 0.0, 0.0]}, "routes": [["J-XT-WS", "jumper", "MAN", "XT-WS"], ["C-XT-WS", "control", "MAN", "XT-WS"], ["J-XT-ES", "jumper", "MAN", "XT-ES"], ["C-XT-ES", "control", "MAN", "XT-ES"], ["F-S", "flowline", "MAN", "PLEM"], ["U-S", "control", "UTA", "MAN"], ["I-S", "control", "UTA", null], ["J-XT-WN", "jumper", "MAN", "XT-WN"], ["C-XT-WN", "control", "MAN", "XT-WN"], ["J-XT-EN", "jumper", "MAN", "XT-EN"], ["C-XT-EN", "control", "MAN", "XT-EN"], ["F-N", "flowline", "MAN", "PLEM"], ["U-N", "control", "UTA", "MAN"], ["I-N", "control", "UTA", null]], "paths": {"C-XT-EN": [[1.65, 1.98, 0.55], [1.65, 2.63, 0.55], [1.65, 2.63, 0.085], [1.65, 6.87, 0.085], [7.5, 6.87, 0.085], [7.5, 5.79, 0.085], [7.5, 5.79, 1.1], [7.5, 4.8, 1.1]], "C-XT-ES": [[1.65, -1.98, 0.55], [1.65, -2.63, 0.55], [1.65, -2.63, 0.085], [1.65, -6.87, 0.085], [7.5, -6.87, 0.085], [7.5, -5.79, 0.085], [7.5, -5.79, 1.1], [7.5, -4.7989999999999995, 1.1]], "C-XT-WN": [[-1.65, 1.98, 0.55], [-1.65, 2.63, 0.55], [-1.65, 2.63, 0.085], [-1.65, 6.87, 0.085], [-7.5, 6.87, 0.085], [-7.5, 5.79, 0.085], [-7.5, 5.79, 1.1], [-7.5, 4.7989999999999995, 1.1]], "C-XT-WS": [[-1.65, -1.98, 0.55], [-1.65, -2.63, 0.55], [-1.65, -2.63, 0.085], [-1.65, -6.87, 0.085], [-7.5, -6.87, 0.085], [-7.5, -5.79, 0.085], [-7.5, -5.79, 1.1], [-7.5, -4.8, 1.1]], "F-N": [[2.805, 0.46, 0.89], [3.415, 0.46, 0.89], [3.415, 0.46, 0.39], [7.1899999999999995, 0.46, 0.39], [7.1899999999999995, 0.46, 0.92], [7.83, 0.46, 0.92]], "F-S": [[2.805, -0.46, 0.89], [3.415, -0.46, 0.89], [3.415, -0.46, 0.39], [7.1899999999999995, -0.46, 0.39], [7.1899999999999995, -0.46, 0.92], [7.83, -0.46, 0.92]], "I-N": [[-10.98, 0.23, 0.65], [-11.7, 0.23, 0.65], [-11.7, 0.23, 0.085], [-13.4, 0.23, 0.085]], "I-S": [[-10.98, -0.23, 0.65], [-11.7, -0.23, 0.65], [-11.7, -0.23, 0.085], [-13.4, -0.23, 0.085]], "J-XT-EN": [[2.805, 1.17, 1.16], [3.5650000000000004, 1.17, 1.16], [3.5650000000000004, 1.17, 1.98], [4.6, 1.17, 1.98], [4.6, 4.2, 1.98], [5.88, 4.2, 1.98], [5.88, 4.2, 1.015], [6.716, 4.2, 1.015]], "J-XT-ES": [[2.805, -1.17, 1.16], [3.5650000000000004, -1.17, 1.16], [3.5650000000000004, -1.17, 1.98], [4.6, -1.17, 1.98], [4.6, -4.8999999999999995, 1.98], [5.88, -4.8999999999999995, 1.98], [5.88, -4.8999999999999995, 1.015], [6.716, -4.8999999999999995, 1.015]], "J-XT-WN": [[-2.805, 1.17, 1.16], [-3.5650000000000004, 1.17, 1.16], [-3.5650000000000004, 1.17, 1.98], [-4.6, 1.17, 1.98], [-4.6, 4.8999999999999995, 1.98], [-5.88, 4.8999999999999995, 1.98], [-5.88, 4.8999999999999995, 1.015], [-6.716, 4.8999999999999995, 1.015]], "J-XT-WS": [[-2.805, -1.17, 1.16], [-3.5650000000000004, -1.17, 1.16], [-3.5650000000000004, -1.17, 1.98], [-4.6, -1.17, 1.98], [-4.6, -4.2, 1.98], [-5.88, -4.2, 1.98], [-5.88, -4.2, 1.015], [-6.716, -4.2, 1.015]], "U-N": [[-8.219999999999999, 0.23, 0.65], [-7.5, 0.23, 0.65], [-7.5, 0.23, 0.085], [-3.475, 0.23, 0.085], [-3.475, 0.23, 0.53], [-2.75, 0.23, 0.53]], "U-S": [[-8.219999999999999, -0.23, 0.65], [-7.5, -0.23, 0.65], [-7.5, -0.23, 0.085], [-3.475, -0.23, 0.085], [-3.475, -0.23, 0.53], [-2.75, -0.23, 0.53]]}, "blocks": []}, {"name": "四井起伏海床", "size": [27, 15.6], "units": {"MAN": ["MANIFOLD", 0.0, 0.0, 0.15156981832145097, 0.0], "PLEM": ["PLEM", 9.35, 0.0, 0.2412386545382003, 0.0], "UTA": ["UTA", -9.6, 0.0, -0.11507403753661616, 0.0], "WH-1": ["WELLHEAD", -3.0, 5.67, 0.05947777821780864, 0.0], "WH-2": ["WELLHEAD", 3.0, -5.67, 0.07735876740053227, 0.0], "XT-EN": ["DVXT", 7.5, 4.55, 0.02165425219158059, 180.0], "XT-ES": ["DVXT", 7.5, -4.55, 0.06715425219158058, 180.0], "XT-WN": ["DVXT", -7.5, 4.55, -0.0671542521915806, 0.0], "XT-WS": ["DVXT", -7.5, -4.55, -0.021654252191580563, 0.0]}, "routes": [["J-XT-WS", "jumper", "MAN", "XT-WS"], ["C-XT-WS", "control", "MAN", "XT-WS"], ["J-XT-ES", "jumper", "MAN", "XT-ES"], ["C-XT-ES", "control", "MAN", "XT-ES"], ["F-S", "flowline", "MAN", "PLEM"], ["U-S", "control", "UTA", "MAN"], ["I-S", "control", "UTA", null], ["J-XT-WN", "jumper", "MAN", "XT-WN"], ["C-XT-WN", "control", "MAN", "XT-WN"], ["J-XT-EN", "jumper", "MAN", "XT-EN"], ["C-XT-EN", "control", "MAN", "XT-EN"], ["F-N", "flowline", "MAN", "PLEM"], ["U-N", "control", "UTA", "MAN"], ["I-N", "control", "UTA", null]], "paths": {"C-XT-EN": [[1.65, 1.98, 0.701569818321451], [1.65, 2.63, 0.701569818321451], [1.65, 2.63, 1.5716542521915808], [1.65, 6.87, 1.5716542521915808], [7.5, 6.87, 1.5716542521915808], [7.5, 5.79, 1.5716542521915808], [7.5, 5.79, 1.1216542521915807], [7.5, 4.8, 1.1216542521915807]], "C-XT-ES": [[1.65, -1.98, 0.701569818321451], [1.65, -2.63, 0.701569818321451], [1.65, -2.63, 1.617154252191581], [1.65, -6.87, 1.617154252191581], [7.5, -6.87, 1.617154252191581], [7.5, -5.79, 1.617154252191581], [7.5, -5.79, 1.1671542521915808], [7.5, -4.7989999999999995, 1.1671542521915808]], "C-XT-WN": [[-1.65, 1.98, 0.701569818321451], [-1.65, 2.63, 0.701569818321451], [-1.65, 2.63, 1.4828457478084196], [-1.65, 6.87, 1.4828457478084196], [-7.5, 6.87, 1.4828457478084196], [-7.5, 5.79, 1.4828457478084196], [-7.5, 5.79, 1.0328457478084194], [-7.5, 4.7989999999999995, 1.0328457478084194]], "C-XT-WS": [[-1.65, -1.98, 0.701569818321451], [-1.65, -2.63, 0.701569818321451], [-1.65, -2.63, 1.5283457478084197], [-1.65, -6.87, 1.5283457478084197], [-7.5, -6.87, 1.5283457478084197], [-7.5, -5.79, 1.5283457478084197], [-7.5, -5.79, 1.0783457478084195], [-7.5, -4.8, 1.0783457478084195]], "F-N": [[2.805, 0.46, 1.041569818321451], [3.415, 0.46, 1.041569818321451], [3.415, 0.46, 1.6412386545382005], [7.1899999999999995, 0.46, 1.6412386545382005], [7.1899999999999995, 0.46, 1.1612386545382003], [7.83, 0.46, 1.1612386545382003]], "F-S": [[2.805, -0.46, 1.041569818321451], [3.415, -0.46, 1.041569818321451], [3.415, -0.46, 1.6412386545382005], [7.1899999999999995, -0.46, 1.6412386545382005], [7.1899999999999995, -0.46, 1.1612386545382003], [7.83, -0.46, 1.1612386545382003]], "I-N": [[-10.98, 0.23, 0.5349259624633839], [-11.7, 0.23, 0.5349259624633839], [-11.7, 0.23, 0.9849259624633839], [-13.4, 0.23, 0.9849259624633839]], "I-S": [[-10.98, -0.23, 0.5349259624633839], [-11.7, -0.23, 0.5349259624633839], [-11.7, -0.23, 0.9849259624633839], [-13.4, -0.23, 0.9849259624633839]], "J-XT-EN": [[2.805, 1.17, 1.3115698183214508], [3.5650000000000004, 1.17, 1.3115698183214508], [3.5650000000000004, 1.17, 2.1812386545382], [4.6, 1.17, 2.1812386545382], [4.6, 4.2, 2.1812386545382], [5.88, 4.2, 2.1812386545382], [5.88, 4.2, 1.0366542521915805], [6.716, 4.2, 1.0366542521915805]], "J-XT-ES": [[2.805, -1.17, 1.3115698183214508], [3.5650000000000004, -1.17, 1.3115698183214508], [3.5650000000000004, -1.17, 2.1812386545382], [4.6, -1.17, 2.1812386545382], [4.6, -4.8999999999999995, 2.1812386545382], [5.88, -4.8999999999999995, 2.1812386545382], [5.88, -4.8999999999999995, 1.0821542521915806], [6.716, -4.8999999999999995, 1.0821542521915806]], "J-XT-WN": [[-2.805, 1.17, 1.3115698183214508], [-3.5650000000000004, 1.17, 1.3115698183214508], [-3.5650000000000004, 1.17, 2.1812386545382], [-4.6, 1.17, 2.1812386545382], [-4.6, 4.8999999999999995, 2.1812386545382], [-5.88, 4.8999999999999995, 2.1812386545382], [-5.88, 4.8999999999999995, 0.9478457478084193], [-6.716, 4.8999999999999995, 0.9478457478084193]], "J-XT-WS": [[-2.805, -1.17, 1.3115698183214508], [-3.5650000000000004, -1.17, 1.3115698183214508], [-3.5650000000000004, -1.17, 2.1812386545382], [-4.6, -1.17, 2.1812386545382], [-4.6, -4.2, 2.1812386545382], [-5.88, -4.2, 2.1812386545382], [-5.88, -4.2, 0.9933457478084193], [-6.716, -4.2, 0.9933457478084193]], "U-N": [[-8.219999999999999, 0.23, 0.5349259624633839], [-7.5, 0.23, 0.5349259624633839], [-7.5, 0.23, 1.131569818321451], [-3.475, 0.23, 1.131569818321451], [-3.475, 0.23, 0.681569818321451], [-2.75, 0.23, 0.681569818321451]], "U-S": [[-8.219999999999999, -0.23, 0.5349259624633839], [-7.5, -0.23, 0.5349259624633839], [-7.5, -0.23, 1.131569818321451], [-3.475, -0.23, 1.131569818321451], [-3.475, -0.23, 0.681569818321451], [-2.75, -0.23, 0.681569818321451]]}, "blocks": []}, {"name": "六井指定井位", "size": [27, 15.6], "units": {"MAN": ["MANIFOLD", 0.0, 0.0, 0.0, 0.0], "PLEM": ["PLEM", 9.7, 0.0, 0.0, 0.0], "UTA": ["UTA", -9.6, 0.0, 0.0, 0.0], "WH-1": ["WELLHEAD", -3.0, 5.67, 0.0, 0.0], "WH-2": ["WELLHEAD", 3.0, -5.67, 0.0, 0.0], "XT-001": ["DVXT", -7.0, -4.5, 0.0, 0.0], "XT-002": ["DVXT", -7.0, 0.0, 0.0, 0.0], "XT-003": ["DVXT", -7.0, 4.5, 0.0, 0.0], "XT-004": ["DVXT", 7.0, -4.5, 0.0, 180.0], "XT-005": ["DVXT", 7.0, 0.0, 0.0, 180.0], "XT-006": ["DVXT", 7.0, 4.5, 0.0, 180.0]}, "routes": [["J-XT-001", "jumper", "MAN", "XT-001"], ["J-XT-002", "jumper", "MAN", "XT-002"], ["J-XT-003", "jumper", "MAN", "XT-003"], ["J-XT-004", "jumper", "MAN", "XT-004"], ["J-XT-005", "jumper", "MAN", "XT-005"], ["J-XT-006", "jumper", "MAN", "XT-006"]], "paths": {"J-XT-001": [[-2.335, -1.43, 2.92], [-2.335, -1.43, 3.957], [-6.55, -1.43, 3.957], [-6.55, -4.07, 3.957], [-6.55, -4.07, 2.959]], "J-XT-002": [[-2.335, 0.0, 2.92], [-2.335, 0.0, 3.957], [-2.335, 0.591, 3.957], [-6.55, 0.591, 3.957], [-6.55, -0.43, 3.957], [-6.55, -0.43, 2.959]], "J-XT-003": [[-2.335, 1.43, 2.92], [-2.335, 1.43, 3.957], [-6.55, 1.43, 3.957], [-6.55, 4.07, 3.957], [-6.55, 4.07, 2.959]], "J-XT-004": [[2.335, -1.43, 2.92], [2.335, -1.43, 3.957], [6.55, -1.43, 3.957], [6.55, -4.07, 3.957], [6.55, -4.07, 2.959]], "J-XT-005": [[2.335, 0.0, 2.92], [2.335, 0.0, 3.957], [2.335, -0.591, 3.957], [6.55, -0.591, 3.957], [6.55, 0.43000000000000005, 3.957], [6.55, 0.43000000000000005, 2.959]], "J-XT-006": [[2.335, 1.43, 2.92], [2.335, 1.43, 3.957], [6.55, 1.43, 3.957], [6.55, 4.07, 3.957], [6.55, 4.07, 2.959]]}, "blocks": []}, {"name": "七井双管汇", "size": [33, 21], "units": {"CTRL": ["UTA", -0.6, -4.5, 0.10283804974698985, -23.0], "EXPORT": ["PLEM", 11.5, -3.2, 0.26681115572138264, 22.0], "M1": ["MANIFOLD", -6.0, 0.0, 0.03458248418128476, 15.0], "M2": ["MANIFOLD", 5.0, 1.0, 0.16133564689095273, -18.0], "XT-001": ["DVXT", -14.4, -9.0, -0.10980000000000001, 0.0], "XT-002": ["DVXT", 14.4, 9.0, 0.10980000000000001, 180.0], "XT-003": ["DVXT", -7.2, 9.0, -0.1494, 0.0], "XT-004": ["DVXT", 7.2, -9.0, 0.1494, 180.0], "XT-005": ["DVXT", -3.6, -5.4, -0.005400000000000002, 0.0], "XT-006": ["DVXT", 3.6, 5.4, 0.005400000000000002, 180.0], "XT-007": ["DVXT", -14.4, 1.8, -0.18540000000000004, 0.0]}, "routes": [["U-CTRL", "control", "M1", "CTRL"], ["F-EXPORT", "flowline", "M2", "EXPORT"], ["J-XT-001", "jumper", "M1", "XT-001"], ["J-XT-002", "jumper", "M2", "XT-002"], ["J-XT-003", "jumper", "M1", "XT-003"], ["J-XT-004", "jumper", "M2", "XT-004"], ["J-XT-005", "jumper", "M1", "XT-005"], ["J-XT-006", "jumper", "M2", "XT-006"], ["J-XT-007", "jumper", "M1", "XT-007"], ["TRUNK", "flowline", "M1", "M2"]], "paths": {"F-EXPORT": [[6.999769814571096, -0.4015600910165369, 3.0813356468909525], [6.999769814571096, -0.4015600910165369, 3.6313356468909523], [9.9324125089265, -0.4015600910165369, 3.6313356468909523], [9.9324125089265, -3.110728180090848, 3.6313356468909523], [9.9324125089265, -3.110728180090848, 2.3668111557213827]], "J-XT-001": [[-7.885325569888369, -1.9856164019077536, 2.9545824841812847], [-7.885325569888369, -1.9856164019077536, 3.8472], [-13.950000000000001, -1.9856164019077536, 3.8472], [-13.950000000000001, -8.57, 3.8472], [-13.950000000000001, -8.57, 2.8492]], "J-XT-002": [[7.662611267505358, 1.638456136436567, 3.0813356468909525], [7.662611267505358, 1.638456136436567, 4.0668], [13.950000000000001, 1.638456136436567, 4.0668], [13.950000000000001, 8.57, 4.0668], [13.950000000000001, 8.57, 3.0688]], "J-XT-003": [[-4.11467443011163, 1.9856164019077536, 2.9545824841812847], [-4.11467443011163, 1.9856164019077536, 3.8076], [-6.75, 1.9856164019077536, 3.8076], [-6.75, 8.57, 3.8076], [-6.75, 8.57, 2.8096]], "J-XT-004": [[6.778822663593008, -1.0815655001675717, 3.0813356468909525], [6.778822663593008, -1.0815655001675717, 4.1064], [7.369822663593008, -1.0815655001675717, 4.1064], [7.369822663593008, -8.57, 4.1064], [6.75, -8.57, 4.1064], [6.75, -8.57, 3.1084]], "J-XT-005": [[-3.374451961118421, -0.7769314612789816, 2.9545824841812847], [-3.374451961118421, -0.7769314612789816, 3.9516], [-2.783451961118421, -0.7769314612789816, 3.9516], [-2.783451961118421, -4.970000000000001, 3.9516], [-3.92, -4.970000000000001, 3.9516], [-3.92, -4.970000000000001, 2.9536000000000002]], "J-XT-006": [[3.221177336406991, 3.0815655001675717, 3.0813356468909525], [3.221177336406991, 3.0815655001675717, 3.9623999999999997], [3.92, 3.0815655001675717, 3.9623999999999997], [3.92, 4.970000000000001, 3.9623999999999997], [3.92, 4.970000000000001, 2.9644]], "J-XT-007": [[-8.625548038881579, 0.7769314612789816, 2.9545824841812847], [-8.625548038881579, 0.7769314612789816, 3.7716], [-13.950000000000001, 0.7769314612789816, 3.7716], [-13.950000000000001, 1.37, 3.7716], [-13.950000000000001, 1.37, 2.7736]], "TRUNK": [[-3.7445631956150254, 0.6043424703143859, 2.9545824841812847], [-3.7445631956150254, 0.6043424703143859, 3.6313356468909523], [-3.7445631956150254, 1.2553424703143858, 3.6313356468909523], [2.3373887324946416, 1.2553424703143858, 3.6313356468909523], [2.3373887324946416, 0.3615438635634327, 3.6313356468909523], [2.3373887324946416, 0.3615438635634327, 3.0813356468909525]], "U-CTRL": [[-3.559507578366723, -0.08629449548229784, 2.9545824841812847], [-3.559507578366723, -0.08629449548229784, 3.2845824841812847], [-1.1615079606059886, -0.08629449548229784, 3.2845824841812847], [-1.1615079606059886, -4.261654011621543, 3.2845824841812847], [-1.1615079606059886, -4.261654011621543, 1.92283804974699]]}, "blocks": []}, {"name": "八井双列", "size": [27, 15.6], "units": {"MAN": ["MANIFOLD", 0.0, 0.0, 0.0, 0.0], "PLEM": ["PLEM", 9.35, 0.0, 0.0, 0.0], "UTA": ["UTA", -9.6, 0.0, 0.0, 0.0], "WH-1": ["WELLHEAD", -3.0, 5.67, 0.0, 0.0], "WH-2": ["WELLHEAD", 3.0, -5.67, 0.0, 0.0], "XT-001": ["DVXT", -7.0, -5.4, 0.0, 0.0], "XT-002": ["DVXT", -7.0, -3.0, 0.0, 0.0], "XT-003": ["DVXT", -7.0, 3.0, 0.0, 0.0], "XT-004": ["DVXT", -7.0, 5.4, 0.0, 0.0], "XT-005": ["DVXT", 7.0, -5.4, 0.0, 180.0], "XT-006": ["DVXT", 7.0, -3.0, 0.0, 180.0], "XT-007": ["DVXT", 7.0, 3.0, 0.0, 180.0], "XT-008": ["DVXT", 7.0, 5.4, 0.0, 180.0]}, "routes": [["J-XT-001", "jumper", "MAN", "XT-001"], ["J-XT-002", "jumper", "MAN", "XT-002"], ["J-XT-003", "jumper", "MAN", "XT-003"], ["J-XT-004", "jumper", "MAN", "XT-004"], ["J-XT-005", "jumper", "MAN", "XT-005"], ["J-XT-006", "jumper", "MAN", "XT-006"], ["J-XT-007", "jumper", "MAN", "XT-007"], ["J-XT-008", "jumper", "MAN", "XT-008"]], "paths": {"J-XT-001": [[-2.335, -1.43, 2.92], [-2.335, -1.43, 3.957], [-2.335, -4.970000000000001, 3.957], [-6.55, -4.970000000000001, 3.957], [-6.55, -4.970000000000001, 2.959]], "J-XT-002": [[-2.335, -0.715, 2.92], [-2.335, -0.715, 3.957], [-6.55, -0.715, 3.957], [-6.55, -2.57, 3.957], [-6.55, -2.57, 2.959]], "J-XT-003": [[-2.335, 0.7150000000000001, 2.92], [-2.335, 0.7150000000000001, 3.957], [-6.55, 0.7150000000000001, 3.957], [-6.55, 2.57, 3.957], [-6.55, 2.57, 2.959]], "J-XT-004": [[-2.335, 1.43, 2.92], [-2.335, 1.43, 3.957], [-2.335, 4.970000000000001, 3.957], [-6.55, 4.970000000000001, 3.957], [-6.55, 4.970000000000001, 2.959]], "J-XT-005": [[2.335, -1.43, 2.92], [2.335, -1.43, 3.957], [2.335, -4.970000000000001, 3.957], [6.55, -4.970000000000001, 3.957], [6.55, -4.970000000000001, 2.959]], "J-XT-006": [[2.335, -0.715, 2.92], [2.335, -0.715, 3.957], [6.55, -0.715, 3.957], [6.55, -2.57, 3.957], [6.55, -2.57, 2.959]], "J-XT-007": [[2.335, 0.7150000000000001, 2.92], [2.335, 0.7150000000000001, 3.957], [6.55, 0.7150000000000001, 3.957], [6.55, 2.57, 3.957], [6.55, 2.57, 2.959]], "J-XT-008": [[2.335, 1.43, 2.92], [2.335, 1.43, 3.957], [2.335, 4.970000000000001, 3.957], [6.55, 4.970000000000001, 3.957], [6.55, 4.970000000000001, 2.959]]}, "blocks": []}, {"name": "十井指定井位", "size": [27, 15.6], "units": {"MAN": ["MANIFOLD", 0.0, 0.0, 0.0, 0.0], "PLEM": ["PLEM", 9.7, 0.0, 0.0, 0.0], "UTA": ["UTA", -9.6, 0.0, 0.0, 0.0], "WH-1": ["WELLHEAD", -3.0, 5.67, 0.0, 0.0], "WH-2": ["WELLHEAD", 3.0, -5.67, 0.0, 0.0], "XT-001": ["DVXT", -7.0, -5.4, 0.0, 0.0], "XT-002": ["DVXT", -7.0, -3.0, 0.0, 0.0], "XT-003": ["DVXT", -7.0, 0.0, 0.0, 0.0], "XT-004": ["DVXT", -7.0, 3.0, 0.0, 0.0], "XT-005": ["DVXT", -7.0, 5.4, 0.0, 0.0], "XT-006": ["DVXT", 7.0, -5.4, 0.0, 180.0], "XT-007": ["DVXT", 7.0, -3.0, 0.0, 180.0], "XT-008": ["DVXT", 7.0, 0.0, 0.0, 180.0], "XT-009": ["DVXT", 7.0, 3.0, 0.0, 180.0], "XT-010": ["DVXT", 7.0, 5.4, 0.0, 180.0]}, "routes": [["J-XT-001", "jumper", "MAN", "XT-001"], ["J-XT-002", "jumper", "MAN", "XT-002"], ["J-XT-003", "jumper", "MAN", "XT-003"], ["J-XT-004", "jumper", "MAN", "XT-004"], ["J-XT-005", "jumper", "MAN", "XT-005"], ["J-XT-006", "jumper", "MAN", "XT-006"], ["J-XT-007", "jumper", "MAN", "XT-007"], ["J-XT-008", "jumper", "MAN", "XT-008"], ["J-XT-009", "jumper", "MAN", "XT-009"], ["J-XT-010", "jumper", "MAN", "XT-010"]], "paths": {"J-XT-001": [[-2.335, -1.43, 2.92], [-2.335, -1.43, 3.957], [-2.335, -4.970000000000001, 3.957], [-6.55, -4.970000000000001, 3.957], [-6.55, -4.970000000000001, 2.959]], "J-XT-002": [[-2.335, -0.715, 2.92], [-2.335, -0.715, 3.957], [-2.9259999999999997, -0.715, 3.957], [-2.9259999999999997, -2.57, 3.957], [-6.55, -2.57, 3.957], [-6.55, -2.57, 2.959]], "J-XT-003": [[-2.335, 0.0, 2.92], [-2.335, 0.0, 3.957], [-2.9259999999999997, 0.0, 3.957], [-2.9259999999999997, 0.591, 3.957], [-6.55, 0.591, 3.957], [-6.55, -0.43, 3.957], [-6.55, -0.43, 2.959]], "J-XT-004": [[-2.335, 0.7150000000000001, 2.92], [-2.335, 0.7150000000000001, 3.957], [-1.7440000000000002, 0.7150000000000001, 3.957], [-1.7440000000000002, 2.57, 3.957], [-6.55, 2.57, 3.957], [-6.55, 2.57, 2.959]], "J-XT-005": [[-2.335, 1.43, 2.92], [-2.335, 1.43, 3.957], [-8.164, 1.43, 3.957], [-8.164, 4.970000000000001, 3.957], [-6.55, 4.970000000000001, 3.957], [-6.55, 4.970000000000001, 2.959]], "J-XT-006": [[2.335, -1.43, 2.92], [2.335, -1.43, 3.957], [2.335, -4.970000000000001, 3.957], [6.55, -4.970000000000001, 3.957], [6.55, -4.970000000000001, 2.959]], "J-XT-007": [[2.335, -0.715, 2.92], [2.335, -0.715, 3.957], [2.9259999999999997, -0.715, 3.957], [2.9259999999999997, -2.57, 3.957], [6.55, -2.57, 3.957], [6.55, -2.57, 2.959]], "J-XT-008": [[2.335, 0.0, 2.92], [2.335, 0.0, 3.957], [3.381, 0.0, 3.957], [3.381, -0.591, 3.957], [6.55, -0.591, 3.957], [6.55, 0.43000000000000005, 3.957], [6.55, 0.43000000000000005, 2.959]], "J-XT-009": [[2.335, 0.7150000000000001, 2.92], [2.335, 0.7150000000000001, 3.957], [2.9259999999999997, 0.7150000000000001, 3.957], [2.9259999999999997, 2.57, 3.957], [6.55, 2.57, 3.957], [6.55, 2.57, 2.959]], "J-XT-010": [[2.335, 1.43, 2.92], [2.335, 1.43, 3.957], [2.335, 4.970000000000001, 3.957], [6.55, 4.970000000000001, 3.957], [6.55, 4.970000000000001, 2.959]]}, "blocks": []}, {"name": "十一井起伏海床", "size": [34, 22], "units": {"EAST": ["PLEM", 11.8, -0.8, 0.5293347494471891, -15.0], "MAN": ["MANIFOLD", -0.6, 0.25, 0.7274263212236565, 12.0], "WEST": ["UTA", -12.2, 0.4, 0.02748027263422014, 35.0], "WH-N": ["WELLHEAD", -2.3, 7.8, -0.2236713238918047, 0.0], "WH-S": ["WELLHEAD", 2.1, -7.9, 0.5864465045455365, 18.0], "XT-001": ["DVXT", -11.9, -6.4, 0.15372079711607872, 15.0], "XT-002": ["DVXT", -7.8, -3.9, 0.13210649804338923, 20.0], "XT-003": ["DVXT", -7.9, 1.1, -0.09044600103053138, 3.0], "XT-004": ["DVXT", -10.4, 6.2, 0.014999379268739855, -22.0], "XT-005": ["DVXT", -5.9, 6.8, -0.12179816788741228, -45.0], "XT-006": ["DVXT", 5.7, -5.9, 0.12344681532434865, 135.0], "XT-007": ["DVXT", 10.8, -6.1, 0.22240536850132184, 160.0], "XT-008": ["DVXT", 7.2, -1.1, 0.3654905489770896, 185.0], "XT-009": ["DVXT", 7.7, 3.4, 0.8205901105127857, 195.0], "XT-010": ["DVXT", 4.8, 7.1, 0.3394581384883304, 221.0], "XT-011": ["DVXT", 12.5, 6.3, 0.49566382397450376, 205.0]}, "routes": [["F-EAST", "flowline", "MAN", "EAST"], ["U-WEST", "control", "MAN", "WEST"], ["J-XT-001", "jumper", "MAN", "XT-001"], ["J-XT-002", "jumper", "MAN", "XT-002"], ["J-XT-003", "jumper", "MAN", "XT-003"], ["J-XT-004", "jumper", "MAN", "XT-004"], ["J-XT-005", "jumper", "MAN", "XT-005"], ["J-XT-006", "jumper", "MAN", "XT-006"], ["J-XT-007", "jumper", "MAN", "XT-007"], ["J-XT-008", "jumper", "MAN", "XT-008"], ["J-XT-009", "jumper", "MAN", "XT-009"], ["J-XT-010", "jumper", "MAN", "XT-010"], ["J-XT-011", "jumper", "MAN", "XT-011"], ["C-N", "control", "WEST", "WH-N"], ["C-S", "control", "MAN", "WH-S"]], "paths": {"C-N": [[-11.700317252983714, 0.7498816261741381, 1.84748027263422], [-11.700317252983714, 0.7498816261741381, 2.1774802726342197], [-11.700317252983714, 3.4763828884567607, 2.1774802726342197], [-2.3, 3.4763828884567607, 2.1774802726342197], [-2.3, 7.8, 2.1774802726342197], [-2.3, 7.8, 1.2163286761081953]], "C-S": [[-0.19873043672172447, -1.637824869416245, 3.6474263212236564], [-0.19873043672172447, -1.637824869416245, 3.9774263212236565], [-0.19873043672172447, -7.9, 3.9774263212236565], [2.1, -7.9, 3.9774263212236565], [2.1, -7.9, 2.0264465045455364]], "F-EAST": [[1.9354043904975071, 0.394293370069327, 3.6474263212236564], [1.9354043904975071, 0.394293370069327, 4.222426321223656], [10.254976566450836, 0.394293370069327, 4.222426321223656], [10.254976566450836, -1.0796472595680964, 4.222426321223656], [10.254976566450836, -1.0796472595680964, 2.6293347494471893]], "J-XT-001": [[-2.6538809145635764, -2.1596832133688206, 3.6474263212236564], [-2.6538809145635764, -2.1596832133688206, 4.122426321223656], [-2.6538809145635764, -5.868183324399567, 4.122426321223656], [-11.576625567564003, -5.868183324399567, 4.122426321223656], [-11.576625567564003, -5.868183324399567, 3.112720797116079]], "J-XT-002": [[-2.814388739874887, -1.4045532656023227, 3.6474263212236564], [-2.814388739874887, -1.4045532656023227, 4.122426321223656], [-3.4053887398748866, -1.4045532656023227, 4.122426321223656], [-3.4053887398748866, -3.3420231085655083, 4.122426321223656], [-7.524206982276379, -3.3420231085655083, 4.122426321223656], [-7.524206982276379, -3.3420231085655083, 3.091106498043389]], "J-XT-003": [[-3.2959122158088174, 0.8608365776971711, 3.6474263212236564], [-3.2959122158088174, 0.8608365776971711, 4.122426321223656], [-3.886912215808817, 0.8608365776971711, 4.122426321223656], [-3.886912215808817, 1.4518365776971711, 4.122426321223656], [-7.428112248175976, 1.4518365776971711, 4.122426321223656], [-7.428112248175976, 0.6941404803648581, 4.122426321223656], [-7.428112248175976, 0.6941404803648581, 2.868553998969469]], "J-XT-004": [[-3.456420041120128, 1.615966525463669, 3.6474263212236564], [-3.456420041120128, 1.615966525463669, 4.822426321223656], [-10.14384810061379, 1.615966525463669, 4.822426321223656], [-10.14384810061379, 5.632737975499121, 4.822426321223656], [-10.14384810061379, 5.632737975499121, 2.97399937926874]], "J-XT-005": [[-1.0012695632782755, 2.137824869416245, 3.6474263212236564], [-1.0012695632782755, 2.137824869416245, 4.122426321223656], [-5.885857864376269, 2.137824869416245, 4.122426321223656], [-5.885857864376269, 6.177746032555838, 4.122426321223656], [-5.885857864376269, 6.177746032555838, 2.8372018321125876]], "J-XT-006": [[-0.35923826203303466, -0.8826949216497468, 3.6474263212236564], [-0.35923826203303466, -0.8826949216497468, 4.122426321223656], [0.2317617379669653, -0.8826949216497468, 4.122426321223656], [0.2317617379669653, -5.885857864376269, 4.122426321223656], [5.077746032555838, -5.885857864376269, 4.122426321223656], [5.077746032555838, -5.885857864376269, 3.0824468153243485]], "J-XT-007": [[2.2564200411201276, -1.115966525463669, 3.6474263212236564], [2.2564200411201276, -1.115966525463669, 4.184405368501321], [2.2564200411201276, -2.2335021091985774, 4.184405368501321], [10.524206982276379, -2.2335021091985774, 4.184405368501321], [10.524206982276379, -5.542023108565508, 4.184405368501321], [10.524206982276379, -5.542023108565508, 3.1814053685013217]], "J-XT-008": [[2.0959122158088173, -0.3608365776971709, 3.6474263212236564], [2.0959122158088173, -0.3608365776971709, 4.32749054897709], [2.7164200411201276, -0.3608365776971709, 4.32749054897709], [2.7164200411201276, -1.3018563640569956, 4.32749054897709], [6.714235416477222, -1.3018563640569956, 4.32749054897709], [6.714235416477222, -0.7108563640569956, 4.32749054897709], [6.714235416477222, -0.7108563640569956, 3.3244905489770895]], "J-XT-009": [[1.7748965651861968, 1.1494233178358249, 3.6474263212236564], [1.7748965651861968, 1.1494233178358249, 4.782590110512786], [2.3658965651861967, 1.1494233178358249, 4.782590110512786], [2.3658965651861967, 4.663000000000001, 4.782590110512786], [7.376625567564004, 4.663000000000001, 4.782590110512786], [7.376625567564004, 2.868183324399566, 4.782590110512786], [7.376625567564004, 2.868183324399566, 3.779590110512786]], "J-XT-010": [[1.4538809145635765, 2.6596832133688206, 3.6474263212236564], [1.4538809145635765, 2.6596832133688206, 4.30145813848833], [1.4538809145635765, 6.4802483174584795, 4.30145813848833], [4.74248607136567, 6.4802483174584795, 4.30145813848833], [4.74248607136567, 6.4802483174584795, 3.2984581384883302]], "J-XT-011": [[1.6143887398748866, 1.904553265602323, 3.6474263212236564], [1.6143887398748866, 1.904553265602323, 4.457663823974504], [0.9938809145635764, 1.904553265602323, 4.457663823974504], [0.9938809145635764, 7.090534130642445, 4.457663823974504], [11.910435643285005, 7.090534130642445, 4.457663823974504], [11.910435643285005, 6.499534130642445, 4.457663823974504], [11.910435643285005, 6.499534130642445, 3.4546638239745038]], "U-WEST": [[-3.135404390497507, 0.10570662993067298, 3.6474263212236564], [-3.135404390497507, 0.10570662993067298, 3.9774263212236565], [-7.806112248175976, 0.10570662993067298, 3.9774263212236565], [-7.806112248175976, 0.516706629930673, 3.9774263212236565], [-12.699682747016285, 0.516706629930673, 3.9774263212236565], [-12.699682747016285, 0.05011837382586193, 3.9774263212236565], [-12.699682747016285, 0.05011837382586193, 1.84748027263422]]}, "blocks": [[-6.3, -2.3, -4.5, -0.2], [3.1, 1.25, 4.6, 4.4]]}, {"name": "三十一井自动布置", "size": [40, 30], "units": {"MAN": ["MANIFOLD", 0.0, 0.0, 0.0, 0.0], "PLEM": ["PLEM", 9.35, 0.0, 0.0, 0.0], "UTA": ["UTA", -9.6, 0.0, 0.0, 0.0], "WH-1": ["WELLHEAD", -3.0, 5.67, 0.0, 0.0], "WH-2": ["WELLHEAD", 3.0, -5.67, 0.0, 0.0], "XT-001": ["DVXT", -18.0, -13.5, 0.0, 0.0], "XT-002": ["DVXT", 18.0, 13.5, 0.0, 180.0], "XT-003": ["DVXT", -12.0, 13.5, 0.0, 0.0], "XT-004": ["DVXT", 12.0, -13.5, 0.0, 180.0], "XT-005": ["DVXT", -3.0, -4.5, 0.0, 0.0], "XT-006": ["DVXT", 3.0, 10.5, 0.0, 180.0], "XT-007": ["DVXT", -18.0, 1.5, 0.0, 0.0], "XT-008": ["DVXT", 18.0, -1.5, 0.0, 180.0], "XT-009": ["DVXT", -9.0, 4.5, 0.0, 0.0], "XT-010": ["DVXT", -6.0, -13.5, 0.0, 0.0], "XT-011": ["DVXT", 6.0, -1.5, 0.0, 180.0], "XT-012": ["DVXT", 3.0, -13.5, 0.0, 180.0], "XT-013": ["DVXT", -12.0, -7.5, 0.0, 0.0], "XT-014": ["DVXT", 12.0, 4.5, 0.0, 180.0], "XT-015": ["DVXT", -18.0, 10.5, 0.0, 0.0], "XT-016": ["DVXT", -6.0, 10.5, 0.0, 0.0], "XT-017": ["DVXT", 0.0, 4.5, 0.0, 0.0], "XT-018": ["DVXT", 9.0, -7.5, 0.0, 180.0], "XT-019": ["DVXT", 9.0, 13.5, 0.0, 180.0], "XT-020": ["DVXT", 18.0, -10.5, 0.0, 180.0], "XT-021": ["DVXT", -18.0, -7.5, 0.0, 0.0], "XT-022": ["DVXT", -12.0, -13.5, 0.0, 0.0], "XT-023": ["DVXT", -12.0, -1.5, 0.0, 0.0], "XT-024": ["DVXT", 3.0, -7.5, 0.0, 180.0], "XT-025": ["DVXT", 6.0, 4.5, 0.0, 180.0], "XT-026": ["DVXT", 18.0, 4.5, 0.0, 180.0], "XT-027": ["DVXT", -15.0, -10.5, 0.0, 0.0], "XT-028": ["DVXT", -15.0, -4.5, 0.0, 0.0], "XT-029": ["DVXT", -15.0, 4.5, 0.0, 0.0], "XT-030": ["DVXT", -12.0, 7.5, 0.0, 0.0], "XT-031": ["DVXT", -9.0, -10.5, 0.0, 0.0]}, "routes": [["F-PLEM", "flowline", "MAN", "PLEM"], ["U-UTA", "control", "MAN", "UTA"], ["J-XT-001", "jumper", "MAN", "XT-001"], ["J-XT-002", "jumper", "MAN", "XT-002"], ["J-XT-003", "jumper", "MAN", "XT-003"], ["J-XT-004", "jumper", "MAN", "XT-004"], ["J-XT-005", "jumper", "MAN", "XT-005"], ["J-XT-006", "jumper", "MAN", "XT-006"], ["J-XT-007", "jumper", "MAN", "XT-007"], ["J-XT-008", "jumper", "MAN", "XT-008"], ["J-XT-009", "jumper", "MAN", "XT-009"], ["J-XT-010", "jumper", "MAN", "XT-010"], ["J-XT-011", "jumper", "MAN", "XT-011"], ["J-XT-012", "jumper", "MAN", "XT-012"], ["J-XT-013", "jumper", "MAN", "XT-013"], ["J-XT-014", "jumper", "MAN", "XT-014"], ["J-XT-015", "jumper", "MAN", "XT-015"], ["J-XT-016", "jumper", "MAN", "XT-016"], ["J-XT-017", "jumper", "MAN", "XT-017"], ["J-XT-018", "jumper", "MAN", "XT-018"], ["J-XT-019", "jumper", "MAN", "XT-019"], ["J-XT-020", "jumper", "MAN", "XT-020"], ["J-XT-021", "jumper", "MAN", "XT-021"], ["J-XT-022", "jumper", "MAN", "XT-022"], ["J-XT-023", "jumper", "MAN", "XT-023"], ["J-XT-024", "jumper", "MAN", "XT-024"], ["J-XT-025", "jumper", "MAN", "XT-025"], ["J-XT-026", "jumper", "MAN", "XT-026"], ["J-XT-027", "jumper", "MAN", "XT-027"], ["J-XT-028", "jumper", "MAN", "XT-028"], ["J-XT-029", "jumper", "MAN", "XT-029"], ["J-XT-030", "jumper", "MAN", "XT-030"], ["J-XT-031", "jumper", "MAN", "XT-031"]], "paths": {"F-PLEM": [[2.335, 0.0, 2.92], [2.335, 0.0, 3.3649999999999998], [7.93, 0.0, 3.3649999999999998], [7.93, 0.0, 2.1]], "J-XT-001": [[-1.5566666666666666, -1.43, 2.92], [-1.5566666666666666, -1.43, 3.957], [-1.5566666666666666, -11.655999999999999, 3.957], [-17.55, -11.655999999999999, 3.957], [-17.55, -13.07, 3.957], [-17.55, -13.07, 2.959]], "J-XT-002": [[2.335, 1.43, 2.92], [2.335, 1.43, 3.957], [2.335, 5.656, 3.957], [17.55, 5.656, 3.957], [17.55, 13.07, 3.957], [17.55, 13.07, 2.959]], "J-XT-003": [[-0.7783333333333333, 1.43, 2.92], [-0.7783333333333333, 1.43, 3.957], [-0.7783333333333333, 2.021, 3.957], [-1.369333333333333, 2.021, 3.957], [-1.369333333333333, 13.07, 3.957], [-11.55, 13.07, 3.957], [-11.55, 13.07, 2.959]], "J-XT-004": [[1.5566666666666666, -1.43, 2.92], [1.5566666666666666, -1.43, 3.957], [1.5566666666666666, -8.552999999999999, 3.957], [11.55, -8.552999999999999, 3.957], [11.55, -13.07, 3.957], [11.55, -13.07, 2.959]], "J-XT-005": [[0.0, -0.715, 2.92], [0.0, -0.715, 4.757], [0.0, 0.26, 4.757], [1.1016666666666666, 0.26, 4.757], [1.1016666666666666, -0.347, 4.757], [0.4103333333333333, -0.347, 4.757], [0.4103333333333333, -0.9749999999999999, 4.757], [-0.368, -0.9749999999999999, 4.757], [-0.368, 7.525, 4.757], [-15.004999999999999, 7.525, 4.757], [-15.004999999999999, -1.525, 4.757], [-2.55, -1.525, 4.757], [-2.55, -4.07, 4.757], [-2.55, -4.07, 2.959]], "J-XT-006": [[0.7783333333333333, 1.43, 2.92], [0.7783333333333333, 1.43, 3.957], [0.7783333333333333, 2.021, 3.957], [1.369333333333333, 2.021, 3.957], [1.369333333333333, 10.07, 3.957], [2.55, 10.07, 3.957], [2.55, 10.07, 2.959]], "J-XT-007": [[-2.335, 0.7150000000000001, 2.92], [-2.335, 0.7150000000000001, 3.957], [-9.299999999999999, 0.7150000000000001, 3.957], [-9.299999999999999, 0.12400000000000011, 3.957], [-17.55, 0.12400000000000011, 3.957], [-17.55, 1.07, 3.957], [-17.55, 1.07, 2.959]], "J-XT-008": [[1.5566666666666666, 0.0, 2.92], [1.5566666666666666, 0.0, 4.357], [17.55, 0.0, 4.357], [17.55, -1.07, 4.357], [17.55, -1.07, 2.959]], "J-XT-009": [[-2.335, 1.43, 2.92], [-2.335, 1.43, 3.957], [-8.55, 1.43, 3.957], [-8.55, 4.07, 3.957], [-8.55, 4.07, 2.959]], "J-XT-010": [[0.0, -1.43, 2.92], [0.0, -1.43, 3.957], [0.0, -13.07, 3.957], [-5.55, -13.07, 3.957], [-5.55, -13.07, 2.959]], "J-XT-011": [[2.335, -0.715, 2.92], [2.335, -0.715, 3.957], [2.9259999999999997, -0.715, 3.957], [2.9259999999999997, -1.661, 3.957], [5.55, -1.661, 3.957], [5.55, -1.07, 3.957], [5.55, -1.07, 2.959]], "J-XT-012": [[0.7783333333333333, -1.43, 2.92], [0.7783333333333333, -1.43, 3.957], [0.7783333333333333, -13.07, 3.957], [2.55, -13.07, 3.957], [2.55, -13.07, 2.959]], "J-XT-013": [[-1.5566666666666666, -0.715, 2.92], [-1.5566666666666666, -0.715, 4.757], [-1.5566666666666666, -7.07, 4.757], [-11.55, -7.07, 4.757], [-11.55, -7.07, 2.959]], "J-XT-014": [[1.5566666666666666, 0.7150000000000001, 2.92], [1.5566666666666666, 0.7150000000000001, 4.757], [11.55, 0.7150000000000001, 4.757], [11.55, 4.07, 4.757], [11.55, 4.07, 2.959]], "J-XT-015": [[-0.7783333333333333, 0.7150000000000001, 2.92], [-0.7783333333333333, 0.7150000000000001, 5.557], [-17.55, 0.7150000000000001, 5.557], [-17.55, 10.07, 5.557], [-17.55, 10.07, 2.959]], "J-XT-016": [[0.0, 0.7150000000000001, 2.92], [0.0, 0.7150000000000001, 5.557], [0.0, 10.07, 5.557], [-5.55, 10.07, 5.557], [-5.55, 10.07, 2.959]], "J-XT-017": [[0.0, 1.43, 2.92], [0.0, 1.43, 3.957], [0.0, 2.476, 3.957], [0.591, 2.476, 3.957], [0.591, 4.07, 3.957], [-0.32, 4.07, 3.957], [-0.32, 4.07, 2.959]], "J-XT-018": [[2.335, -1.43, 2.92], [2.335, -1.43, 3.957], [2.335, -2.553, 3.957], [8.55, -2.553, 3.957], [8.55, -7.07, 3.957], [8.55, -7.07, 2.959]], "J-XT-019": [[0.7783333333333333, 0.7150000000000001, 2.92], [0.7783333333333333, 0.7150000000000001, 4.757], [0.7783333333333333, 13.07, 4.757], [8.55, 13.07, 4.757], [8.55, 13.07, 2.959]], "J-XT-020": [[1.5566666666666666, -0.715, 2.92], [1.5566666666666666, -0.715, 4.757], [1.5566666666666666, -10.07, 4.757], [17.55, -10.07, 4.757], [17.55, -10.07, 2.959]], "J-XT-021": [[-2.335, -0.715, 2.92], [-2.335, -0.715, 3.957], [-2.9259999999999997, -0.715, 3.957], [-2.9259999999999997, -2.656, 3.957], [-17.55, -2.656, 3.957], [-17.55, -7.07, 3.957], [-17.55, -7.07, 2.959]], "J-XT-022": [[-0.7783333333333333, -0.715, 2.92], [-0.7783333333333333, -0.715, 5.557], [-0.7783333333333333, -13.07, 5.557], [-11.55, -13.07, 5.557], [-11.55, -13.07, 2.959]], "J-XT-023": [[-1.5566666666666666, 0.0, 2.92], [-1.5566666666666666, 0.0, 5.157], [-11.55, 0.0, 5.157], [-11.55, -1.07, 5.157], [-11.55, -1.07, 2.959]], "J-XT-024": [[0.7783333333333333, -0.715, 2.92], [0.7783333333333333, -0.715, 5.557], [2.55, -0.715, 5.557], [2.55, -7.07, 5.557], [2.55, -7.07, 2.959]], "J-XT-025": [[1.5566666666666666, 1.43, 2.92], [1.5566666666666666, 1.43, 4.757], [5.55, 1.43, 4.757], [5.55, 4.07, 4.757], [5.55, 4.07, 2.959]], "J-XT-026": [[2.335, 0.7150000000000001, 2.92], [2.335, 0.7150000000000001, 3.957], [17.55, 0.7150000000000001, 3.957], [17.55, 4.07, 3.957], [17.55, 4.07, 2.959]], "J-XT-027": [[-2.335, -1.43, 2.92], [-2.335, -1.43, 3.957], [-2.335, -3.111, 3.957], [-10.164, -3.111, 3.957], [-10.164, -10.07, 3.957], [-14.55, -10.07, 3.957], [-14.55, -10.07, 2.959]], "J-XT-028": [[-0.7783333333333333, 0.0, 2.92], [-0.7783333333333333, 0.0, 5.557], [-0.18733333333333335, 0.0, 5.557], [-0.18733333333333335, -13.524999999999999, 5.557], [-14.55, -13.524999999999999, 5.557], [-14.55, -4.07, 5.557], [-14.55, -4.07, 2.959]], "J-XT-029": [[-1.5566666666666666, 0.7150000000000001, 2.92], [-1.5566666666666666, 0.7150000000000001, 4.757], [-14.55, 0.7150000000000001, 4.757], [-14.55, 4.07, 4.757], [-14.55, 4.07, 2.959]], "J-XT-030": [[-1.5566666666666666, 1.43, 2.92], [-1.5566666666666666, 1.43, 4.757], [-11.55, 1.43, 4.757], [-11.55, 7.07, 4.757], [-11.55, 7.07, 2.959]], "J-XT-031": [[-0.7783333333333333, -1.43, 2.92], [-0.7783333333333333, -1.43, 4.357], [-0.7783333333333333, -12.110999999999997, 4.357], [-6.005, -12.110999999999997, 4.357], [-6.005, -13.524999999999999, 4.357], [-18.005000000000003, -13.524999999999999, 4.357], [-18.005000000000003, -11.201, 4.357], [-8.55, -11.201, 4.357], [-8.55, -10.07, 4.357], [-8.55, -10.07, 2.959]], "U-UTA": [[-2.335, 0.0, 2.92], [-2.335, 0.0, 4.442], [-8.99, 0.0, 4.442], [-8.99, 0.0, 1.82]]}, "blocks": []}]</script>
+<script>// Filter only the two catalogues. Never hide entries in the printed edition.
+const nav = document.querySelector('nav');
+nav.querySelector('select').onchange = e => { location.hash = e.target.value; };
+const search = nav.querySelector('input');
+const matches = nav.querySelector('output');
+function filter(query) {
+  let found = 0, first;
+  for (const marker of document.querySelectorAll('.searchable')) {
+    const section = marker.parentElement;
+    const before = found;
+    for (const row of section.querySelectorAll('tbody tr')) {
+      row.hidden = !row.innerText.toLowerCase().includes(query);
+      if (!row.hidden) { found++; first ??= section; }
+    }
+    section.hidden = found === before;
+  }
+  matches.textContent = query ? found + ' 项' : '';
+  return first;
+}
+search.oninput = () => {
+  const query = search.value.trim().toLowerCase();
+  const first = filter(query);
+  if (query && first) first.scrollIntoView();
+};
+window.addEventListener('beforeprint', () => filter(''));
+window.addEventListener('afterprint', () => filter(search.value.trim().toLowerCase()));
+
+const scenes = JSON.parse(document.getElementById('snapshots').textContent);
+const box = document.getElementById('network');
+box.innerHTML = '<header><strong>井位与连接</strong><select aria-label="集群示例"></select></header>' +
+  '<svg viewBox="0 0 800 500" aria-label="井位与管线俯视图，正 Y 轴向上"></svg>' +
+  '<select aria-label="定位设备"></select><output aria-live="polite"></output><small>点选设备查看坐标与相邻节点。实心圆表示设备基准，数字为井号，空心圆标识管线端点，虚框为禁入区。' +
+  '折线为中心线折点的 XY 投影，省略弯头圆角与高差。交叉处需结合三维净空判断。</small>';
+const picker = box.querySelector('select');
+const device = box.querySelector('[aria-label="定位设备"]');
+const info = box.querySelector('output');
+const colors = {jumper:'#d97020', flowline:'#16644f', control:'#156dc7'};
+const enabled = new Set(Object.keys(colors));
+for (const [i, item] of scenes.entries()) picker.add(new Option(item.name, i));
+for (const [kind, color] of Object.entries(colors)) {
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.checked = true;
+  input.onchange = () => { if (input.checked) enabled.add(kind); else enabled.delete(kind); redraw(); };
+  label.style.color = color;
+  label.append(input, {jumper:'跨接管',flowline:'流线',control:'控制线'}[kind]);
+  box.querySelector('header').append(label);
+}
+function draw(plot, {size:[w,h],units,routes,blocks,paths}, interactive) {
+  function shape(tag, attrs, parent=plot) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k,v] of Object.entries(attrs)) node.setAttribute(k, v);
+    parent.append(node);
+    return node;
+  }
+  plot.replaceChildren();
+  const scale = Math.min(736/w,456/h);
+  const X = x => 400 + x*scale, Y = y => 250 - y*scale;
+  shape('rect',{x:X(-w/2),y:Y(h/2),width:w*scale,height:h*scale,fill:'#e6f2f0',stroke:'#719691'});
+  for (const [x,y,u,v] of blocks) {
+    shape('rect',{x:X(x), y:Y(v),width:(u-x)*scale,height:(v-y)*scale,
+                  fill:'#f7d1c8',stroke:'#995043','stroke-dasharray':'5 4'});
+  }
+  const links = routes.filter(([,k]) => !interactive || enabled.has(k));
+  const elements = [];
+  for (const [id,kind,a,b] of links) {
+    const points = paths[id];
+    const edge = shape('polyline',{points:points.map(([x,y]) => X(x)+','+Y(y)).join(' '),
+        fill:'none',stroke:colors[kind],'stroke-width':kind === 'jumper' ? 2.5 : 3.5,
+        'stroke-linejoin':'round','stroke-dasharray':kind==='control'?'6 4':'none'});
+    shape('title',{},edge).textContent = id + ' · ' + a + ' ↔ ' + (b ?? '场界');
+    elements.push([edge,a,b]);
+    for (const [x,y] of [points[0],points[points.length-1]]) {
+      const cap = shape('circle',{cx:X(x),cy:Y(y),r:3,stroke:colors[kind],fill:'white','stroke-width':1.6});
+      elements.push([cap,a,b]);
+    }
+  }
+  function select(id) {
+    device.value = id || '';
+    for (const g of plot.querySelectorAll('g')) g.setAttribute('aria-pressed', g.getAttribute('aria-label')===id);
+    info.scrollTop = 0;
+    for (const [edge,a,b] of elements) edge.style.opacity = !id || a===id || b===id ? 1 : .12;
+    if (!id) {
+      info.textContent = w+' × '+h+' m　/　'+Object.keys(units).length+' 件设备　/　选中 '+links.length+' 条线路，其中 '+links.filter(r=>!r[3]).length+' 条止于场界';
+      return;
+    }
+    const [kind,x,y,z,yaw] = units[id];
+    const peers = links.filter(r=>r.slice(2).includes(id)).map(([rid,,a,b])=>rid+' ↔ '+((a===id?b:a) ?? '场界'));
+    info.textContent = id+' · '+kind+'　('+[x,y,z].map(n=>n.toFixed(3)).join(', ')+') m　转角 '+yaw+'°　'+peers.length+' 条关联线路';
+    for (const peer of peers) {
+      const tag = document.createElement('span');
+      tag.textContent = peer;
+      info.append(tag);
+    }
+  }
+  if (interactive) {
+    const previous = device.value;
+    device.replaceChildren(new Option('全部设备', ''));
+    for (const id of Object.keys(units)) device.add(new Option(id, id));
+    if (units[previous]) device.value = previous;
+    device.onchange = () => select(device.value || null);
+    plot.onclick = () => select(null);
+  }
+  for (const [id,[kind,x,y]] of Object.entries(units)) {
+    const tree = kind==='DVXT', r=tree?11.5:17;
+    const g = shape('g',{transform:'translate('+X(x)+' '+Y(y)+')','aria-label':id});
+    shape('circle',{r,fill:tree?'#115d68':'#143049', stroke:'#fff','stroke-width':2},g);
+    shape('text',{'text-anchor':'middle',y:4,fill:'white','font-size':tree?13:10},g).textContent =
+      id.replace(/^XT-0*/, '').replace('EXPORT','EXP');
+    shape('title',{},g).textContent = id+' · '+kind;
+    if (!interactive) continue;
+    g.setAttribute('role','button');
+    g.setAttribute('tabindex',0);
+    g.onclick = e => { e.stopPropagation(); select(id); };
+    g.onkeydown = e => { if (['Enter',' '].includes(e.key)) { e.preventDefault(); select(id); } };
+  }
+  if (interactive) select(device.value || null);
+}
+function redraw() { draw(box.querySelector('svg'), scenes[picker.value], true); }
+picker.onchange = () => { device.value = ''; redraw(); };
+redraw();
+for (const figure of document.querySelectorAll('figure[data-scene]')) {
+  draw(figure.querySelector('svg'), scenes[figure.dataset.scene], false);
+}
+</script></body></html>

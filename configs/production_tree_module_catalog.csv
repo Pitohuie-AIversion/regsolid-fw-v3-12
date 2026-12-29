@@ -1,0 +1,26 @@
+﻿module_id,level,module_name,function,ports,comsol_model_family,physics,required_inputs,outputs,priority
+MOD-001,L0,Reservoir,储层与驱动能量,"reservoir_in,reservoir_out",M6,"Darcy, porous media",permeability; porosity; p_res; T_res,p_bottomhole; saturation; inflow,P0
+MOD-002,L1,Completion,套管、油管、封隔器、射孔,"tubing_in,tubing_out,annulus",M6,"Well coupling, solid mechanics",tubing_ID; casing_ID; packer_depth,wellbore_pressure; annulus_pressure,P0
+MOD-003,L1,Downhole safety valve,井下安全阀与控制管线,"tubing_in,tubing_out,control_in","M0,M4","Pipe Flow, ODE",Cv; close_time; fail_state,isolation_status; pressure_peak,P0
+MOD-004,L1,Artificial lift,ESP、杆泵、PCP、气举和液压泵,"production_in,power_or_gas_in","M0,M6","Pipe Flow, ODE",lift_type; pump_curve; gas_lift_rate,lift_head; production_rate,P1
+MOD-005,L2,Wellhead,套管头、油管头、悬挂器和密封,"casing_annulus,tubing,tree_mount",M5,"Solid Mechanics, Contact",pressure_rating; seal_geometry; bolt_preload,stress; seal_margin; displacement,P0
+MOD-006,L2,Tree body,采油树本体、三通和四通,"main_bore,wing_bore,annulus_bore","M1,M5","CFD, Solid Mechanics",D_main; D_wing; t_wall; material,dp_tree; stress; velocity,P0
+MOD-007,L2,Master valves,上下主阀和阀座,"main_bore_in,main_bore_out","M1,M4,M5","CFD, ODE, Solid Mechanics",alpha_valve; Cv; t_close,pressure_isolation; p_peak; seat_load,P0
+MOD-008,L2,Wing valves,生产翼阀、环空翼阀和压井翼阀,"wing_in,wing_out,kill_in","M0,M1,M4","Pipe Flow, CFD, ODE",Cv; valve_state; flow_direction,branch_flow; backflow_margin,P0
+MOD-009,L2,Swab and tree cap,清蜡阀、试井阀、树帽和顶部入口,"top_access,main_bore","M1,M5","CFD, Solid Mechanics",access_diameter; pressure_rating,access_pressure; seal_margin,P1
+MOD-010,L2,Choke,固定、可调和自动节流阀,"choke_in,choke_out","M0,M1,M4","CFD, Pipe Flow, ODE",D_choke; K_choke; alpha_valve,dp_choke; erosion_hotspot; Q,P0
+MOD-011,L2,Instrumentation,压力、温度、流量、砂和冲蚀传感器,sensor_ports,"M0,M1,M2,M3","Probes, CFD, heat transfer",sensor_location; sample_rate,"p,T,Q,sand_signal",P1
+MOD-012,L2,Chemical injection,甲醇、MEG、缓蚀剂和阻垢剂接口,"chemical_in,tree_bore",M2,Transport of Diluted Species,injection_rate; diffusivity; concentration,c_out; mixing_index; hydrate_margin,P1
+MOD-013,L3,Single-well flowline,单井生产、测试和注入流线,"tree_out,manifold_in","M0,M2,M4","Pipe Flow, heat transfer",L_flow; ID; roughness; T_amb,dp_line; T_out; transient_peak,P0
+MOD-014,L3,Jumper and spool,水下跨接管和刚性spool,"tree_out,manifold_in","M0,M5","Pipe Flow, Solid Mechanics",route_length; bend_radius; support,pressure_drop; reaction_load,P1
+MOD-015,L3,Production manifold,生产管汇和混输节点,"branch_i,header_out","M0,M4","Pipe Flow, ODE",N_wells; header_ID; valve_states,flow_split; node_pressure,P0
+MOD-016,L3,Test manifold,测试切换和单井计量支路,"well_i,test_sep",M0,"Pipe Flow, ODE",test_valve_state; separator_pressure,well_test_rate; switch_transient,P1
+MOD-017,L3,Injection manifold,注水、注气和回注分配管汇,"injection_in,well_i","M0,M6","Pipe Flow, ODE",pump_curve; branch_Cv; check_valve,injection_split; backflow,P0
+MOD-018,L4,PLET and PLEM,管端接头、分配和隔离,"flowline_in,export_out","M0,M5","Pipe Flow, Solid Mechanics",connector_ID; valve_state; pressure_rating,pressure_drop; connector_load,P1
+MOD-019,L4,Flowline and riser,海底流线、出口管线和立管,"manifold_out,host_in","M0,M2,M4,M5","Pipe Flow, heat transfer, solid mechanics",length; elevation; insulation; wave_load,dp; T; slug_proxy; stress,P0
+MOD-020,L4,Host processing,分离、计量、加热、增压、脱水和压缩,"inlet,outlet,water_out,gas_out","M0,M2","Pipe Flow, heat transfer, ODE",separator_pressure; heater_duty; compressor_curve,oil_rate; gas_rate; water_rate,P1
+MOD-021,L5,Control system,DCS、MCS、ESD、HPU、SCM和SDU,"control_in,hydraulic_out,signal_in",M4,"Global ODE, events",logic; response_time; fail_state,ESD_response; valve_sequence,P0
+MOD-022,L5,Umbilical,液压、电力、光纤和化学剂综合脐带缆,"host_in,subsea_out","M0,M2,M5","Pipe Flow, heat transfer, structural",length; hydraulic_ID; electrical_load,pressure_loss; heat_loss; tension,P1
+MOD-023,L5,Barrier system,井下、井口、树阀、SSV和ESDV屏障,barrier_i,"M4,M5","ODE, solid mechanics",barrier_state; test_pressure,barrier_count; leak_margin,P0
+MOD-024,L6,Intervention,压井、修井、钢丝、电缆、连续油管和压裂,"top_access,kill_in,flowback_out","M0,M1,M4,M5","Pipe Flow, CFD, ODE, solid mechanics",operation_mode; kill_density; frac_pressure,well_control; erosion; pressure_peak,P1
+MOD-025,L6,Flow assurance,蜡、水合物、结垢、腐蚀、乳化和低温,"chemical_in,thermal_in","M2,M3","Heat transfer, species, particle tracing",T_amb; chemistry; water_cut; sand,risk_index; T_min; deposition,P0
