@@ -130,9 +130,15 @@ def main() -> None:
     p_fld.add_argument("--no-strict", action="store_true", help="Also print failure diagnostics. No formal export, exit 2")
     p_fld.add_argument("--out", default="dist/field", help="Output directory for field STLs, Java & JSON audit")
 
+    cluster = sub.add_parser("build-cluster", help="Build and audit a parametric subsea cluster (occ extra)")
+    cluster.add_argument("--config", required=True)
+    cluster.add_argument("--out", required=True)
     args = parser.parse_args()
     try:
-        if args.cmd == "list-assets":
+        if args.cmd == "build-cluster":
+            from .cluster import build_cluster
+            build_cluster(Path(args.config), Path(args.out))
+        elif args.cmd == "list-assets":
             print("Registered equipment modules:", ", ".join(list_registered_assets()))
         elif args.cmd == "build":
             spec = AssetControlSpec.from_json_file(args.config)

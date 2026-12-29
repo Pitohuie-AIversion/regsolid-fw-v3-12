@@ -1,0 +1,21 @@
+{
+  "units": "m",
+  "tree_recipe_mm": "dvxtReg1_step_mm.json",
+  "seabed_xyz": [33, 21, 0.95],
+  "well_count": 7,
+  "well_pitch_m": 3.6,
+  "equipment": [
+    {"id": "M1", "kind": "MANIFOLD", "xy": [-6, 0], "yaw_deg": 15},
+    {"id": "M2", "kind": "MANIFOLD", "xy": [5, 1], "yaw_deg": -18},
+    {"id": "CTRL", "kind": "UTA", "xy": [-0.6, -4.5], "yaw_deg": -23},
+    {"id": "EXPORT", "kind": "PLEM", "xy": [11.5, -3.2], "yaw_deg": 22}
+  ],
+  "manifold_xyz": [5.45, 3.8, 2.82],
+  "connections": [
+    {"id": "TRUNK", "kind": "flowline", "from": "M1", "to": "M2"}
+  ],
+  "jumper": {"radius": 0.11, "bend": 0.29},
+  "flowline": {"radius": 0.16, "bend": 0.32},
+  "control": {"radius": 0.06, "bend": 0.2},
+  "terrain": {"mode": "sloped", "slope_x": 0.012, "slope_y": -0.007}
+}

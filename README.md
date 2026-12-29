@@ -5,6 +5,70 @@
 </p>
 
 <p align="center">
+  <a href="#场景展示">场景展示</a> &nbsp;·&nbsp;
+  <a href="#参数化集群与展示">快速开始</a> &nbsp;·&nbsp;
+  <a href="configs/regularized/README.md#多井场景">参数说明</a> &nbsp;·&nbsp;
+  <a href="#建模流程">建模流程</a> &nbsp;·&nbsp;
+  <a href="#论文配图">论文配图</a>
+</p>
+
+## 场景展示
+
+### 十一井 · 复杂海床
+
+[![十一棵采油树分布在起伏海床上，跨接管、外输管与控制缆连接中央管汇及两侧设备](docs/images/cluster-relief.png)](docs/images/cluster-relief.png)
+
+在 34 × 22 m 的海床上逐井指定坐标与朝向。山脊、谷地和斜向波纹共同决定设备的落座高度。15 条线路绕开两处禁入区，连接 30 个端口。
+
+[查看十一井配置](configs/regularized/cluster_relief.json) · [打开原图](docs/images/cluster-relief.png)
+
+### 三十一井 · 高密度自动布置
+
+[![三十一棵采油树围绕中央管汇分布，多排端口引出的橙色跨接管在不同高度交叉通过](docs/images/cluster-dense.png)](docs/images/cluster-dense.png)
+
+在 40 × 30 m 的场地内设置 `well_count = 31`，程序自动选择井位并分配管汇端口。33 条线路优先在平面内绕行，空间不足时分层跨越。
+
+[查看三十一井配置](configs/regularized/cluster_dense.json) · [打开原图](docs/images/cluster-dense.png)
+
+两图都由库内参数化模型生成。橙色为跨接管，银色为外输管，蓝色为控制缆。Blender 只负责材质、灯光、相机与展示导出。脚本逐件核对导入前后及 GLB 回读后的三角面坐标和朝向。
+
+| 场景 | STEP 实体 | 连接端口 | 检查的管线对 | 设定净空 | 管线间接触 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 十一井 | 32 | 30 | 105 | 65 mm | 0 |
+| 三十一井 | 70 | 66 | 528 | 60 mm | 0 |
+
+## 参数化集群与展示
+
+在仓库根目录使用 Python 3.10 或更高版本安装建模依赖。为每次构建指定尚不存在的输出目录。
+
+~~~bash
+python -m pip install -e ".[occ]"
+python -m regsolid_fw.cli build-cluster --config configs/regularized/cluster_relief.json --out dist/relief
+python -m regsolid_fw.cli build-cluster --config configs/regularized/cluster_dense.json --out dist/dense
+~~~
+
+每个目录包含 `cluster.step`、逐件 STL、记录设备位姿和线路的 `cluster_ir.json`，以及几何校核报告 `audit.json`。井数受场地空间、管汇端口容量和管线净空约束。指定井位发生冲突时，程序会报告冲突并停止导出。
+
+如需复现上方图片，将 Blender 加入 PATH，再运行以下命令。也可以使用 `--blender` 指定可执行文件的完整路径。
+
+~~~bash
+python scripts/render_cluster.py dist/relief
+python scripts/render_cluster.py dist/dense
+~~~
+
+展示脚本生成总览、俯视和局部 PNG，以及 GLB 和 Blender 工程文件。`render_audit.json` 记录源文件与 Blender 网格的核对结果，`glb_readback.json` 记录导出后的独立回读结果。
+
+| 其他示例 | 主要参数 |
+| --- | --- |
+| [七井双管汇](configs/regularized/cluster_auto.json) | 修改 `well_count` 自动选址，用 `equipment` 定义设备位置和转角 |
+| [六井](configs/regularized/cluster_6well.json) · [八井](configs/regularized/cluster_8well_dynamic.json) · [十井](configs/regularized/cluster_10well.json) | 用 `wells_xy` 指定全部井位 |
+| [四井平床](configs/regularized/cluster.json) · [四井起伏海床](configs/regularized/cluster_undulating.json) | 使用镜像布局、侧接端口和 14 条管线 |
+
+详见[设备配方与多井场景参数说明](configs/regularized/README.md#多井场景)。动态场景默认采用朝上的简化接触面，可用 `tree_ports_xyz` 指定采油树局部端口。端口仅表达外流场模型的几何连接。
+
+## 建模流程
+
+<p align="center">
   <a href="https://github.com/Pitohuie-AIversion/regsolid-fw-v3-12/raw/refs/heads/main/diagrams/subsea_tree_method.png"><strong>下载高清 PNG</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://github.com/Pitohuie-AIversion/regsolid-fw-v3-12/raw/refs/heads/main/diagrams/subsea_tree_method.drawio"><strong>下载可编辑 draw.io</strong></a>
@@ -40,9 +104,9 @@
 >
 > 管线端面为实心外轮廓，未表达内孔、密封或承压结构。所有工程阈值均为软件建议，须由工程需求方确认。
 
-图 1 展示方法流程。当前开发副本仅完成静态阅读与实现，单元测试、G1–G7、STL 生成回读、STEP 实体、Java 编译、COMSOL batch 和 draw.io GUI 验证均为 **NOT_RUN**。未探测目标机工具或许可证。随包自评不能作为独立验收证据。
+[参数化集群](#参数化集群与展示) 的专项测试覆盖井位规划、路由、地形、实体接触及 STEP 和 STL 回读。下方的原版七关验收记录单独保留。两组展示场景均未进行流体域网格与 CFD 求解。
 
-## 场景与接口
+## 原有场景与接口
 
 - 入口为 `SubseaSceneSpec.from_json_file` 和 `SubseaTreeSceneGenerator`。先调用 `build_and_validate(strict=False)` 读 `violations`、单位审计、管线两端见证和净空，再用 `export_bundle` 重新构建并审计。命令行保留 `list-assets`、`build`、`build-scene`、`build-field`、`sweep`、`import-cad`。
 - 坐标为 ENU。JSON 长度支持 m、cm、mm，内部用 m，角度用度，Forchheimer 系数用 1/m。STL 本身无单位，本项目按 m 输出。STEP 生成脚本显式转换为 OCCT 的 mm，COMSOL 用 m。
@@ -55,7 +119,7 @@
 
 目标机应具备 `pyproject.toml` 声明的 Python 环境。图谱和预览另需 matplotlib，完整模式另需 build123d、OCCT、COMSOL 编译与批处理环境及授权。请按[目标机复测步骤](docs/target_environment_validation.md)分别保存测试日志、台账和独立复核意见。
 
-| 入口 | 退出 0 的含义 | 本轮记录 |
+| 入口 | 退出 0 的含义 | 原版记录 |
 | --- | --- | --- |
 | `python -m unittest discover -s tests -v` | 此次发现的测试成功，另查跳过项及发现数量 | NOT_RUN |
 | `python verify_acceptance_v3_12.py --out validation_python` | Python 七关成功，全项仍为 NOT_RUN | NOT_RUN |

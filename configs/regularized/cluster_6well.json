@@ -1,0 +1,73 @@
+{
+  "units": "m",
+  "tree_recipe_mm": "../regularized/dvxtReg1_step_mm.json",
+  "seabed_xyz": [
+    27,
+    15.6,
+    0.9
+  ],
+  "tree_half_spacing_xy": [
+    7.5,
+    4.55
+  ],
+  "spare_wells_xy": [
+    [
+      -3,
+      5.67
+    ],
+    [
+      3,
+      -5.67
+    ]
+  ],
+  "terminal_x": 9.7,
+  "control_x": -9.6,
+  "manifold_xyz": [
+    5.45,
+    3.8,
+    2.82
+  ],
+  "jumper": {
+    "radius": 0.11,
+    "bend": 0.29,
+    "crest_z": 1.98,
+    "lateral_x": 4.6
+  },
+  "flowline": {
+    "radius": 0.16,
+    "bend": 0.215,
+    "center_z": 0.39
+  },
+  "control": {
+    "radius": 0.052,
+    "bend": 0.2,
+    "outer_y": 6.87,
+    "center_z": 0.085
+  },
+  "wells_xy": [
+    [
+      -7,
+      -4.5
+    ],
+    [
+      -7,
+      0
+    ],
+    [
+      -7,
+      4.5
+    ],
+    [
+      7,
+      -4.5
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      7,
+      4.5
+    ]
+  ]
+}

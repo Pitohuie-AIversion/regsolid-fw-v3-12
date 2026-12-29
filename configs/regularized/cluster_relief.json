@@ -1,0 +1,38 @@
+{
+  "units": "m",
+  "tree_recipe_mm": "dvxtReg1_step_mm.json",
+  "seabed_xyz": [34, 22, 1.1],
+  "equipment": [
+    {"id": "MAN", "kind": "MANIFOLD", "xy": [-0.6, 0.25], "yaw_deg": 12, "size_xyz": [5.8, 4.8, 2.82]},
+    {"id": "EAST", "kind": "PLEM", "xy": [11.8, -0.8], "yaw_deg": -15},
+    {"id": "WEST", "kind": "UTA", "xy": [-12.2, 0.4], "yaw_deg": 35},
+    {"id": "WH-N", "kind": "WELLHEAD", "xy": [-2.3, 7.8]},
+    {"id": "WH-S", "kind": "WELLHEAD", "xy": [2.1, -7.9], "yaw_deg": 18}
+  ],
+  "wells_xy": [
+    [-11.9, -6.4], [-7.8, -3.9], [-7.9, 1.1], [-10.4, 6.2], [-5.9, 6.8],
+    [5.7, -5.9], [10.8, -6.1], [7.2, -1.1], [7.7, 3.4], [4.8, 7.1], [12.5, 6.3]
+  ],
+  "well_yaw_deg": [15, 20, 3, -22, -45, 135, 160, 185, 195, 221, 205],
+  "connect_services": true,
+  "connections": [
+    {"id": "C-N", "kind": "control", "from": "WEST", "to": "WH-N"},
+    {"id": "C-S", "kind": "control", "from": "MAN", "to": "WH-S"}
+  ],
+  "keepouts_xy": [[-6.3, -2.3, -4.5, -0.2], [3.1, 1.25, 4.6, 4.4]],
+  "clearance_m": 0.065,
+  "jumper": {"radius": 0.11, "bend": 0.29, "height_layer_step_m": 0.35},
+  "flowline": {"radius": 0.16, "bend": 0.34},
+  "control": {"radius": 0.055, "bend": 0.2},
+  "terrain": {
+    "mode": "undulating", "resolution": [32, 22],
+    "slope_x": 0.012, "slope_y": -0.009, "ridge_amp_m": 0.25, "wave_amp_m": 0.09,
+    "gaussians": [
+      {"center_xy": [-5.7, -7.5], "height_m": 1.12, "sigma_xy": [5.4, 1.65], "yaw_deg": 16},
+      {"center_xy": [6.7, 4.3], "height_m": 0.85, "sigma_xy": [5.1, 1.8], "yaw_deg": 47},
+      {"center_xy": [0.2, 5.9], "height_m": -0.74, "sigma_xy": [5.2, 1.7], "yaw_deg": -33},
+      {"center_xy": [9, -4], "height_m": -0.55, "sigma_xy": [3.9, 1.7], "yaw_deg": 7}
+    ],
+    "waves": [{"amplitude_m": 0.075, "wavelength_m": 5.9, "yaw_deg": -32, "phase_deg": 45}]
+  }
+}
