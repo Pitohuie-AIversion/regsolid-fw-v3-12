@@ -1,5 +1,6 @@
 import hashlib
 import json
+import math
 import unittest
 from importlib.util import find_spec
 from pathlib import Path
@@ -11,6 +12,29 @@ class ClusterTests(unittest.TestCase):
     def setUp(self):
         self.path = Path(__file__).resolve().parents[1] / "configs/regularized/cluster.json"
         self.cfg = json.loads(self.path.read_text(encoding="utf8"))
+
+    def test_knowledge_snapshots_match_planner(self):
+        """Detect stale audited snapshots even when the JSON inputs did not change."""
+        from regsolid_fw.cluster import _plan
+
+        root = Path(__file__).resolve().parents[1]
+        snapshots = json.loads((root / "docs/knowledge/cluster_snapshots.json").read_bytes())
+        for key, entry in snapshots.items():
+            with self.subTest(config=key):
+                _, routes, units, _, _ = _plan(json.loads((root / key).read_bytes()))
+                self.assertEqual(units.keys(), entry["units"].keys())
+                for name, unit in units.items():
+                    kind, *pose = entry["units"][name]
+                    self.assertEqual(kind, unit.kind)
+                    self.assertLess(math.dist(pose, [*unit.xy, unit.z, unit.yaw]), 1e-8, name)
+                self.assertCountEqual(
+                    [[r.name, r.kind, *r.owners] for r in routes], entry["routes"]
+                )
+                for route in routes:
+                    expected = entry["paths_xyz_m"][route.name]
+                    self.assertEqual(len(expected), len(route.points), route.name)
+                    for point, actual in zip(expected, route.points):
+                        self.assertLess(math.dist(point, actual), 1e-8, route.name)
 
     def test_spacing_moves_both_endpoints_with_tree(self):
         from regsolid_fw.cluster import layout

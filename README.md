@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="#场景展示">场景展示</a> &nbsp;·&nbsp;
+  <a href="#采油树知识库">采油树知识库</a> &nbsp;·&nbsp;
   <a href="#参数化集群与展示">快速开始</a> &nbsp;·&nbsp;
   <a href="configs/regularized/README.md#多井场景">参数说明</a> &nbsp;·&nbsp;
   <a href="#建模流程">建模流程</a> &nbsp;·&nbsp;
@@ -36,6 +37,14 @@
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 十一井 | 32 | 30 | 105 | 65 mm | 0 |
 | 三十一井 | 70 | 66 | 528 | 60 mm | 0 |
+
+## 采油树知识库
+
+[中文图谱](docs/subsea_scene_atlas_zh.md) · [PDF 图册](docs/subsea_scene_atlas_zh.pdf) · [交互版源文件](docs/subsea_scene_atlas_zh.html) · [数据字典与维护](docs/knowledge/README.md)
+
+从[模块目录](configs/production_tree_module_catalog.csv)查设备功能，从[工况矩阵](configs/production_tree_scenario_matrix.csv)查研究问题。两表记录 25 个模块和 24 个规划工况。[知识索引](docs/knowledge/atlas.json)把它们与公开资料、项目案例和代码配置关联起来。
+
+例如，运行 `python scripts/scene_knowledge.py --find SCN-015` 可查到水下生产簇对应的模块与 [8 组几何快照](docs/knowledge/cluster_snapshots.json)。在本地浏览器打开交互版可切换井位和连线。快照仅记录外部几何校核，未验证工况求解结果。
 
 ## 参数化集群与展示
 

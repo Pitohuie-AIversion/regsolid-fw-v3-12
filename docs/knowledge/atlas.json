@@ -1,0 +1,797 @@
+{
+  "version": "1.0.0",
+  "reviewed_on": "2026-12-29",
+  "scope": "海底采油树外流场简化几何、井簇连接、设施与工况规划。工程案例用于理解布局，规划工况未作求解验收。",
+  "catalogs": {
+    "modules": "configs/production_tree_module_catalog.csv",
+    "scenarios": "configs/production_tree_scenario_matrix.csv"
+  },
+  "families": {
+    "M0": "管网与流量分配",
+    "M1": "局部内流与节流",
+    "M2": "传热与流动保障",
+    "M3": "颗粒与冲蚀",
+    "M4": "启停及关断瞬态",
+    "M5": "结构与接触",
+    "M6": "储层与井筒耦合"
+  },
+  "sources": {
+    "S1": {
+      "title": "SUT · Subsea Systems Engineering",
+      "url": "https://sut-us.org/pages_data/files/SUT-SAC-2-Subsea-system-engineering_637302418318532308.pdf#page=4",
+      "note": "第 4 页系统总图，第 5 页标准分工"
+    },
+    "S2": {
+      "title": "SUT · Subsea Trees",
+      "url": "https://sut-us.org/pages_data/files/SUT-SAC-7-Subsea-trees_637302422909001106.pdf#page=8",
+      "note": "树型对比和装配剖视图"
+    },
+    "S3": {
+      "title": "Deepwater Reference Book · Field Architecture",
+      "url": "https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch02.html",
+      "note": "图 2.3 至 2.6、混输、计量及清管"
+    },
+    "S4": {
+      "title": "Deepwater Reference Book · Subsea Christmas Trees",
+      "url": "https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch04.html",
+      "note": "第 4.2 节树型，表 4.1 阀门缩写"
+    },
+    "S5": {
+      "title": "Deepwater Reference Book · General SPS Design Considerations",
+      "url": "https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch07.html",
+      "note": "第 7.3 节低温、沉积与化学剂"
+    },
+    "S6": {
+      "title": "Deepwater Reference Book · Subsea Processing and Active Lifting",
+      "url": "https://www.referencebook.iasp.tgscloud.net/10_Field_Architectures/content/ch06.html",
+      "note": "气举、增压和水下处理"
+    },
+    "S7": {
+      "title": "Deepwater Reference Book · Subsea Distribution Unit",
+      "url": "https://www.referencebook.iasp.tgscloud.net/05_Subsea_Control_Systems/content/ch15_Ref178991756.html",
+      "note": "SDU 分配的液压、电力、信号与化学剂"
+    },
+    "S8": {
+      "title": "University of Nicosia / CarbonLab, Subsea Oil & Gas Developments",
+      "url": "https://www.carbonlab.eu/wp-content/uploads/2021/09/06_Subsea_systems.pdf#page=8",
+      "note": "第 5 页 Na Kika，8 至 13 页布局"
+    },
+    "S9": {
+      "title": "DNV-RP-F109",
+      "url": "https://www.dnv.com/energy/standards-guidelines/dnv-rp-f109-on-bottom-stability-design-of-submarine-pipelines/",
+      "note": "海床管道的水平与竖向稳定"
+    },
+    "S10": {
+      "title": "DNV-RP-F105",
+      "url": "https://www.dnv.com/energy/standards-guidelines/dnv-rp-f105-free-spanning-pipelines/",
+      "note": "自由跨距、波浪与涡激振动"
+    },
+    "S11": {
+      "title": "DNV-RP-C205",
+      "url": "https://www.dnv.com/energy/standards-guidelines/dnv-rp-c205-environmental-conditions-and-environmental-loads/",
+      "note": "海洋环境条件与载荷"
+    },
+    "S12": {
+      "title": "DNV-RP-F111",
+      "url": "https://www.dnv.com/energy/standards-guidelines/dnv-rp-f111-interference-between-trawl-gear-and-pipelines/",
+      "note": "拖网装备与管道干涉"
+    },
+    "S13": {
+      "title": "OneSubsea, Subsea production systems",
+      "url": "https://www.onesubsea.slb.com/products-and-services/subsea-field-development/subsea-production-systems",
+      "note": "厂商产品分类与连接系统"
+    },
+    "S14": {
+      "title": "OneSubsea, Subsea processing systems",
+      "url": "https://www.onesubsea.slb.com/products-and-services/subsea-field-development/subsea-processing-systems",
+      "note": "分离、增压及压缩设备"
+    },
+    "S15": {
+      "title": "OneSubsea, Subsea intervention and workover",
+      "url": "https://www.onesubsea.slb.com/products-and-services/subsea-life-of-field-services/subsea-intervention-and-workover",
+      "note": "完井、干预和修井系统"
+    },
+    "S16": {
+      "title": "中国工程科学 · 深水水下生产技术发展现状与展望",
+      "url": "https://www.engineering.org.cn/sscae/CN/1160071418161455365",
+      "note": "水下系统构成、回接与中国项目背景"
+    },
+    "S17": {
+      "title": "BSEE Decommissioning",
+      "url": "https://www.bsee.gov/decommissioning",
+      "note": "美国海上设施退役范围"
+    },
+    "S18": {
+      "title": "Deepwater Reference Book · Manifolds and Connection Systems",
+      "url": "https://www.referencebook.iasp.tgscloud.net/03_Subsea_Production_Systems/content/ch05.html",
+      "note": "管汇、管端与跨接连接"
+    },
+    "S19": {
+      "title": "Deepwater Reference Book · Subsea Umbilical Termination Unit",
+      "url": "https://www.referencebook.iasp.tgscloud.net/05_Subsea_Control_Systems/content/ch13.html",
+      "note": "水下脐带缆终端及其与 SDU 的关系"
+    },
+    "S20": {
+      "title": "Deepwater Reference Book · Deepwater Installation Tasks",
+      "url": "https://www.referencebook.iasp.tgscloud.net/06_Inst_Methods/content/ch02_Ref_CHAP_Deepwater_Inst_Tasks.html",
+      "note": "铺设、接入、预调试和退役"
+    },
+    "S21": {
+      "title": "Deepwater Reference Book · Seabed Water Treatment and Injection",
+      "url": "https://www.referencebook.iasp.tgscloud.net/11_Subsea_Processing/content/ch04_Ref161021982.html",
+      "note": "海床取水、处理与注水"
+    },
+    "S22": {
+      "title": "TotalEnergies · Kaombo",
+      "url": "https://totalenergies.com/company/projects/oil/kaombo-offshore-angola",
+      "note": "开发范围、管线与两艘 FPSO"
+    },
+    "S23": {
+      "title": "Equinor · Ormen Lange subsea contract",
+      "url": "https://www.equinor.com/news/archive/2003/11/25/OrmenLangeNOK1BillionSubseaContractAwarded",
+      "note": "2003 年初期合同与岸上处理方案"
+    },
+    "S24": {
+      "title": "中国海油 · 深海一号二期项目投产",
+      "url": "https://ltd.cnooc.com.cn/xwzx/gsxw/2024/202410/t20241023_98573.html",
+      "note": "2024 年 9 月公告，设施数量与开发井计划"
+    },
+    "S25": {
+      "title": "中国海油 · 连线两周年",
+      "url": "https://www.cnooc.com.cn/gszt/lxlzn/202405/t20240524_25810.html",
+      "note": "2024 年 5 月建设期回接路线和既有设施"
+    },
+    "S26": {
+      "title": "Deepwater Reference Book · Well Architecture",
+      "url": "https://www.referencebook.iasp.tgscloud.net/10_Field_Architectures/content/ch04.html",
+      "note": "独立井簇与模板基盘对照"
+    }
+  },
+  "layouts": [
+    {
+      "id": "satellite",
+      "name": "卫星井",
+      "description": "一口独立井可直接回接依托设施，也可单独接入远处管汇。",
+      "modeling": "看井与接入点的距离、海床高差和控制缆长度。",
+      "refs": [
+        "S3",
+        "S26"
+      ]
+    },
+    {
+      "id": "pair",
+      "name": "井对",
+      "description": "两口井邻近布置，能分别接入同一汇流点。",
+      "modeling": "两井各有坐标和朝向。动态示例可用两组 wells_xy 表达井位。",
+      "refs": [
+        "S3"
+      ]
+    },
+    {
+      "id": "cluster",
+      "name": "独立井簇",
+      "description": "多口独立井经跨接管连接一座或多座管汇。",
+      "modeling": "检查各井归属、接头朝向、管汇容量和交叉高度。",
+      "refs": [
+        "S3",
+        "S26"
+      ]
+    },
+    {
+      "id": "template",
+      "name": "共用模板",
+      "description": "结构基盘约束导管或井槽的位置，可集成管汇。",
+      "modeling": "需要共同基盘、井槽间距、导向及保护框。井位聚集本身不足以判断有模板。",
+      "refs": [
+        "S3",
+        "S26"
+      ]
+    },
+    {
+      "id": "daisy",
+      "name": "沿线串接",
+      "description": "沿线各井通过分支接入一条公共流线。",
+      "modeling": "要表示沿线三通和分段干线，井间没有逐棵串流的假设。",
+      "refs": [
+        "S8"
+      ]
+    },
+    {
+      "id": "loop",
+      "name": "双线与清管回路",
+      "description": "双线可分配测试或不同压力的流体。往返清管还需连通的回程。",
+      "modeling": "显式标出回接点与收发路径。并排两根管不能证明能清管。",
+      "refs": [
+        "S3",
+        "S8"
+      ]
+    },
+    {
+      "id": "network",
+      "name": "多簇回接",
+      "description": "多个生产中心可共用处理设施，也可分区连接不同设施。",
+      "modeling": "为井簇、支线和接收设施分配不同编号，单独描述注入及控制网络。",
+      "refs": [
+        "S8",
+        "S22"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "kaombo",
+      "name": "Kaombo · 安哥拉",
+      "layout": "network",
+      "fact": "运营商介绍的开发规模为 6 个油田、59 口井、约 300 km 海底管线，分区连接 Kaombo Norte 和 Kaombo Sul 两艘 FPSO。",
+      "modeling": "给每个井组指定接收设施，分开统计组内短接与跨区输送。",
+      "refs": [
+        "S22"
+      ]
+    },
+    {
+      "id": "ormen",
+      "name": "Ormen Lange · 挪威",
+      "layout": "template",
+      "fact": "2003 年初期合同列出 2 座带管汇的模板和 8 棵树。方案以两条各 120 km 的流线送往 Nyhamna 陆上处理。",
+      "modeling": "保留两条独立长回接线，区分初期合同与全寿命规模。",
+      "refs": [
+        "S23"
+      ]
+    },
+    {
+      "id": "shenhai",
+      "name": "深海一号二期 · 中国",
+      "layout": "network",
+      "fact": "中国海油 2024 年 9 月投产公告列出一座新建固定平台、3 个集中式水下井口和计划投产的 12 口开发井。建设期报道介绍了百余公里海管回接。",
+      "modeling": "分开记录开发井、井口设施和处理平台，按项目阶段标注数量。",
+      "refs": [
+        "S24",
+        "S25"
+      ]
+    },
+    {
+      "id": "nakika",
+      "name": "Na Kika · 墨西哥湾",
+      "layout": "network",
+      "fact": "大学课件的开发图展示多个分散卫星区块通过海底线路接入同一中心平台。",
+      "modeling": "先画出各区块及其共享终点，再补各区块内部的管汇和井。",
+      "refs": [
+        "S8"
+      ]
+    }
+  ],
+  "networks": [
+    {
+      "name": "生产与计量",
+      "path": "井筒 → 采油树 → 跨接管 → 生产管汇 → 集输流线 → 平台或岸站",
+      "note": "单井计量可放在树、跨接管或管汇支路。汇合后的总流量不能直接给出各井产量。",
+      "refs": [
+        "S3",
+        "S4",
+        "S16"
+      ]
+    },
+    {
+      "name": "注入与气举",
+      "path": "注入源 → 分配管汇 → 注入井。气举气可经生产井环空送至井下。",
+      "note": "海床取水与处理是另一种注水来源。气举面向举升，注水面向储层。",
+      "refs": [
+        "S4",
+        "S6",
+        "S21"
+      ]
+    },
+    {
+      "name": "控制与供能",
+      "path": "主控站 → 脐带缆 → 水下终端 UTA → 分配单元 SDU → 飞线 → 控制模块 SCM",
+      "note": "分开表达液压、信号、电力与化学剂。传感数据可以反向回传。具体项目可集成终端及分配功能。",
+      "refs": [
+        "S1",
+        "S7",
+        "S19"
+      ]
+    },
+    {
+      "name": "施工与运维",
+      "path": "基础与设备 → 铺管铺缆 → 短接与测试 → 运行监测 → 干预或退役",
+      "note": "分阶段保留吊装空间、ROV 接近方向、工具及回收包络。跨阶段的设备不必同时出现在运行场景。",
+      "refs": [
+        "S15",
+        "S17",
+        "S20"
+      ]
+    }
+  ],
+  "modules": {
+    "MOD-001": {
+      "name": "储层",
+      "status": "concept",
+      "note": "储层给井筒提供流入条件。海床外部几何无法反推出地层渗透率。",
+      "refs": [
+        "S3"
+      ],
+      "configs": []
+    },
+    "MOD-002": {
+      "name": "井筒与完井",
+      "status": "concept",
+      "note": "套管、油管和封隔器位于井内。导管与裸露井口的外径要单独定义。",
+      "refs": [
+        "S4",
+        "S16"
+      ],
+      "configs": []
+    },
+    "MOD-003": {
+      "name": "井下安全阀",
+      "status": "concept",
+      "note": "井下安全阀与树上的主阀位置不同。树上的液压接口只是控制链的一端。",
+      "refs": [
+        "S4"
+      ],
+      "configs": []
+    },
+    "MOD-004": {
+      "name": "人工举升",
+      "status": "concept",
+      "note": "气举有独立供气路径，电潜泵需要供电。二者的输入不能互换。",
+      "refs": [
+        "S6"
+      ],
+      "configs": []
+    },
+    "MOD-005": {
+      "name": "水下井口",
+      "status": "asset",
+      "note": "井口悬挂套管并支承树体。油管挂负责悬挂油管，导向架用于设备定位。示例只表现外部结构。",
+      "refs": [
+        "S2",
+        "S4"
+      ],
+      "configs": [
+        "configs/wellhead_4post_guidebase.json"
+      ]
+    },
+    "MOD-006": {
+      "name": "树体与油管挂",
+      "status": "asset",
+      "note": "双孔立式树 DVXT 有生产与环空两条垂向通道。典型卧式树 HXT 的油管挂位于树内，主阀位于侧向支路。",
+      "refs": [
+        "S2",
+        "S4"
+      ],
+      "configs": [
+        "configs/dvxt_standard.json",
+        "configs/dvxt_single_wing_asymmetric.json",
+        "configs/hxt_low_profile.json",
+        "configs/regularized/dvxtReg1_mm.json",
+        "configs/regularized/dvxtReg1_step_mm.json"
+      ]
+    },
+    "MOD-007": {
+      "name": "主阀",
+      "status": "proxy",
+      "note": "PMV 和 AMV 分别对应生产及环空主阀。外露壳体与执行器可用于绕流研究，无法证明内部隔离功能。",
+      "refs": [
+        "S4"
+      ],
+      "configs": [
+        "configs/dvxt_detailed_valves_flanges.json"
+      ]
+    },
+    "MOD-008": {
+      "name": "翼阀",
+      "status": "proxy",
+      "note": "PWV 和 AWV 对应两条侧支路。保留侧向接口及法兰方向。集群模型的顶面接触点只表示几何连接。",
+      "refs": [
+        "S4"
+      ],
+      "configs": [
+        "configs/dvxt_single_wing_asymmetric.json"
+      ]
+    },
+    "MOD-009": {
+      "name": "树帽与顶部通道",
+      "status": "concept",
+      "note": "树帽封闭顶部，立式树上的清蜡阀用于垂向进入。树体下端的井口连接器另有承载及密封功能。",
+      "refs": [
+        "S2",
+        "S4"
+      ],
+      "configs": []
+    },
+    "MOD-010": {
+      "name": "节流阀",
+      "status": "concept",
+      "note": "节流组件调节流量。评估局部压降需要内部通道、开度和流体条件。",
+      "refs": [
+        "S4"
+      ],
+      "configs": []
+    },
+    "MOD-011": {
+      "name": "测量与仪表",
+      "status": "concept",
+      "note": "压力、温度及多相计量点应标出所属支路和汇流前后的位置。",
+      "refs": [
+        "S3",
+        "S4"
+      ],
+      "configs": []
+    },
+    "MOD-012": {
+      "name": "化学剂接口",
+      "status": "concept",
+      "note": "注入点可设在树上或井下。先区分独立管束与脐带缆子通道，再标出注入位置。",
+      "refs": [
+        "S5",
+        "S7"
+      ],
+      "configs": []
+    },
+    "MOD-013": {
+      "name": "单井流线",
+      "status": "proxy",
+      "note": "按起点、终点和介质识别生产、测试及注入支路。现有短管只提供输送段的局部轮廓。",
+      "refs": [
+        "S3",
+        "S20"
+      ],
+      "configs": [
+        "configs/flowline_spool_flanged.json"
+      ]
+    },
+    "MOD-014": {
+      "name": "跨接管与预制短管",
+      "status": "asset",
+      "note": "Jumper 跨接设备。Spool 通常按接口间的空间关系预制。需保留弯头、接头及法向。",
+      "refs": [
+        "S18",
+        "S20"
+      ],
+      "configs": [
+        "configs/flowline_spool_flanged.json",
+        "configs/scenes/flat_seabed_single_tree_comsol_scene.json"
+      ]
+    },
+    "MOD-015": {
+      "name": "生产管汇",
+      "status": "asset",
+      "note": "多井汇入总管，可分别设置高压及低压通道。外框上的接线梁容量只表示可布置位置。",
+      "refs": [
+        "S3",
+        "S18"
+      ],
+      "configs": [
+        "configs/manifold_4slot.json"
+      ]
+    },
+    "MOD-016": {
+      "name": "测试管汇",
+      "status": "concept",
+      "note": "专用测试支路可把单井流体送往计量位置，需明确流体在哪个节点与其他井汇合。",
+      "refs": [
+        "S3"
+      ],
+      "configs": []
+    },
+    "MOD-017": {
+      "name": "注入管汇",
+      "status": "concept",
+      "note": "沿总管向各注入井分配水或气，流向和端口语义须单独定义。",
+      "refs": [
+        "S3",
+        "S21"
+      ],
+      "configs": []
+    },
+    "MOD-018": {
+      "name": "管端 PLET 与 PLEM",
+      "status": "proxy",
+      "note": "PLET 侧重管线端接。PLEM 还承担管端汇集或分配。仓库有独立 PLEM 预设，未单列 PLET。",
+      "refs": [
+        "S18",
+        "S8"
+      ],
+      "configs": [
+        "configs/plem_suction_foundation.json"
+      ]
+    },
+    "MOD-019": {
+      "name": "流线、立管与外输干线",
+      "status": "proxy",
+      "note": "Flowline 接入处理设施。Riser 跨越海床至海面设施的高差。处理后的外输干线按输送目的另列。当前示例仅覆盖局部连接。",
+      "refs": [
+        "S1",
+        "S16",
+        "S20",
+        "S23"
+      ],
+      "configs": [
+        "configs/flowline_spool_flanged.json"
+      ]
+    },
+    "MOD-020": {
+      "name": "处理与接收设施",
+      "status": "concept",
+      "note": "平台、浮式生产储卸油装置 FPSO 或岸站接收井流。分离、增压和压缩也可布置在海床，需预留电力和维护接口。",
+      "refs": [
+        "S6",
+        "S14",
+        "S16",
+        "S22",
+        "S23"
+      ],
+      "configs": []
+    },
+    "MOD-021": {
+      "name": "分配与控制",
+      "status": "proxy",
+      "note": "UTA 或 SUTU 终接主缆，SDU 分配供应，SCM 与设备侧控制接口相连。现有 UTA 简模不包含控制逻辑。",
+      "refs": [
+        "S7",
+        "S19"
+      ],
+      "configs": [
+        "configs/uta_termination.json"
+      ]
+    },
+    "MOD-022": {
+      "name": "脐带缆与飞线",
+      "status": "proxy",
+      "note": "长距离主缆可以组合多种服务。飞线连接分配单元和设备。control 只表示外部路线，海缆保护走廊单独建模。",
+      "refs": [
+        "S7",
+        "S19",
+        "S20"
+      ],
+      "configs": [
+        "configs/scenes/xmas_tree_cluster_scene.json"
+      ]
+    },
+    "MOD-023": {
+      "name": "屏障系统",
+      "status": "concept",
+      "note": "井下、井口和树体的隔离功能需要独立的状态与测试记录。实体没有交叠不能证明屏障有效。",
+      "refs": [
+        "S4",
+        "S15"
+      ],
+      "configs": []
+    },
+    "MOD-024": {
+      "name": "水下干预与退役",
+      "status": "concept",
+      "note": "保留遥控潜水器 ROV 和作业工具 ROT 的接近空间、顶部进入和模块回收路径。退役范围以项目适用法规为准。",
+      "refs": [
+        "S1",
+        "S15",
+        "S16",
+        "S17"
+      ],
+      "configs": []
+    },
+    "MOD-025": {
+      "name": "流动保障",
+      "status": "concept",
+      "note": "低温停输需关注水合物、蜡、黏度及重启条件。保温、注剂与清管路径各自占用空间。",
+      "refs": [
+        "S3",
+        "S5"
+      ],
+      "configs": []
+    }
+  },
+  "scenario_modules": {
+    "SCN-001": [
+      "MOD-001",
+      "MOD-002",
+      "MOD-006",
+      "MOD-007",
+      "MOD-008",
+      "MOD-013"
+    ],
+    "SCN-002": [
+      "MOD-006",
+      "MOD-010",
+      "MOD-011"
+    ],
+    "SCN-003": [
+      "MOD-006",
+      "MOD-008",
+      "MOD-013"
+    ],
+    "SCN-004": [
+      "MOD-003",
+      "MOD-007",
+      "MOD-021",
+      "MOD-023"
+    ],
+    "SCN-005": [
+      "MOD-011",
+      "MOD-013",
+      "MOD-016"
+    ],
+    "SCN-006": [
+      "MOD-013",
+      "MOD-015"
+    ],
+    "SCN-007": [
+      "MOD-001",
+      "MOD-002",
+      "MOD-017"
+    ],
+    "SCN-008": [
+      "MOD-002",
+      "MOD-004",
+      "MOD-008"
+    ],
+    "SCN-009": [
+      "MOD-006",
+      "MOD-010",
+      "MOD-011",
+      "MOD-014"
+    ],
+    "SCN-010": [
+      "MOD-012",
+      "MOD-025"
+    ],
+    "SCN-011": [
+      "MOD-012",
+      "MOD-019",
+      "MOD-025"
+    ],
+    "SCN-012": [
+      "MOD-005",
+      "MOD-006",
+      "MOD-023"
+    ],
+    "SCN-013": [
+      "MOD-005",
+      "MOD-006",
+      "MOD-007"
+    ],
+    "SCN-014": [
+      "MOD-006",
+      "MOD-013",
+      "MOD-019",
+      "MOD-022",
+      "MOD-025"
+    ],
+    "SCN-015": [
+      "MOD-005",
+      "MOD-006",
+      "MOD-014",
+      "MOD-015",
+      "MOD-018",
+      "MOD-019",
+      "MOD-021",
+      "MOD-022"
+    ],
+    "SCN-016": [
+      "MOD-001",
+      "MOD-002",
+      "MOD-014",
+      "MOD-017"
+    ],
+    "SCN-017": [
+      "MOD-011",
+      "MOD-024"
+    ],
+    "SCN-018": [
+      "MOD-009",
+      "MOD-023",
+      "MOD-024"
+    ],
+    "SCN-019": [
+      "MOD-008",
+      "MOD-023",
+      "MOD-024"
+    ],
+    "SCN-020": [
+      "MOD-012",
+      "MOD-019",
+      "MOD-025"
+    ],
+    "SCN-021": [
+      "MOD-015",
+      "MOD-019",
+      "MOD-025"
+    ],
+    "SCN-022": [
+      "MOD-019",
+      "MOD-020"
+    ],
+    "SCN-023": [
+      "MOD-003",
+      "MOD-023",
+      "MOD-024"
+    ],
+    "SCN-024": [
+      "MOD-005",
+      "MOD-014",
+      "MOD-018",
+      "MOD-019",
+      "MOD-022"
+    ]
+  },
+  "examples": {
+    "configs/regularized/cluster.json": {
+      "name": "四井镜像平床",
+      "note": "两根控制线在场界截断，只有设备侧计入端口。",
+      "layout": "cluster",
+      "scenario": "SCN-015"
+    },
+    "configs/regularized/cluster_undulating.json": {
+      "name": "四井起伏海床",
+      "note": "四井连接方式不变。对比坡度、场地波形与设备落座高度。",
+      "layout": "cluster",
+      "scenario": "SCN-015"
+    },
+    "configs/regularized/cluster_6well.json": {
+      "name": "六井指定井位",
+      "note": "仅树与管汇相连。场内摆放的服务设备未必有管线。",
+      "layout": "cluster",
+      "scenario": "SCN-015"
+    },
+    "configs/regularized/cluster_auto.json": {
+      "name": "七井双管汇",
+      "note": "M1 和 M2 是设备编号。TRUNK 连接两座管汇，控制及管端分接两侧。",
+      "layout": "cluster",
+      "scenario": "SCN-015"
+    },
+    "configs/regularized/cluster_8well_dynamic.json": {
+      "name": "八井双列",
+      "note": "检查两列井位与中央管汇的跨接关系。",
+      "layout": "cluster",
+      "scenario": "SCN-015"
+    },
+    "configs/regularized/cluster_10well.json": {
+      "name": "十井指定井位",
+      "note": "观察东侧井位与终端间的距离。",
+      "layout": "cluster",
+      "scenario": "SCN-015"
+    },
+    "configs/regularized/cluster_relief.json": {
+      "name": "十一井起伏海床",
+      "note": "逐井设置转角，线路绕开两处禁入区。C-N 和 C-S 接入附加井口。",
+      "layout": "cluster",
+      "scenario": "SCN-015",
+      "image": "docs/images/cluster-relief.png"
+    },
+    "configs/regularized/cluster_dense.json": {
+      "name": "三十一井自动布置",
+      "note": "按井数生成布局。跨接管汇集在一个管汇上方，平面投影交叉时须检查高度。",
+      "layout": "cluster",
+      "scenario": "SCN-015",
+      "image": "docs/images/cluster-dense.png"
+    }
+  },
+  "scene_configs": {
+    "configs/scenes/flat_seabed_single_tree_comsol_scene.json": {
+      "name": "单井与 PLEM",
+      "note": "一个 spool_jumper 连接包含两根管。",
+      "negative": false
+    },
+    "configs/scenes/millimeter_input_unit_scene.json": {
+      "name": "毫米输入",
+      "note": "核对长度换算和端面匹配。",
+      "negative": false
+    },
+    "configs/scenes/sloped_seabed_asymmetric_twin_jumper_scene.json": {
+      "name": "坡床单井经管汇接管端",
+      "note": "两组连接分别指定 3 根跨接管、2 根流线短管。",
+      "negative": false
+    },
+    "configs/scenes/xmas_tree_cluster_scene.json": {
+      "name": "混合设备场景",
+      "note": "立式树、卧式树、备用井口、管汇、PLEM、UTA 及海缆保护走廊。未定义共用模板基盘。",
+      "negative": false
+    },
+    "configs/scenes/negative_validation_failure_injection_scene.json": {
+      "name": "故障注入",
+      "note": "预留连接等失败条件用于检验拒绝路径。",
+      "negative": true
+    }
+  }
+}
